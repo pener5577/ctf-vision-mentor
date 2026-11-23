@@ -9,6 +9,8 @@ const question = element('question');
 const tool = element('tool');
 const submit = element('submit');
 const reset = element('reset');
+const exportWp = element('export-wp');
+const wpRounds = [];
 const errorBox = element('error');
 const acceptedTypes = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const maxImageBytes = 6 * 1024 * 1024;
@@ -26,6 +28,7 @@ function displayError(message = '') {
 }
 
 function updateControls() {
+  exportWp.disabled = sending || !wpRounds.length;
   submit.disabled = !screenshot || sending || reading || configured === false;
   reset.disabled = sending || (!turns && !screenshot && !question.value && !tool.value);
   for (const control of [tool, question, picker, element('choose-image'), element('replace-image'), element('remove-image')]) {
@@ -147,7 +150,8 @@ dropzone.addEventListener('drop', (event) => {
   selectImage(event.dataTransfer.files[0]);
 });
 
-function appendTurn(context, reply) {
+function appendTurn(context, reply, image) {
+  wpRounds.push({ context, reply, image });
   turns += 1;
   const entry = document.createElement('article');
   entry.className = 'turn';
@@ -172,6 +176,7 @@ form.addEventListener('submit', async (event) => {
   if (submit.disabled || sending) return;
   displayError();
   const currentQuestion = question.value.trim();
+  const image = screenshot;
   const context = [tool.value, currentQuestion || '请看当前截图，指点下一步。'].filter(Boolean).join(' · ');
   sending = true;
   updateControls();
@@ -179,13 +184,13 @@ form.addEventListener('submit', async (event) => {
     const response = await fetch('/api/coach', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ image: screenshot, question: currentQuestion, tool: tool.value, history }),
+      body: JSON.stringify({ image, question: currentQuestion, tool: tool.value, history }),
     });
     const result = await response.json();
     if (!response.ok || typeof result.reply !== 'string' || !result.reply.trim()) {
       throw new Error(typeof result.error === 'string' ? result.error : '没有收到导师反馈，请再试一次。');
     }
-    appendTurn(context, result.reply);
+    appendTurn(context, result.reply, image);
     history = [...history, { role: 'user', content: context }, { role: 'assistant', content: result.reply.slice(0, 6000) }].slice(-12);
     question.value = '';
   } catch (error) {
@@ -196,9 +201,17 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
+exportWp.addEventListener('click', () => {
+  try {
+    downloadWriteUp(wpRounds);
+  } catch (error) {
+    displayError(error.message);
+  }
+});
 reset.addEventListener('click', () => {
   if (sending) return;
   turns = 0;
+  wpRounds.length = 0;
   history = [];
   question.value = '';
   tool.value = '';
