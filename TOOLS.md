@@ -1,47 +1,74 @@
-# CTF 视觉导师工具清单
+# CTF 视觉导师工具总表
 
-这份清单用于决定导师要覆盖哪些工具。第一批保留使用者点名的八款 CTF 工具和三个编辑器，再加上抓包、编码转换和 Python 运行环境。后备工具按题型收录，便于决定下一批要接哪一款。列入清单只说明教学范围，视觉操作的实现和验收另计。
+**收录范围是所有能通过可见界面处理 CTF 题目、附件或分析结果的工具。** 桌面软件、浏览器页面及开发者工具、编辑器、WSL 图形窗口、可见终端都在范围内。使用频率只决定以后先验证哪一款。同一套件中的工具若有不同的操作界面，分别保留入口。
 
-## 建议第一批
+清单更新于 2026-11-23。本机依据包括安装记录、指向现存文件的快捷方式、工具包里的程序与页面、WSL 应用菜单及命令入口。CTF-os 虚拟机按官方 Windows Beta 清单收录。下列状态说明工具从哪里找到；能否在某个版本执行具体视觉操作，留到该工具验收时记录。
 
-| 题型或任务 | 工具 | 后续教学关注点 | 本机依据 |
-| --- | --- | --- | --- |
-| 写分析代码 | Cursor、TRAE CN、Visual Studio Code | 在真实编辑器中读题、逐行写出分析脚本 | Cursor 3.27.22、TRAE CN 3.4.17 有安装记录。常用环境中的 VS Code 入口待确认 |
-| 运行分析代码 | Python 3 | 在终端运行刚写的代码，核对输出 | 有 Python 解释器和 Windows 启动器 |
-| 文件结构 | 010 Editor、WinHex | 观察文件签名、偏移、字段长度和字节序 | 工具包有两款程序，已识别 010 Editor 15 |
-| 图片隐写 | Stegsolve | 观察颜色通道和位平面 | 工具包有 Stegsolve.jar |
-| 逆向与调试 | IDA Pro、x64dbg（含 x32dbg） | 阅读反汇编、辨认函数，在练习程序中观察寄存器变化 | IDA Professional 9.4 有安装记录，两个调试器的快捷方式均指向实际程序 |
-| Web 流量 | Burp Suite、Yakit | 对照已记录的 HTTP 请求、响应、头部和正文 | 工具包有 Burp Suite 2025.6.3 的 JAR，Yakit 1.4.9-925 有安装记录 |
-| 网络取证 | Wireshark | 阅读题目给定的抓包，按协议和时间查看会话 | Wireshark 4.7.2 有安装记录 |
-| 编码与数据转换 | CyberChef | 逐次观察输入、变换及输出，解释字节和文本的对应关系 | 找到可离线使用的 HTML，包括 10.18.8 |
-| 终端与远程文件 | FinalShell | 认识远程工作目录、文件和已有终端输出 | 桌面快捷方式指向实际程序 |
+## 本次点名的工具
 
-## 本机已找到的后备工具
-
-| 题型或任务 | 图形界面或教学入口 | 可配合展示的命令行工具 |
+| 工具或入口 | 可在屏幕上观察的内容 | 本机核对结果 |
 | --- | --- | --- |
-| 音频与视频 | Audacity，看波形和频谱 | FFmpeg、ffprobe，读取媒体和流的信息 |
-| 压缩包和文件对比 | 7-Zip、WinMerge、ImHex | 7z、Foremost |
-| 程序识别与分析 | Detect It Easy、dnSpy | GDB、Rizin |
-| Android 附件 | JADX GUI | Apktool |
-| 密码学与数学 | 在编辑器中编写可读的推导或验证脚本 | Z3、YAFU、OpenSSL、Qalculate! 的 qalc |
-| 内存与文件系统取证 | 按题目选用内存映像查看工具 | MemProcFS、Volatility（找到 vol.py，版本待确认） |
-| 抓包辅助 | Wireshark | TShark |
-| 加密卷练习 | VeraCrypt | — |
+| CTF-NetA | CTF 流量题中的数据包和分析结果 | CTF-NetA-V2 目录内有 CTF-NetA.exe |
+| LovelySpark（lovelyspark） | 流量取证中的抓包分析 | lovelyspark.exe，产品版本 0.4.7 |
+| LovelymemLuxe | 内存镜像分析、结果表与详情 | LovelymemLuxe.exe，产品版本 2.5.0 |
+| lovelymem.v3 | 内存镜像分析，保留本版本单独的界面入口 | lovelymem.v3.exe，产品版本 3.1.0。与上一项同属 Lovelymem Luxe |
+| MMSSTV | 慢扫描电视（SSTV）音频的图像解码和接收画面 | MMSSTV 1.13A 的开始菜单和程序均在 |
+| JADX GUI（jadx-gui） | APK 或 DEX 的包、类、资源与反编译代码 | Windows 工具包中有 jadx-gui.exe，本机 Kali 中也有 jadx-gui |
+| Google Chrome（谷歌浏览器）及 DevTools | 题目页面、DOM、样式、脚本和已有网络记录 | Chrome 快捷方式指向 chrome.exe。页面与 DevTools 分别作为可观察界面 |
+| 本机 WSL 2 | Kali 终端、终端编辑器和 WSLg 应用窗口 | 默认发行版 kali-linux，另登记 docker-desktop；两者均为 WSL 2 |
 
-本机盘点依据包括已安装应用记录、指向现存程序的快捷方式，以及工具包中的 EXE、JAR、HTML 和脚本。本表记录的是软件在哪个环境能找到，逐工具验收另行记录。
+工具用途可参见 [CTF-NetA 作者项目](https://github.com/Arinue/CTF-NetA)、[LovelyMem 作者项目](https://github.com/Tokeii0/LovelyMem) 和 [JADX 作者项目](https://github.com/skylot/jadx)。
 
-## CTF-os 官方清单补充
+## Windows 本机与便携工具包
 
-虚拟机部分按 CTF-os 官方 Windows Beta 发布清单选型。官方也列有 IDA Pro、x64dbg、010 Editor、WinHex、Burp Suite、Yakit、Wireshark、ImHex、dnSpy、JADX GUI 和 Z3，这些与上文合并。下面列出能增加教学内容的工具和环境。[CTF-os 官方工具清单](https://github.com/ProbiusOfficial/CTF-OS)
+每行列出可辨认的工具名称。发行版和入口有实际区别时分别标注。同一工具可以用于多个题型。
 
-| 可补充的题型 | 官方列出的候选工具 |
+附表保留了两个工具包里的 376 条候选文件记录，覆盖 Windows 窗口程序、包含界面库的可启动 JAR，以及已辨认的交互网页。一个产品可能对应多个组件或版本，部分文件还需要辨认是否能独立使用。桌面快捷方式、WSL 和 CTF-os 发布清单另见正文。[工具包候选文件索引](inventory/gui-candidates.csv)
+
+| 用途 | 已识别的界面、工具与独立入口 |
 | --- | --- |
-| PNG 块结构、拼图 | TweakPNG、Puzzle Solver |
-| 磁盘与内存取证 | Autopsy、X-Ways Forensics、LovelyMem、Volatility 3 |
-| 桌面二进制分析 | Ghidra、WinDbg、Resource Hacker |
-| 密码学与数学 | SageMath（WSL） |
-| 移动端与跨架构调试 | ADB、gdb-multiarch、QEMU |
-| 本地编译与代码练习 | GCC、Vim（WSL） |
+| 写代码、查看源码与对比结果 | Cursor 3.27.22、TRAE CN 3.4.17、IntelliJ IDEA、Android Studio、EmEditor、PowerShell ISE、PythonWin、Git GUI、gitk、WinMerge。Visual Studio Code 按需求保留，常用安装入口待确认 |
+| 浏览器与网页分析 | Google Chrome 和 DevTools、Microsoft Edge 和 DevTools、Firefox（含定制启动入口）、360 极速浏览器 |
+| HTTP、抓包与会话分析 | Burp Suite、Yakit、Wireshark、CTF-NetA、LovelySpark、Fiddler、FiddlerCap、Reqable、NETworkManager、NetAnalyzer、Stratoshark、TCPView |
+| 内存、磁盘、注册表及文件取证 | LovelymemLuxe、lovelymem.v3、WinHex、R-Studio 数据恢复与 R-Viewer、Registry Explorer、RegRipper 的 rr.exe、AlternateStreamView、NTFS Streams Editor、VeraCrypt、Process Explorer、VMMap、DebugView |
+| 十六进制与文件结构 | 010 Editor、WinHex、ImHex、REHex、TweakPNG |
+| 程序识别、逆向与调试 | IDA Pro、x64dbg、x32dbg、Detect It Easy、Cutter、PEiD、PEview、PE Tools、XVolkolak、FeatureLibEditor |
+| .NET、Java、Android、Python 附件 | dnSpy、ILSpy、JD-GUI、JADX GUI、Android Killer、Easy Python Decompiler、JConsole、VisualVM、Java Mission Control |
+| 图片、隐写、二维码与拼图 | Stegsolve、GIMP、Honeyview、Puzzle Solver、SilentEye、OpenPuff、OurSecret、Free File Camouflage、JPHSwin、wbStego4、WaterMark、Xsteg、QRazyBox、二维码读取器、PixelJihad、猫脸变换、imageIN |
+| 无线电、音频、视频与频谱 | MMSSTV、Audacity、Adobe Audition、Sonic Visualiser、DeepSound、Coagula Light、Kinovea、Audio Repeater、ffmpeg-script |
+| 编码、数学与数据转换 | CyberChef（离线网页）、ToolsFx、ECCTool、Qalculate! 的 GTK 和 Qt 窗口、zero-width-web、正则表达式工具。可以在编辑器终端中展示 Python、Z3、YAFU、OpenSSL 的输入与结果 |
+| 串口、设备与协议 | SerialTools、SSCOM、TCPCOM、UARTTest、报文解析器、规约查看器 |
+| 文件、文档、搜索与 OCR | 7-Zip File Manager、Everything、Anytxt Searcher、Umi-OCR、文件资源管理器、DocumentTools、WPS Office、Word、Excel、PowerPoint、OneNote、Typora |
+| 截图、图像标注、录制与回放 | PixPin、Windows 截图工具、画图、画图 3D、照片、录音机、Windows Media Player、OBS Studio |
+| 终端、远程文件及环境 | Windows PowerShell、命令提示符、Git Bash、MSYS2／mintty、WSL 和 WSL Settings、FinalShell、PuTTY、Pageant、PuTTYgen、MobaXterm、XTerminal、WinSCP、远程桌面连接、RealVNC Viewer、VMware Workstation Pro／Player、Docker Desktop、雷电模拟器 |
+| 数据库、网络环境与系统证据 | Navicat Premium、Clash Verge、Proxifier、事件查看器、任务管理器、资源监视器、性能监视器、注册表编辑器、计算机管理、火绒日志、Windows 计算器 |
+| 综合工具箱入口 | CTF-BTFly A／B、ctftools-all-in-one V8.8 Beta、天狐工具箱社区版 V4.0。套件中已辨认的独立工具按上面的内容另列，例如天狐中的 Fiddler 和 Reqable |
 
-同一个工具在两处出现时只排一次。后续逐个定视觉操作时，再为界面有差别的版本分别记录。
+Foremost、Volatility、MemProcFS、TShark、FFmpeg、ffprobe、Apktool、Rizin、7z 等也可配合可见终端教学。终端中的程序按其实际交互方式登记，图形前端可以作为另一项独立入口。
+
+## 本机 WSL
+
+| 入口 | 已确认的本机内容 |
+| --- | --- |
+| Kali 终端 | 默认发行版 kali-linux（WSL 2）。Shell 中可以观察命令、工作目录、标准输出与报错 |
+| Kali 终端里的交互界面 | Vim、Neovim、htop 有 Linux 菜单登记。GDB、gdb-multiarch、radare2 有实际命令入口 |
+| WSLg 图形应用 | ImageMagick 的 display 有菜单项，Windows 开始菜单也有对应 WSLg 入口。Ghidra 和 JADX GUI 在 Kali 中有启动命令。检查时存在 WSLg 挂载目录 |
+| 终端里的分析与编程工具 | 已查到 Python 3、GCC、Git、file、strings、xxd、TShark、OpenSSL、Z3、Binwalk、ExifTool、FFmpeg、Apktool、QEMU |
+| Docker Desktop | docker-desktop 是本机另一个已登记的 WSL 2 发行版，图形管理入口为 Docker Desktop |
+
+## CTF-os 官方发行清单
+
+以下为官方 Windows Beta 所列的工具，用来补足虚拟机侧的覆盖范围。表中“官方列出”只说明镜像发布方提供了该名称。不同版本、同名工具、WSL 子系统与宿主机入口可据此对照。[CTF-os 官方清单](https://github.com/ProbiusOfficial/CTF-OS/blob/main/README_OpenBeta.md)
+
+| 官方分类 | 工具或入口 |
+| --- | --- |
+| 系统、环境与截图 | PHPStudy、PixPin、Dism++、Everything、分区助手、软媒魔方 |
+| Web 与 Java 工具 | Yakit、Burp Suite、jar-analyzer。官方亦列 Behinder、Godzilla 和 Ysoserial，后者为命令行条目 |
+| 文件结构 | ImHex、010 Editor |
+| 图像、隐写与 MISC | TweakPNG、stegdetect for Windows、WaterMark、随波逐流 CTF 编码工具、随波逐流 OCR、CTFCrackTools、Puzzle Solver。随波逐流编码图作为工具内的参考资料 |
+| 流量、内存、磁盘取证 | Wireshark、LovelyMem、BlueTeamTools、Passware Kit Forensic、Autopsy、WinHex、X-Ways Forensics；Volatility 2／3 可通过终端观察 |
+| 密码学 | CTF AES 工具、国密 SM4 工具、轩禹 CTF RSA 工具。该发行表未细分这三款的界面版本。Ciphey、Z3、SageMath 可通过终端观察 |
+| 二进制与调试 | IDA Pro、x64dbg、Exeinfo PE、dnSpy、dnSpyEx、Ghidra、Resource Hacker、OllyDbg、WinDbg、Cheat Engine。LuaDec 可通过终端观察 |
+| Android | GDA、JADX GUI，以及在终端中使用的 ADB |
+| 专项安全分析工具 | 官方另列 Struts2、ThinkPHP GUI、thinkphp_gui_tools、ShiroExploit 等套件名，保留作软件资产登记 |
+| 发行镜像内的 Linux 环境 | Ubuntu 22.04.3、Arch Linux、WSLg；Vim、GDB／gdb-multiarch、Git、GCC、QEMU、SageMath 等按实际终端或显示窗口登记 |
