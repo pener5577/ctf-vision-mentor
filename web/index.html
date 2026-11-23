@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>CTF 视觉导师</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1><span class="brand-mark" aria-hidden="true"><i></i></span>CTF 视觉导师</h1>
+      <span id="status" class="status" role="status"><i aria-hidden="true"></i><span>正在检查模型配置</span></span>
+    </div>
+  </header>
+  <main>
+    <form class="panel input-panel" id="coach-form">
+      <div class="panel-heading"><h2>截图工作区</h2><span id="image-info" class="metadata"></span></div>
+      <div class="input-content">
+        <div class="dropzone" id="dropzone">
+          <div id="empty-image" class="empty-image">
+            <div class="viewfinder" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
+            <p class="drop-heading">拖入或粘贴当前工具的截图</p>
+            <p class="hint">PNG、JPEG 或 WebP · 最大 6 MiB</p>
+            <button type="button" class="secondary" id="choose-image">选择图片</button>
+          </div>
+          <img id="preview" hidden alt="本轮选择的工具截图">
+        </div>
+        <input type="file" id="image-file" accept="image/png,image/jpeg,image/webp" hidden>
+        <div id="image-actions" class="image-actions" hidden>
+          <span id="file-name" class="filename"></span>
+          <button type="button" class="text-button" id="replace-image">更换</button>
+          <button type="button" class="text-button" id="remove-image">移除</button>
+        </div>
+        <div class="field"><label for="tool">当前工具</label>
+          <select id="tool"><option value="">从截图判断</option><option>IDA</option><option>x64dbg</option><option>Stegsolve</option><option>010 Editor</option><option>WinHex</option><option>Yakit</option><option>FinalShell</option><option>Burp Suite</option><option>其他工具</option></select>
+        </div>
+        <div class="field"><label for="question">你卡在哪里？ <span>可选</span></label>
+          <textarea id="question" maxlength="2400" rows="3" placeholder="写下题目目标、已试过的步骤，或你想看懂的界面细节。"></textarea>
+        </div>
+        <p class="error" id="error" role="alert" hidden></p>
+        <button class="primary" id="submit" type="submit" disabled><span id="submit-label">请导师指点下一步</span><span class="arrow" aria-hidden="true">↗</span></button>
+        <p class="send-note">点击后，当前截图、问题和近期对话将发送至已配置的模型。</p>
+      </div>
+    </form>
+    <section class="panel feedback-panel" aria-labelledby="feedback-title">
+      <div class="panel-heading"><h2 id="feedback-title">导师反馈</h2><button class="text-button" id="reset" type="button" disabled>新建练习</button></div>
+      <div id="coach-empty" class="coach-empty">
+        <span class="chat-mark" aria-hidden="true">···</span>
+        <h3>等待第一张截图</h3>
+        <p>导师会指出一个画面线索和一个手动步骤。操作后，你可以换张截图继续问。</p>
+      </div>
+      <div id="conversation" class="conversation" aria-label="本次练习记录" hidden></div>
+      <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
+    </section>
+  </main>
+</body>
+</html>
