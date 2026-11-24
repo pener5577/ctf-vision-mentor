@@ -1906,5 +1906,470 @@
       }
     ],
     "evidence": "evidence/whitelips-output.png"
+  },
+  {
+    "tool": "命令提示符",
+    "title": "从标记的行号定位两个文本的变化",
+    "fixture": "files/mentor-comparison.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "定位标记所在的行。",
+        "action": "解压样本，在两份文本所在目录运行 findstr /n /c:MENTOR-OK mentor.txt。",
+        "observed": "输出 2:MENTOR-OK。",
+        "evidence": "evidence/windows-cmd-1.png"
+      },
+      {
+        "purpose": "对比同一行在两份文件里的内容。",
+        "action": "运行 fc /n mentor.txt mentor-revised.txt，对照两个文件名下面的第 2 行。",
+        "observed": "第一个文件第 2 行是 MENTOR-OK，第二个是 MENTOR-GO。"
+      }
+    ],
+    "evidence": "evidence/windows-cmd-2.png"
+  },
+  {
+    "tool": "Windows PowerShell",
+    "title": "读取 PNG 文件长度与八字节签名",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "在列表中核对文件长度。",
+        "action": "在样本目录运行 Get-Item -LiteralPath mentor.png | Select-Object Name,Length。",
+        "observed": "Name 为 mentor.png，Length 为 101。",
+        "evidence": "evidence/windows-powershell-1.png"
+      },
+      {
+        "purpose": "直接检查样本开头的字节。",
+        "action": "运行 [BitConverter]::ToString([byte[]](Get-Content -LiteralPath mentor.png -Encoding Byte -TotalCount 8))。",
+        "observed": "输出 89-50-4E-47-0D-0A-1A-0A，对应 PNG 签名。"
+      }
+    ],
+    "evidence": "evidence/windows-powershell-2.png"
+  },
+  {
+    "tool": "regex101（本地 PCRE）",
+    "title": "匹配连续两位数字并核对两个区间",
+    "fixture": "files/mentor-browser-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "选中 PCRE (PHP)，在 Test string 输入 text 字段",
+        "purpose": "准备两组各有两位数字的文本。",
+        "observed": "Test string 显示 A12 B34。",
+        "evidence": "evidence/regex101-local-input.png"
+      },
+      {
+        "action": "在 Regular expression 输入 pattern 字段",
+        "purpose": "用两位连续数字的表达式核对两处匹配及其位置。",
+        "observed": "显示 2 matches。Match information 把 12 列在 1–3，把 34 列在 5–7。"
+      }
+    ],
+    "evidence": "evidence/regex101-local-output.png"
+  },
+  {
+    "tool": "文本隐水印（WebAssembly 版）",
+    "title": "用公开练习口令嵌入并提取单词",
+    "fixture": "files/mentor-browser-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "依次填入 password、watermark 和 cover 的公开练习字段",
+        "purpose": "使用固定文字和口令，方便在同一页面核对提取结果。",
+        "observed": "水印框显示 OK，掩护明文中有三句 Public practice note.。",
+        "evidence": "evidence/watermark-wasm-input.png"
+      },
+      {
+        "action": "点击 embed=>",
+        "purpose": "取得页面实际生成的带水印文本。",
+        "observed": "嵌入结果仍显示三句掩护明文，输出字段比原文字段多 16 个 UTF-16 码元。",
+        "evidence": "evidence/watermark-wasm-embedded.png"
+      },
+      {
+        "action": "将嵌入结果放到下方提取框，再点击 extract=>",
+        "purpose": "用同一公开口令读取练习水印。",
+        "observed": "解出的密文框显示 OK。"
+      }
+    ],
+    "evidence": "evidence/watermark-wasm-output.png"
+  },
+  {
+    "tool": "WinHex",
+    "title": "用偏移和字符列核对九字节文本标记",
+    "fixture": "files/mentor.txt",
+    "steps": [
+      {
+        "purpose": "确认打开的是完整的练习文本。",
+        "action": "用 WinHex 21.9 打开 mentor.txt，查看文件信息区的大小。",
+        "observed": "窗口标题为 WinHex - [mentor.txt]，文件大小为 43 B。",
+        "evidence": "evidence/winhex-file-size.png"
+      },
+      {
+        "purpose": "把字符、字节和文件偏移对应起来。",
+        "action": "在 Offset 列找到 00000020，向右读九个字节，再对照 ANSI ASCII 列。",
+        "observed": "4D 45 4E 54 4F 52 2D 4F 4B 对应 MENTOR-OK。紧跟的 0D 0A 是这行末尾的换行。"
+      }
+    ],
+    "evidence": "evidence/winhex-marker.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24"
+  },
+  {
+    "tool": "Windows 计算器",
+    "title": "将 PNG 宽度从十六进制转成像素面积",
+    "fixture": "files/mentor.png",
+    "steps": [
+      {
+        "purpose": "读取练习 PNG 的宽度。",
+        "action": "在「程序员」模式选 HEX，输入 20。读 DEC、OCT 和 BIN 行。",
+        "observed": "DEC 为 32，OCT 为 40，BIN 为 0010 0000。",
+        "evidence": "evidence/windows-calc-hex.png"
+      },
+      {
+        "purpose": "把宽和高换算成像素数。",
+        "action": "选 DEC，按乘号、1、6、等号。",
+        "observed": "32 × 16 得 512，十六进制一栏为 200。"
+      }
+    ],
+    "evidence": "evidence/windows-calc-area.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24"
+  },
+  {
+    "tool": "Qalculate!（GTK）",
+    "title": "根据 PNG 尺寸核对 RGB 三通道所需字节数",
+    "fixture": "files/mentor.png",
+    "steps": [
+      {
+        "purpose": "计算像素总数。",
+        "action": "在 GTK 前端计算 32 * 16，读结果栏。",
+        "observed": "算式显示 32 × 16，结果为 512。",
+        "evidence": "evidence/qalculate-gtk-area.png"
+      },
+      {
+        "purpose": "按每像素三个八位通道计算原始像素字节数。",
+        "action": "把算式改为 32 * 16 * 3，按 Enter。",
+        "observed": "格式化的算式为 32 × 16 × 3，结果为 1536 字节。"
+      }
+    ],
+    "evidence": "evidence/qalculate-gtk-rgb.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24"
+  },
+  {
+    "tool": "Qalculate!（Qt）",
+    "title": "按一位每像素换算图像位平面大小",
+    "fixture": "files/mentor.png",
+    "steps": [
+      {
+        "purpose": "计算图中的像素数。",
+        "action": "在 Qt 前端计算 32 * 16，读历史结果区。",
+        "observed": "第一条练习算式得到 512。",
+        "evidence": "evidence/qalculate-qt-area.png"
+      },
+      {
+        "purpose": "将 512 个比特换算为字节。",
+        "action": "把表达式改为 512 / 8，点等号。",
+        "observed": "新的一行显示 512 / 8 = 64。一个这样大小的位平面需要 64 字节。"
+      }
+    ],
+    "evidence": "evidence/qalculate-qt-plane.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24"
+  },
+  {
+    "tool": "IDA Pro",
+    "title": "定位像素计数函数并核对伪代码返回值",
+    "fixture": "files/mentor-pixels.pe",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认自制程序的容器和架构。",
+        "action": "在 IDA 9.4 打开项目样本的 mentor-pixels.exe 副本，查看 Load a new file。",
+        "observed": "首选格式为 Portable executable for AMD64 (PE)。",
+        "evidence": "evidence/ida-pixels-format.png"
+      },
+      {
+        "purpose": "按函数名称定位项目源码对应的入口。",
+        "action": "点击 OK，完成初步分析后在 IDA View 按 G，输入 pixel_count。",
+        "observed": "Jump! 的函数结果显示 pixel_count。",
+        "evidence": "evidence/ida-pixels-symbol.png"
+      },
+      {
+        "purpose": "核对编译器折叠后的像素数。",
+        "action": "按 Enter 跳到函数，再按 F5 打开 Pseudocode。",
+        "observed": "pixel_count 的伪代码显示 return 512，与 32 × 16 一致。"
+      }
+    ],
+    "evidence": "evidence/ida-pixels-return.png"
+  },
+  {
+    "tool": "x64dbg",
+    "title": "在本地数学程序入口单步核对返回寄存器",
+    "fixture": "files/mentor-pixels.pe",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "观察自制函数写入返回值之前的指令。",
+        "action": "用 x64dbg 打开练习副本 mentor-pixels.exe。从本次 ntdll 系统断点按 F9 到样本入口，在 CPU 页读 RIP 所指的行。",
+        "observed": "RIP 指向 mov eax,200，机器码 B8 00 02 00 00；下一行是 ret。",
+        "evidence": "evidence/x64dbg-pixels-entry.png"
+      },
+      {
+        "purpose": "核对单步执行的结果。",
+        "action": "在这条 mov 指令处按一次 F7。",
+        "observed": "RIP 移到 ret，RAX 显示 0000000000000200，十进制为 512。"
+      }
+    ],
+    "evidence": "evidence/x64dbg-pixels-after.png"
+  },
+  {
+    "tool": "MMSSTV",
+    "title": "从本地声音文件接收并读出黑白棋盘",
+    "fixture": "files/mentor-bw8.mmv",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "观察接收器怎样逐行还原图像。",
+        "action": "切到 RX 标签，在 File 菜单选择 Play sound from the file，打开 mentor-bw8.mmv。若前方显示 Adjust Play position，可点 Hide 观察主窗。",
+        "observed": "RX Mode 显示 B/W 8。接收前半段只有上部显出交替的黑白列，下面仍是空白。",
+        "evidence": "evidence/direct-mmsstv-receiving.png"
+      },
+      {
+        "purpose": "核对完整图案。",
+        "action": "等待本地回放完成，从 RX 画面的左上格横向、纵向逐格数。",
+        "observed": "图像为四列三行，第一行从左到右依次是白、黑、白、黑，第二行反色，第三行和第一行相同。"
+      }
+    ],
+    "evidence": "evidence/direct-mmsstv-checker.png"
+  },
+  {
+    "tool": "Sonic Visualiser",
+    "title": "比较一秒录音的波形与单音频谱",
+    "fixture": "files/mentor-tone.wav",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "把整段录音对齐到时间刻度。",
+        "action": "打开 mentor-tone.wav，再按 F（View → Zoom to Fit）。",
+        "observed": "状态栏显示 Visible: 0.000 to 1.000 (duration 1.000)。波形约从 0.25 秒持续到 0.75 秒，前后为水平线。",
+        "evidence": "evidence/direct-sonic-waveform.png"
+      },
+      {
+        "purpose": "检查有声区间的频率是否稳定。",
+        "action": "按 G（Pane → Add Spectrogram）在波形下方增加频谱图，沿时间轴追踪亮线。",
+        "observed": "下窗约 1 kHz 处有一条水平橙色亮线，对应上窗中间的有声区间。"
+      }
+    ],
+    "evidence": "evidence/direct-sonic-spectrogram.png"
+  },
+  {
+    "tool": "capinfos",
+    "title": "读取以太网抓包的格式、帧数和两种长度",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "查看抓包容器、帧数和记录的帧字节总数。",
+        "action": "在 WSL 终端运行 capinfos -t -c -d mentor.pcap。",
+        "observed": "容器为 pcap，有 1 帧，Data size 为 60 bytes。",
+        "evidence": "evidence/wsl-capinfos-1.png"
+      },
+      {
+        "purpose": "再查看链路封装和整个文件的大小。",
+        "action": "在 WSL 终端运行 capinfos -E -s mentor.pcap。",
+        "observed": "封装为 Ethernet，文件大小 100 bytes。"
+      }
+    ],
+    "evidence": "evidence/wsl-capinfos-2.png"
+  },
+  {
+    "tool": "editcap",
+    "title": "将离线抓包的指定帧另存为 pcapng",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "保留样本中的第 1 帧，另存到临时抓包。",
+        "action": "将样本放入空练习目录。在 WSL 终端运行 editcap -r mentor.pcap selected.pcapng 1。",
+        "observed": "editcap 正常返回，生成指定帧的文件。",
+        "evidence": "evidence/wsl-editcap-1.png"
+      },
+      {
+        "purpose": "确认输出的容器和帧数。",
+        "action": "在 WSL 终端运行 capinfos -t -c selected.pcapng。",
+        "observed": "输出格式为 pcapng，共 1 帧。"
+      }
+    ],
+    "evidence": "evidence/wsl-editcap-2.png"
+  },
+  {
+    "tool": "mergecap",
+    "title": "合并两份单帧练习抓包并核对帧数",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "将同一个一帧练习包作为两个输入。",
+        "action": "将样本放入空练习目录。在 WSL 终端运行 mergecap -w combined.pcapng mentor.pcap mentor.pcap。",
+        "observed": "mergecap 在临时练习目录生成 combined.pcapng。",
+        "evidence": "evidence/wsl-mergecap-1.png"
+      },
+      {
+        "purpose": "对合并结果读帧数与帧数据总量。",
+        "action": "在 WSL 终端运行 capinfos -c -d combined.pcapng。",
+        "observed": "得到 2 帧，Data size 为 120 bytes。"
+      }
+    ],
+    "evidence": "evidence/wsl-mergecap-2.png"
+  },
+  {
+    "tool": "7z",
+    "title": "在终端查看 ZIP 条目并测试归档完整性",
+    "fixture": "files/mentor.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "列出归档中的文件和原始大小。",
+        "action": "在 WSL 终端运行 7z l -ba mentor.zip。",
+        "observed": "唯一条目是 mentor.txt，大小 43 字节。",
+        "evidence": "evidence/wsl-7z-1.png"
+      },
+      {
+        "purpose": "在不解压到磁盘的情况下测试归档。",
+        "action": "在 WSL 终端运行 7z t mentor.zip。",
+        "observed": "测试输出 Everything is Ok，Size 为 43。"
+      }
+    ],
+    "evidence": "evidence/wsl-7z-2.png"
+  },
+  {
+    "tool": "GNU readelf",
+    "title": "从自制 ELF 目标文件核对函数符号",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "把样本编译为可保留函数名的目标文件。",
+        "action": "将样本放入空练习目录。在 WSL 终端运行 gcc -O1 -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "生成 mentor-pixels.o。",
+        "evidence": "evidence/wsl-readelf-1.png"
+      },
+      {
+        "purpose": "查看 ELF 符号表并寻找 pixel_count。",
+        "action": "在 WSL 终端运行 readelf --wide --symbols mentor-pixels.o。",
+        "observed": "pixel_count 是类型 FUNC、绑定 GLOBAL 的符号。"
+      }
+    ],
+    "evidence": "evidence/wsl-readelf-2.png"
+  },
+  {
+    "tool": "GNU objdump",
+    "title": "阅读自制函数的常量返回指令",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "将像素数函数优化编译为目标文件。",
+        "action": "将样本放入空练习目录。在 WSL 终端运行 gcc -O1 -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "编译器生成包含 pixel_count 的目标文件。",
+        "evidence": "evidence/wsl-objdump-1.png"
+      },
+      {
+        "purpose": "仅阅读该函数的机器指令及立即数。",
+        "action": "在 WSL 终端运行 objdump -d -M intel --disassemble=pixel_count mentor-pixels.o。",
+        "observed": "函数将 0x200 写入 eax 后返回，对应 512。"
+      }
+    ],
+    "evidence": "evidence/wsl-objdump-2.png"
+  },
+  {
+    "tool": "radare2",
+    "title": "从自制 ELF 中定位像素常量函数",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "编译固定的 C 函数用于静态阅读。",
+        "action": "将样本放入空练习目录。在 WSL 终端运行 gcc -O1 -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "得到只包含练习函数的目标文件。",
+        "evidence": "evidence/wsl-radare2-1.png"
+      },
+      {
+        "purpose": "在只读会话内按函数名筛出对应符号。",
+        "action": "在 WSL 终端运行 radare2 -q -c 'is~pixel_count' mentor-pixels.o。",
+        "observed": "符号表列出 pixel_count，绑定 GLOBAL、类型 FUNC、大小 6。当前只查看符号，不需要应用重定位。"
+      }
+    ],
+    "evidence": "evidence/wsl-radare2-2.png"
+  },
+  {
+    "tool": "Foremost",
+    "title": "从离线图像样本中恢复 PNG 并对比字节",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "在临时副本中按 PNG 文件特征恢复图像。",
+        "action": "将样本放入空练习目录。在 WSL 终端运行 foremost -Q -t png -i mentor.png -o recovered。",
+        "observed": "Foremost 生成了 recovered/png 下的 00000000.png。",
+        "evidence": "evidence/wsl-foremost-1.png"
+      },
+      {
+        "purpose": "计算源样本和恢复结果的 SHA-256。",
+        "action": "在 WSL 终端运行 sha256sum mentor.png recovered/png/00000000.png。",
+        "observed": "两个 SHA-256 都是 1ee9fc783b5a26311642cbf522e90cc0872db739c32fddaa6001b8ce68e8fb52。"
+      }
+    ],
+    "evidence": "evidence/wsl-foremost-2.png"
+  },
+  {
+    "tool": "Yakit",
+    "title": "在本地 Codec 中完成 Base64 和十六进制双向转换",
+    "fixture": "files/mentor-codec.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "把九个 ASCII 字符转换成 Base64。",
+        "action": "进入本地临时项目，在顶部 Codec 左栏输入 MENTOR-OK，选择「编码 → Base64 编码」。",
+        "observed": "右栏显示 TUVOVE9SLU9L。",
+        "evidence": "evidence/yakit-codec-base64-encode.png"
+      },
+      {
+        "purpose": "检查 Base64 解码能还原原文。",
+        "action": "将 TUVOVE9SLU9L 放入左栏，选择「解码 → Base64 解码」。",
+        "observed": "右栏显示 MENTOR-OK。",
+        "evidence": "evidence/yakit-codec-base64-decode.png"
+      },
+      {
+        "purpose": "查看 ASCII 文本逐字节的十六进制表示。",
+        "action": "将 MENTOR-OK 放入左栏，选择「编码 → 十六进制编码」。",
+        "observed": "右栏显示 4d454e544f522d4f4b，共 18 个十六进制字符。",
+        "evidence": "evidence/yakit-codec-hex-encode.png"
+      },
+      {
+        "purpose": "核对十六进制字符串能恢复相同九个字符。",
+        "action": "将 4d454e544f522d4f4b 放入左栏，选择「解码 → 十六进制解码」。",
+        "observed": "右栏显示 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/yakit-codec-hex-decode.png"
   }
 ]

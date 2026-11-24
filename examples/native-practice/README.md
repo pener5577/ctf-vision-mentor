@@ -21,6 +21,9 @@
 | `py -3 examples/native-practice/replay.py peid` | 用 PEiD 0.95 打开本地编译的[托管类库样本](../../web/practice/files/mentor-dotnet.pe)，从主窗口对照入口点、文件偏移与节名，再点「扩展信息」核对类型。 |
 | `py -3 examples/native-practice/replay.py trae` | 在 TRAE CN 空白练习文件逐行键入[两行 Python](../../web/practice/files/mentor-length.py)，保存后打开集成终端，运行脚本核对输出 `9`。 |
 | `py -3 examples/native-practice/replay.py vscode` | 在 VS Code 打开[同一份 Python 源码](../../web/practice/files/mentor-length.py)，搜索 `marker`，按 Enter 从第 1 行的定义移到第 2 行的使用位置。 |
+| `py -3 examples/native-practice/replay.py ida` | 用 IDA 9.4 打开[像素计数程序](../../web/practice/files/mentor-pixels.pe)，核对 AMD64 PE 类型，按 G 定位 `pixel_count`，按 F5 读出 `return 512`。 |
+| `py -3 examples/native-practice/replay.py x64dbg` | 在 x64dbg CPU 页定位[同一程序](../../web/practice/files/mentor-pixels.pe)的入口，单步执行 `mov eax,200`，核对 RIP 指向 `ret` 且 RAX 为 `0x200`。 |
+| `py -3 examples/native-practice/replay.py yakit` | 在 Yakit 本地临时项目的 Codec 面板输入[九字节样本](../../web/practice/files/mentor-codec.txt)，分别用 Base64 和十六进制编码，交换输入输出后再解回 `MENTOR-OK`。 |
 
 LovelySpark 会在样本旁保存 `mentor.pcap.db.generations/` 和 `mentor.pcap.db.manifest.json`。再次打开同一练习包时，若已经进入结果页，可直接按「数据包 1」及之后的步骤复习，左下 Data → ASCII Preview 可一次读出 `MENTOR-OK`。若要重新配置，可在这个练习包的结果页点击「清除结果并返回分析配置页」。
 
@@ -37,6 +40,10 @@ PEiD 也位于 `CTFTOOLS_ROOT` 下。练习文件 `mentor-dotnet.pe` 是使用 W
 TRAE CN 可通过 `TRAE_ROOT` 指定含 `Trae CN.exe` 的目录。回放在系统临时目录创建独立编辑器配置，并为每次练习新建 `ctf-mentor-trae-` 开头的文件夹。终端提示会给出本次脚本的完整路径。输入代码时使用英文半角引号和括号。
 
 VS Code 也使用独立练习配置。入口可识别常规安装目录及本机练习工作区中的便携版，其他位置可通过 `VSCODE_ROOT` 指定含 `Code.exe` 的目录。
+
+Yakit 可通过 `YAKIT_ROOT` 指定含 `Yakit.exe` 的目录。进入本地模式后选择「临时项目」，直接使用窗口顶端的 Codec 双栏。样本文件末尾没有换行，长度恰好为 9 字节。
+
+IDA 9.4 可通过 `IDA_ROOT` 指定含 `ida.exe` 的安装目录。x64dbg 可通过 `X64DBG_ROOT` 指定含 `release/x64/x64dbg.exe` 的目录。两项共用的 PE 来自本项目的 [mentor-pixels.c](../../web/practice/files/mentor-pixels.c)，`pixel_count` 返回宽 32 和高 16 的乘积。构建时使用 x86-64 MinGW GCC、`-O2`、`-nostdlib`，并将 PE 入口设为 `pixel_count`。回放会核对项目样本的 SHA-256，在系统临时目录生成独立的 `mentor-pixels.exe` 副本。IDA 将数据库写入同一临时目录。x64dbg 中每次运行的地址可能变化，可用模块名、当前指令和寄存器值核对步骤。
 
 WinMerge、Audacity 和 StegSolve 的本机入口也使用 `CTFTOOLS_ROOT`。StegSolve 使用安装套件中的 `StegSolve.jar`，通过 `JAVA_HOME` 或 PATH 中的 `javaw.exe` 运行。
 

@@ -49,7 +49,16 @@ def next_step(purpose, action):
 
 
 def run(args):
-    if args.tool == "honeyview":
+    if args.tool == "winhex":
+        local = os.environ.get("LOCALAPPDATA")
+        installed = Path(local) / "Programs/CTF-Vision-Mentor/WinHex-21.9/winhex.exe" if local else None
+        exe = find_file("WinHex", [args.program, installed])
+        sample = (FILES / "mentor.txt").resolve(strict=True)
+        next_step("确认当前查看的是练习文件。", "用 WinHex 打开 mentor.txt，在文件信息区读文件大小。")
+        os.startfile(str(exe), "open", subprocess.list2cmdline([str(sample)]), str(exe.parent))
+        next_step("对照偏移、字节和文本。", "沿 Offset 列找到 00000020，读这一行前九字节，再看 ANSI ASCII 列。")
+        print("核对结果　文件长 43 字节，偏移 0x20 处是 MENTOR-OK，后面紧跟 0D 0A。")
+    elif args.tool == "honeyview":
         exe = find_file("Honeyview", [args.program, *suite_file("newUP/Honeyview/Honeyview.exe")])
         sample = (FILES / "mentor-checker.png").resolve(strict=True)
         next_step("辨认原图案。", "打开 mentor-checker.png，从左上角数棋盘有几列、几行。")
@@ -86,7 +95,7 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tool", choices=("honeyview", "jd-gui", "vscode"))
+    parser.add_argument("tool", choices=("honeyview", "jd-gui", "vscode", "winhex"))
     parser.add_argument("--program", help="程序完整路径；jd-gui 使用应用 JAR，vscode 也可使用便携版快捷方式。")
     parser.add_argument("--java", help="运行 JD-GUI 所用的 javaw.exe 路径。")
     args = parser.parse_args()

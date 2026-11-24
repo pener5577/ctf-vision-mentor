@@ -246,7 +246,7 @@ Windows Media Player,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
 Windows PowerShell,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
 Windows 截图工具,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
 Windows 计算器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
-WinHex,,十六进制与文件\WinHex.lnk,,取证/WinHex,用户点名,受阻,普通权限启动返回 WinError 740，Windows 要求提升权限。,ctftools-all-in-one/winhex/winhex.exe
+WinHex,,十六进制与文件\WinHex.lnk,X-Ways 官方便携评估版 21.9,取证/WinHex,用户点名,发现,21.9 已打开样本，桌面快捷方式已指向该版本。工具包中的 20.0 提升权限后以退出码 0 关闭。,ctftools-all-in-one/winhex/winhex.exe
 WinMerge,,十六进制与文件\WinMerge.lnk,,,,发现,,ctftools-all-in-one/WinMerge/WinMergeU.exe
 WinSCP,,开发与辅助\WinSCP.lnk,,,,发现,,ctftools-all-in-one/newUP/WinSCP.exe
 Wireshark,,Web 与流量\Wireshark.lnk,,取证/Wireshark,,发现,,ctftools-all-in-one/ECCTOOL/Wireshark.exe；ctftools-all-in-one/misc/Wireshark.exe

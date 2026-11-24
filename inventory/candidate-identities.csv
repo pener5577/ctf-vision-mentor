@@ -1,0 +1,281 @@
+﻿来源路径,结论,标准名称,依据
+ctftools-all-in-one/Amped/authenticate.exe,工具主界面,Amped Authenticate,两个随装架构内的同名入口位于 Ampe/bin32 和 bin64，抽查 bin32 二进制中的标题为 Amped Authenticate Trial。 安装包相对位置 Amped/Ampe/bin32/authenticate.exe。 原始候选键合并了 2 个同名位置。
+ctftools-all-in-one/ARCHPR_4.66/ARCHPR.exe,工具主界面,Advanced Archive Password Recovery,二进制含 Advanced Archive Password Recovery 和 Elcomsoft，所在目录附 ARCHPR.chm。 安装包相对位置 ARCHPR_4.66/ARCHPR.exe。
+ctftools-all-in-one/ARCHPR_4.66/ARCHPR.loader.exe,助手进程,PYG Loader,版本资源把加载器标为 PYG_Loader，与 ARCHPR 主程序独立。 PE 产品 P.Y.G官方内存补丁生成器，描述 PYG_Loader，原始文件 PYG_Loader.exe。 安装包相对位置 ARCHPR_4.66/ARCHPR.loader.exe。
+ctftools-all-in-one/ECCTOOL/a.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 ECCTOOL/pictorial/a.exe。
+ctftools-all-in-one/ECCTOOL/aircrack-ng-GUI.exe,工具主界面,Aircrack-ng GUI,PE 产品 Aircrack-ng，描述 Aircrack-ng GUI，原始文件 Aircrack-ng GUI.exe。 安装包相对位置 ECCTOOL/main.dist/aircrack-ng/aircrack-ng-GUI.exe。
+ctftools-all-in-one/ECCTOOL/Hashca.exe,工具主界面,Handshake_HashcatGui,PE 产品 Handshake_HashcatGui，描述 一款专业的Hashcat_Gui工具，原始文件 Handshake_HashcatGui.exe。 安装包相对位置 ECCTOOL/Hashca.exe。
+ctftools-all-in-one/ECCTOOL/main.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 ECCTOOL/main.dist/main.exe。
+ctftools-all-in-one/ECCTOOL/Mifare.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 ECCTOOL/curve/Mifare.exe。
+ctftools-all-in-one/ECCTOOL/Stratoshark.exe,同款别名,Stratoshark,具名来源表将此入口和另一份程序都归入 Stratoshark。 这份程序的版本或 JAR 元数据为 Stratoshark / Stratoshark.exe。 安装包相对位置 ECCTOOL/main.dist/Wireshark/Stratoshark.exe。
+ctftools-all-in-one/ECCTOOL/Wireshark.exe,同款别名,Wireshark,具名来源表将此入口和另一份程序都归入 Wireshark。 这份程序的版本或 JAR 元数据为 Wireshark / Wireshark.exe。 安装包相对位置 ECCTOOL/main.dist/Wireshark/Wireshark.exe。
+ctftools-all-in-one/Emed64/EEAdmin.exe,助手进程,EmEditor,PE 产品 EmEditor，描述 EmEditor program requiring administrative privileges，原始文件 EEAdmin.exe。 安装包相对位置 Emed64/EEAdmin.exe。 原始候选键合并了 2 个同名位置。
+ctftools-all-in-one/Emed64/emedhtml.exe,助手进程,EmEditor,PE 产品 EmEditor，描述 EmEditor HTML viewer program，原始文件 emedhtml.exe。 安装包相对位置 Emed64/emed64_25.3.2_portable/emedhtml.exe。 原始候选键合并了 2 个同名位置。
+ctftools-all-in-one/Emed64/emedtray.exe,助手进程,EmEditor,PE 产品 EmEditor，描述 EmEditor Tray Icon program，原始文件 emedtray.exe。 安装包相对位置 Emed64/emed64_25.3.2_portable/emedtray.exe。 原始候选键合并了 2 个同名位置。
+ctftools-all-in-one/Emed64/emedws.exe,助手进程,EmEditor,PE 产品 EmEditor，描述 EmEditor workspace program，原始文件 emedws.exe。 安装包相对位置 Emed64/emed64_25.3.2_portable/emedws.exe。 原始候选键合并了 2 个同名位置。
+ctftools-all-in-one/fan/rt_fanYI_lixian_main.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 fan/rt_fanYI_lixian_main.exe。
+ctftools-all-in-one/ic/code_edit_TNT.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 ic/code_edit_TNT.exe。
+ctftools-all-in-one/ida8.3/ida64.exe,同款别名,IDA Pro,具名来源表将此入口和另一份程序都归入 IDA Pro。 这份程序的版本或 JAR 元数据为 吾爱破解论坛 / ida64.exe。 安装包相对位置 ida8.3/ida64.exe。
+ctftools-all-in-one/ida8.3/qwingraph.exe,助手进程,WinGraph（IDA 附带）,位于 ida8.3，映像内含 WinGraph 标记。 安装包相对位置 ida8.3/qwingraph.exe。
+ctftools-all-in-one/misc/010EditorPortable.exe,同款别名,010 Editor,具名来源表将此入口和另一份程序都归入 010 Editor。 安装包相对位置 misc/edit010/010EditorPortable.exe。
+ctftools-all-in-one/misc/_mmsstv_MMSSTV113A.exe,安装器,MMSSTV,PE 产品 MMSSTV，描述 MMSSTV Setup。 安装包相对位置 misc/MMSSTV/_mmsstv_MMSSTV113A.exe。
+ctftools-all-in-one/misc/aaa.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 misc/aaa.exe。
+ctftools-all-in-one/misc/assistant.exe,文档,Qt Assistant,010 Editor 的 AppData 内含 Qt Assistant，为 Qt 帮助查看器。 PE 产品 Qt5，描述 Qt Assistant，原始文件 assistant.exe。 安装包相对位置 misc/edit010/AppData/assistant.exe。
+ctftools-all-in-one/misc/audiorepeater_ks.exe,同款别名,Audio Repeater,VAC 各架构目录的 Kernel Streaming 版本；版本描述为 Audio transfer application。 PE 产品 Audio Repeater (Kernel Streaming)，描述 Audio transfer application，原始文件 audiorepeater_ks.exe。 安装包相对位置 misc/vac470/arm64/audiorepeater_ks.exe。 原始候选键合并了 3 个同名位置。
+ctftools-all-in-one/misc/c2pfree.exe,工具主界面,ceb2pdf,PE 产品 ceb2pdf，描述 Microsoft 基础类应用程序，原始文件 ceb2pdf.exe。 安装包相对位置 misc/fD/c2pfree.exe。
+ctftools-all-in-one/misc/Decode_Too.jar,工具主界面,Decode Tools,Maven 工件目录为 org.example/Decode_Tools_v1.0，入口 org.ui.StartGUi 同时引用 JFrame 和 SwingUtilities。 安装包相对位置 misc/Decode_Too.jar。
+ctftools-all-in-one/misc/Getall.jar,同款别名,IWannaGetAll,入口窗口标题为 I Wanna Get All，版本 1.4；与天狐根级 gui_scan/API-T00L_v1.2.jar 的 SHA-256 相同（a8bb61e4f74f1f89…）。 安装包相对位置 misc/Getall.jar。
+ctftools-all-in-one/misc/java反汇编.jar,工具主界面,Bytecode Viewer,Manifest 主类 the.bytecode.club.bytecodeviewer.BytecodeViewer。 主类 the.bytecode.club.bytecodeviewer.BytecodeViewer。 安装包相对位置 misc/java反汇编.jar。
+ctftools-all-in-one/misc/jietu.exe,工具主界面,QQ 拼音截屏工具,PE 产品 QQ拼音截屏工具，原始文件 QQPYSnapShot.exe。 安装包相对位置 misc/jietu/jietu.exe。
+ctftools-all-in-one/misc/konk.exe,工具主界面,锁屏程序,PE 产品 锁屏程序。 安装包相对位置 misc/suop/konk.exe。
+ctftools-all-in-one/misc/main_passwd_create.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 misc/dict_create/main_passwd_create.exe。
+ctftools-all-in-one/misc/name_passwd_jiaocha.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 misc/dict_create/name_passwd_jiaocha.exe。
+ctftools-all-in-one/misc/OGR.exe,工具主界面,Outguess Rebirth,该版本目录仅含一个 EXE 及配置、语言资源；同目录六个 OGR 语言 DLL 都含 Outguess Rebirth 的产品文字。 安装包相对位置 misc/ot/Outguess Rebirth_1-3/OGR.exe。
+ctftools-all-in-one/misc/PassViewer.exe,工具主界面,窗口文本探测器,PE 产品 窗口文本探测器，原始文件 窗口文本探测器.exe。 安装包相对位置 misc/xingaho/PassViewer.exe。
+ctftools-all-in-one/misc/Share on SoundCloud.exe,助手进程,Adobe Audition,随装于 Adobe Audition CC，原始程序名 soundcloud.exe，对应 Desktop Sharing Kit 组件。 安装包相对位置 misc/AdobeAudition/Adobe Audition CC/Share on SoundCloud.exe。
+ctftools-all-in-one/misc/sm.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 misc/sm.exe。
+ctftools-all-in-one/misc/vcctlpan.exe,助手进程,Virtual Audio Cable,VAC 发行目录的映像内含 Virtual Audio Cable Control Panel 标题。 安装包相对位置 misc/vac470/arm64/vcctlpan.exe。 原始候选键合并了 3 个同名位置。
+ctftools-all-in-one/misc/WiresharkPortable64.exe,同款别名,Wireshark,PE 产品 Wireshark Portable (64-bit)，描述 Wireshark Portable (64-bit) (PortableApps.com Launcher)，原始文件 WiresharkPortable64.exe。 安装包相对位置 misc/WiresharkPortable64.exe。
+ctftools-all-in-one/misc/ziyu.exe,工具主界面,资源助手,PE 产品 资源助手，描述 CPU内存网速源监控。 安装包相对位置 misc/ziy/ziyu.exe。
+ctftools-all-in-one/nan/BlueTeam_ABC_123.jar,待辨认,,主类 orrg.example.App。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 nan/BlueTeam_ABC_123.jar。
+ctftools-all-in-one/newUP/antlr4-4.9.3.jar,助手进程,ANTLR 4,位于 Android Killer 的 dex2jar/lib，Manifest 为 ANTLR 4 Tool 和 org.antlr.v4.Tool。 安装包相对位置 newUP/androidkiller/bin/dex2jar/lib/antlr4-4.9.3.jar。
+ctftools-all-in-one/newUP/ApkScan-PKID.jar,助手进程,ApkScan-PKID,Android Killer 的 cfgs/externaltools.ini 同时声明名称 ApkScan-PKID 和该 JAR 的精确路径，随附 README 也把它列为外部工具。 安装包相对位置 newUP/androidkiller/tools/ApkScan/ApkScan-PKID.jar。
+ctftools-all-in-one/newUP/DataTransfer.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.Transfer，原始文件 DataTransfer.exe。 安装包相对位置 newUP/NetAnalyzer/DataTransfer.exe。
+ctftools-all-in-one/newUP/decrypto.jar,工具主界面,Decrypto,主类 decrypto.gui.DecryptoGUI。 安装包相对位置 newUP/windec/decrypto.jar。
+ctftools-all-in-one/newUP/erjinzhi.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 newUP/er/erjinzhi.exe。
+ctftools-all-in-one/newUP/fl.exe,同款别名,FileLocator Pro,PE 产品 FileLocator Pro -- Professional file searching utility，描述 苦瓜甘甜（wszjf）制作，原始文件 FileLocatorPro.exe。 安装包相对位置 newUP/fl.exe。
+ctftools-all-in-one/newUP/IPOP.EXE,工具主界面,IPOP,PE 产品 IPOP，描述 IPOP V4.0。 安装包相对位置 newUP/IPOP.EXE。
+ctftools-all-in-one/newUP/jadx-gui-dev-all.jar,同款别名,JADX GUI,主类 jadx.gui.JadxGUI。 安装包相对位置 newUP/jadx-gui-dev-all.jar。
+ctftools-all-in-one/newUP/jwt_GUI.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 newUP/ceshi/jwt_GUI.exe。
+ctftools-all-in-one/newUP/mbpoll.exe,工具主界面,Modbus Poll,PE 产品 Modbus Poll，描述 Modbus Poll application file，原始文件 mbpoll.EXE。 安装包相对位置 newUP/modebus/mbpoll.exe。
+ctftools-all-in-one/newUP/MgsExpress.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 MgsExpress，原始文件 MgsExpress.exe。 安装包相对位置 newUP/NetAnalyzer/MgsExpress.exe。
+ctftools-all-in-one/newUP/MgsNotepad.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 MgsNotepad，原始文件 MgsNotepad.exe。 安装包相对位置 newUP/NetAnalyzer/MgsNotepad.exe。
+ctftools-all-in-one/newUP/MobaXterm_CHS.exe,同款别名,MobaXterm,PE 产品 MobaXterm。 安装包相对位置 newUP/MobaXterm/MobaXterm_CHS.exe。
+ctftools-all-in-one/newUP/NetAnalyzer.CmdConfig.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.CmdConfig，原始文件 NetAnalyzer.CmdConfig.exe。 安装包相对位置 newUP/NetAnalyzer/NetAnalyzer.CmdConfig.exe。
+ctftools-all-in-one/newUP/NetAnalyzer.Convert.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.Convert，原始文件 NetAnalyzer.Convert.exe。 安装包相对位置 newUP/NetAnalyzer/NetAnalyzer.Convert.exe。
+ctftools-all-in-one/newUP/NetAnalyzer.Eval.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.Eval，原始文件 NetAnalyzer.Eval.exe。 安装包相对位置 newUP/NetAnalyzer/NetAnalyzer.Eval.exe。
+ctftools-all-in-one/newUP/NetAnalyzer.ExTools.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.ExTools，原始文件 NetAnalyzer.ExTools.exe。 安装包相对位置 newUP/NetAnalyzer/NetAnalyzer.ExTools.exe。
+ctftools-all-in-one/newUP/NetAnalyzer.IPPostion.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.IPPostion，原始文件 NetAnalyzer.IPPostion.exe。 安装包相对位置 newUP/NetAnalyzer/NetAnalyzer.IPPostion.exe。
+ctftools-all-in-one/newUP/NetAnalyzer.Ping.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.Ping，原始文件 NetAnalyzer.Ping.exe。 安装包相对位置 newUP/NetAnalyzer/Mods/NetAnalyzer.Ping/NetAnalyzer.Ping.exe。
+ctftools-all-in-one/newUP/NetAnalyzer.Query.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.Query，原始文件 NetAnalyzer.Query.exe。 安装包相对位置 newUP/NetAnalyzer/Mods/NetAnalyzer.Query/NetAnalyzer.Query.exe。
+ctftools-all-in-one/newUP/NetAnalyzer.Update.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 NetAnalyzer.Update，原始文件 NetAnalyzer.Update.exe。 安装包相对位置 newUP/NetAnalyzer/NetAnalyzer.Update.exe。
+ctftools-all-in-one/newUP/PacketsMaker.exe,助手进程,NetAnalyzer,程序随 newUP/NetAnalyzer 分发，各组件可由各自 PE 产品或文件描述区分。 PE 产品 PacketsMaker，原始文件 PacketsMaker.exe。 安装包相对位置 newUP/NetAnalyzer/PacketsMaker.exe。
+ctftools-all-in-one/newUP/RegDll32.exe,助手进程,Honeyview,随装于 Honeyview/etc，两个架构的映像均有 Bandisoft 和 DllRegisterServer 标记。 安装包相对位置 newUP/Honeyview/etc/RegDll32.exe。
+ctftools-all-in-one/newUP/RegDll64.exe,助手进程,Honeyview,随装于 Honeyview/etc，两个架构的映像均有 Bandisoft 和 DllRegisterServer 标记。 安装包相对位置 newUP/Honeyview/etc/RegDll64.exe。
+ctftools-all-in-one/newUP/sscom5.13.1.exe,工具主界面,SSCOM,现场读取桌面 SSCOM.lnk，它的目标精确指向这一文件。 安装包相对位置 newUP/sscom5.13.1.exe。
+ctftools-all-in-one/newUP/WinPcap_4_1_3.exe,安装器,WinPcap,PE 产品 WinPcap 4.1.3，描述 WinPcap 4.1.3 installer。 安装包相对位置 newUP/NetAnalyzer/WinPcap_4_1_3.exe。
+ctftools-all-in-one/OCR/ScrollView.jar,助手进程,Tesseract ScrollView,随装于 OCR/tessdata，Manifest 的主类为 com/google/scrollview/ScrollView；属于独立的查看组件。 安装包相对位置 OCR/tessdata/ScrollView.jar。
+ctftools-all-in-one/Ollama/env_set.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 Ollama/env_set.exe。
+ctftools-all-in-one/Ollama/new_jiemian.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 Ollama/new_jiemian.exe。
+ctftools-all-in-one/Ollama/ollama app.exe,工具主界面,Ollama,应用内嵌 Go 模块标记 github.com/ollama/ollama，位于同名 Ollama 安装目录。 安装包相对位置 Ollama/ollama app.exe。
+ctftools-all-in-one/qalculate/qalculate-gtk.exe,工具主界面,Qalculate!（GTK）,映像同时含 Qalculate!、qalculate-gtk 和 libqalculate。 安装包相对位置 qalculate/qalculate-gtk.exe。
+ctftools-all-in-one/qalculate/qalculate-qt.exe,工具主界面,Qalculate!（Qt）,映像同时含 Qalculate!、qalculate-qt 和 libqalculate。 安装包相对位置 qalculate/qalculate-qt.exe。
+ctftools-all-in-one/qemu/dnSpy.Console.exe,助手进程,dnSpy,随装在 dnSpy 目录，PE 产品标明 Console 程序。 PE 产品 dnSpy.Console，原始文件 dnSpy.Console.dll。 安装包相对位置 qemu/dnSpy/dnSpy.Console.exe。
+ctftools-all-in-one/qemu/fhzx.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 qemu/fhzx.exe。
+ctftools-all-in-one/R-Studio/helpview.exe,文档,R-Studio,位于 App/RStudio，版本产品是 Help View，为帮助查看入口。 PE 产品 Help View，描述 helpview，原始文件 helpview.exe。 安装包相对位置 R-Studio/App/RStudio/helpview.exe。
+ctftools-all-in-one/R-Studio/iposfd.exe,助手进程,R-Studio,RStudio32.exe 和 RStudio64.exe 的二进制均直接引用 iposfd.exe；同目录含对应文件。 安装包相对位置 R-Studio/App/RStudio/iposfd.exe。
+ctftools-all-in-one/R-Studio/rloginsrv.exe,助手进程,R-Studio,位于 App/RStudio，程序内嵌 R-Studio 品牌，与同目录两个架构的主界面文件分离。 安装包相对位置 R-Studio/App/RStudio/rloginsrv.exe。
+ctftools-all-in-one/R-Studio/RStudio32.exe,同款别名,R-Studio,32 位和 64 位文件同在 App/RStudio，版本资源均指向 R-Studio.exe。 PE 产品 R-Studio，原始文件 R-Studio.exe。 安装包相对位置 R-Studio/App/RStudio/RStudio32.exe。
+ctftools-all-in-one/R-Studio/RStudio64.exe,同款别名,R-Studio,32 位和 64 位文件同在 App/RStudio，版本资源均指向 R-Studio.exe。 PE 产品 R-Studio，原始文件 R-Studio.exe。 安装包相对位置 R-Studio/App/RStudio/RStudio64.exe。
+ctftools-all-in-one/R-Studio/RStudioPortable.exe,同款别名,R-Studio,随装便携入口，版本描述直接标明 Portable Launcher。 PE 产品 R-Studio，描述 R-Studio Portable Launcher，原始文件 RStudioPortable.exe。 安装包相对位置 R-Studio/RStudioPortable.exe。
+ctftools-all-in-one/regex101-proxy-master/zhengzebiaodashi_re.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 regex101-proxy-master/zhengzebiaodashi_re.exe。
+ctftools-all-in-one/snapshot_2024-07-21_20-36/DLLLoader64_A884.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 snapshot_2024-07-21_20-36/release/x64/DLLLoader64_A884.exe。
+ctftools-all-in-one/snapshot_2024-07-21_20-36/loaddll.exe,助手进程,x64dbg,随装的 x32dbg.dll 和 x64dbg.dll 均直接引用 loaddll.exe；两个架构子目录各有同名文件。 安装包相对位置 snapshot_2024-07-21_20-36/release/x32/loaddll.exe。 原始候选键合并了 2 个同名位置。
+ctftools-all-in-one/snapshot_2024-07-21_20-36/x96dbg.exe,同款别名,x64dbg,快照的 release 中有 x32、x64 子目录，x96dbg.exe 的 PE 产品是 x64dbg。 PE 产品 x64dbg。 安装包相对位置 snapshot_2024-07-21_20-36/release/x96dbg.exe。
+ctftools-all-in-one/ToolsFx/StegSolve-1.5-alpha1.jar,同款别名,StegSolve,具名来源表将此入口和另一份程序都归入 StegSolve。 这份程序的版本或 JAR 元数据为 主类 stegsolve.StegSolve。 安装包相对位置 ToolsFx/lib/StegSolve-1.5-alpha1.jar。
+ctftools-all-in-one/tscan/TscanPlus_Win_Amd64.exe,工具主界面,TscanPlus,PE 产品 TscanPlus。 安装包相对位置 tscan/TscanPlus_Win_Amd64.exe。
+ctftools-all-in-one/ttp/main_clclclclclclclcl.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 ttp/up5/main_clclclclclclclcl.exe。
+ctftools-all-in-one/ttp/main_yuanchengxiezhu.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 ttp/up5/main_yuanchengxiezhu.exe。
+ctftools-all-in-one/up2/launcher_v0.1_with_burpsuite_pro_v2024.7.exe,安装器,7-Zip 自解压封装,版本描述为 7z Setup SFX (x64)，仅辨认外层自解压包。 PE 产品 7-Zip SFX，描述 7z Setup SFX (x64)，原始文件 7ZSfxMod_x64.exe。 安装包相对位置 up2/BurpSuite/launcher_v0.1_with_burpsuite_pro_v2024.7.exe。
+ctftools-all-in-one/up2/plugin-container.exe,助手进程,Firefox,PE 产品 Firefox，描述 Plugin Container for Firefox，原始文件 plugin-container.exe。 安装包相对位置 up2/Firefox/firefox/plugin-container.exe。
+ctftools-all-in-one/up2/Struts2_19.32.jar,工具主界面,Struts2 GUI,桌面 Struts2 GUI.lnk 启动参数精确引用这个 JAR，主类引用 Swing JFrame 和 EventQueue。 安装包相对位置 up2/Struts2_19.32.jar。
+ctftools-all-in-one/up3/ThinkPHP.jar,工具主界面,ThinkPHP GUI,桌面 ThinkPHP GUI.lnk 精确引用此 JAR，JavaFX 入口的窗口标题写有 ThinkPHP 综合利用工具 V2.4.2。 安装包相对位置 up3/ThinkPHP.jar。
+ctftools-all-in-one/up3/wish.exe,助手进程,Tcl/Tk Wish,随套件运行库分发，版本产品和原始文件均指向 Tk 8.6 的 Wish 解释器。 PE 产品 Tk 8.6 for Windows，描述 Wish Application，原始文件 wish86.exe。 安装包相对位置 up3/yinjia/Library/bin/wish.exe。
+ctftools-all-in-one/up3/wish86.exe,助手进程,Tcl/Tk Wish,随套件运行库分发，版本产品和原始文件均指向 Tk 8.6 的 Wish 解释器。 PE 产品 Tk 8.6 for Windows，描述 Wish Application，原始文件 wish86.exe。 安装包相对位置 up3/yinjia/Library/bin/wish86.exe。
+ctftools-all-in-one/up3/wish86t.exe,助手进程,Tcl/Tk Wish,随套件运行库分发，版本产品和原始文件均指向 Tk 8.6 的 Wish 解释器。 PE 产品 Tk 8.6 for Windows，描述 Wish Application，原始文件 wish86.exe。 安装包相对位置 up3/yinjia/Library/bin/wish86t.exe。
+ctftools-all-in-one/up4/gimp-3.exe,同款别名,GIMP,具名来源表将此入口和另一份程序都归入 GIMP。 这份程序的版本或 JAR 元数据为 GNU Image Manipulation Program / gimp-3.0.exe。 安装包相对位置 up4/gimp/bin/gimp-3.exe。
+ctftools-all-in-one/up4/gimp.exe,同款别名,GIMP,具名来源表将此入口和另一份程序都归入 GIMP。 这份程序的版本或 JAR 元数据为 GNU Image Manipulation Program / gimp-3.0.exe。 安装包相对位置 up4/gimp/bin/gimp.exe。
+ctftools-all-in-one/up4/goat-exercise-c.exe,助手进程,GIMP,两项均随 GIMP 的 extensions/org.gimp.extension.goat-exercises 分发，C 变体的版本描述为 GNU Image Manipulation Program Plug-In。 安装包相对位置 up4/gimp/lib/gimp/3.0/extensions/org.gimp.extension.goat-exercises/goat-exercise-c.exe。
+ctftools-all-in-one/up4/goat-exercise-vala.exe,助手进程,GIMP,两项均随 GIMP 的 extensions/org.gimp.extension.goat-exercises 分发，C 变体的版本描述为 GNU Image Manipulation Program Plug-In。 安装包相对位置 up4/gimp/lib/gimp/3.0/extensions/org.gimp.extension.goat-exercises/goat-exercise-vala.exe。
+ctftools-all-in-one/upD/AI-NetGuard-v1.0.1-win.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 upD/sj/AI-NetGuard-v1.0.1-win.exe。
+ctftools-all-in-one/upD/Beyond.exe,助手进程,Beyond Compare,PE 产品 Beyond Compare，描述 Beyond Compare Clipboard Compare，原始文件 BCClipboard.exe。 安装包相对位置 upD/Beyond.exe。
+ctftools-all-in-one/upD/d_manage.exe,助手进程,D盾防火墙管理程序,PE 产品 D盾_防火墙。 安装包相对位置 upD/sj/d_safe_2.1.8.6/Modules/d_manage.exe。
+ctftools-all-in-one/upD/D_Safe_Manage.exe,工具主界面,D盾防火墙管理程序,PE 产品 D盾_防火墙，描述 D盾_管理程序。 安装包相对位置 upD/sj/d_safe_2.1.8.6/D_Safe_Manage.exe。
+ctftools-all-in-one/upD/diel.exe,同款别名,Detect It Easy,PE 产品 Detect It Easy，描述 Detect It Easy(DiE)，原始文件 diel.exe。 安装包相对位置 upD/die_win64_portable_3.10_x64/diel.exe。
+ctftools-all-in-one/upD/EXEkun.exe,待辨认,,PE 产品 李由。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 upD/EXEkun.exe。
+ctftools-all-in-one/upD/imageIN_Beta1.0.exe,同款别名,imageIN,PE 产品 imageIN，描述 图影 测试版。 安装包相对位置 upD/imageIN_Beta1.0.exe。
+ctftools-all-in-one/upD/netstat.exe,待辨认,,PE 产品 李由。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 upD/netstat.exe。
+ctftools-all-in-one/upD/qrcode.exe,工具主界面,二维码读取器,qrcode_reader 中的程序内含 QR Research 品牌，随附 qr_readme.pdf 与操作界面词表 Lan_En.ini。 安装包相对位置 upD/qrcode_reader/qrcode.exe。
+ctftools-all-in-one/upD/timechange.exe,工具主界面,文件属性修改,PE 产品 文件属性修改，描述 李由。 安装包相对位置 upD/timechange.exe。
+ctftools-all-in-one/upD/wbStego4.3open.exe,工具主界面,wbStego4 Open,安装目录和程序内嵌的 wbStego4 品牌相符，该文件的发行名标明 open。 安装包相对位置 upD/wbStego4/wbStego4.3open.exe。
+ctftools-all-in-one/VeraCrypt/VeraCrypt-x64.exe,同款别名,VeraCrypt,PE 产品 VeraCrypt，原始文件 VeraCrypt.exe。 安装包相对位置 VeraCrypt/VeraCrypt-x64.exe。
+ctftools-all-in-one/VeraCrypt/VeraCryptExpander-x64.exe,助手进程,VeraCrypt,PE 产品 VeraCrypt，描述 VeraCrypt Expander，原始文件 VeraCryptExpander.exe。 安装包相对位置 VeraCrypt/VeraCryptExpander-x64.exe。
+ctftools-all-in-one/VeraCrypt/VeraCryptFormat-x64.exe,助手进程,VeraCrypt,PE 产品 VeraCrypt，描述 VeraCrypt Format，原始文件 VeraCrypt Format.exe。 安装包相对位置 VeraCrypt/VeraCryptFormat-x64.exe。
+ctftools-all-in-one/web/WifiCrackTool.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 web/wifi/WifiCrackTool.exe。
+ctftools-all-in-one/Wireshark/liyou.exe,待辨认,,PE 产品 'ctftools-all-in-one'，描述 liyou.exe。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 Wireshark/liyou.exe。
+ctftools-all-in-one/yafu/jietu_APP_NAme.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 yafu/jietu_APP_NAme.exe。
+ctftools-all-in-one/yafu/JmolData.jar,助手进程,Jmol,JAR 位于 SageMath 的 share/jmol，Manifest 主类是 org.openscience.jmol.app.JmolData。 安装包相对位置 yafu/sage/SageMath/runtime/opt/sagemath-9.3/local/share/jmol/JmolData.jar。
+ctftools-all-in-one/yafu/mintty.exe,同款别名,mintty,具名来源表将此入口和另一份程序都归入 mintty。 这份程序的版本或 JAR 元数据为 mintty / Terminal。 安装包相对位置 yafu/sage/SageMath/runtime/bin/mintty.exe。
+ctftools-all-in-one/yafu/run.exe,助手进程,Cygwin run,SageMath 随装 Cygwin 包的 etc/setup/run.lst.gz 包含 usr/bin/run.exe，手册 run.1.gz 称其为隐藏控制台窗口的程序启动器。 安装包相对位置 yafu/sage/SageMath/runtime/bin/run.exe。
+ctftools-all-in-one/zen/AntSword.exe,同款别名,中国蚁剑,蚁剑 Loader 分发目录，产品名 AntSword，与天狐正式入口对应。 PE 产品 AntSword，原始文件 AntSword.exe。 安装包相对位置 zen/web/yijian/AntSword-Loader-v4.0.3-win32-x64/AntSword.exe。
+ctftools-all-in-one/zen/bb.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 zen/bb.exe。
+ctftools-all-in-one/zen/hex_to_file.exe,工具主界面,HEX to file（tomeko）,随附站点的 online_tools/hex_to_file.php 为大数据集推荐该 EXE，链接精确指向 bin/hex_to_file/hex_to_file.exe。 安装包相对位置 zen/php-7.2.30-Win32-VC15-x64/tomeko.net/bin/hex_to_file/hex_to_file.exe。
+ctftools-all-in-one/zen/KaKaDaWPF.exe,工具主界面,KaKaDaWPF,PE 产品 KaKaDaWPF，原始文件 KaKaDaWPF.exe。 安装包相对位置 zen/new/KaKaDaWPF/KaKaDaWPF.exe。
+ctftools-all-in-one/zen/miniscope_setup.exe,安装器,miniscope,描述 miniscope Setup。 安装包相对位置 zen/php-7.2.30-Win32-VC15-x64/tomeko.net/bin/miniscope/miniscope_setup.exe。
+ctftools-all-in-one/zen/php-win.exe,助手进程,PHP,版本描述为 CLI，属于 PHP 发行包的后台/无控制台窗口入口。 PE 产品 PHP，描述 CLI，原始文件 php-win.exe。 安装包相对位置 zen/php-7.2.30-Win32-VC15-x64/php-win.exe。
+ctftools-all-in-one/zen/wish.exe,助手进程,Tcl/Tk Wish,随套件运行库分发，版本产品和原始文件均指向 Tk 8.6 的 Wish 解释器。 PE 产品 Tk 8.6 for Windows，描述 Wish Application，原始文件 wish86.exe。 安装包相对位置 zen/githack/mingw64/bin/wish.exe。
+ctftools-all-in-one/zen/wish86.exe,助手进程,Tcl/Tk Wish,随套件运行库分发，版本产品和原始文件均指向 Tk 8.6 的 Wish 解释器。 PE 产品 Tk 8.6 for Windows，描述 Wish Application，原始文件 wish86.exe。 安装包相对位置 zen/githack/mingw64/bin/wish86.exe。
+ctftools-all-in-one/主工具目录/f5.jar,助手进程,F5（命令行）,JAR 主类包含 F5 的命令行帮助和文件参数提示；原候选筛选命中了附带界面库。 主类 Main。 安装包相对位置 f5.jar。
+ctftools-all-in-one/主工具目录/gps.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 gps.exe。
+ctftools-all-in-one/主工具目录/jsncxuwd_oppa.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 jsncxuwd_oppa.exe。
+ctftools-all-in-one/主工具目录/pingscan.exe,待辨认,,PE 产品 liyou。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 pingscan.exe。
+ctftools-all-in-one/主工具目录/PRO.exe,工具主界面,Process Monitor,PE 产品 Sysinternals Procmon，描述 Process Monitor。 安装包相对位置 PRO.exe。
+ctftools-all-in-one/主工具目录/stegsolve.exe,同款别名,StegSolve,具名来源表将此入口和另一份程序都归入 StegSolve。 安装包相对位置 stegsolve.exe。
+ctftools-all-in-one/主工具目录/StegSolve.jar,同款别名,StegSolve,具名来源表将此入口和另一份程序都归入 StegSolve。 这份程序的版本或 JAR 元数据为 主类 stegsolve.StegSolve。 安装包相对位置 StegSolve.jar。
+ctftools-all-in-one/主工具目录/维吉尼亚爆破.exe,待辨认,,未找到能确认身份的产品版本字段。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 维吉尼亚爆破.exe。
+天狐工具箱/0x7eTeamTools/0x7e.jar,工具主界面,0x7eTeamTools,天狐 config/tools.json 将此精确路径列为“0x7eTeamTools”（JAVA8(图形化)）。 主类 com.sec421.Main。 安装包相对位置 gui_scan/0x7eTeamTools/0x7e.jar。
+天狐工具箱/alien/CefSharp.BrowserSubprocess.exe,助手进程,CefSharp,PE 产品 CefSharp，描述 CefSharp.BrowserSubprocess，原始文件 CefSharp.BrowserSubprocess.exe。 安装包相对位置 gui_webshell/alien/CefSharp.BrowserSubprocess.exe。
+天狐工具箱/alien/WebShell.exe,工具主界面,Alien,天狐 config/tools.json 将此精确路径列为“Alien”（GUI应用）。 PE 产品 WebShell，原始文件 WebShell.exe。 安装包相对位置 gui_webshell/alien/WebShell.exe。
+天狐工具箱/AntSword/AntSword.exe,工具主界面,中国蚁剑,天狐 config/tools.json 将此精确路径列为“中国蚁剑”（GUI应用）。 PE 产品 AntSword，原始文件 AntSword.exe。 安装包相对位置 gui_webshell/AntSword/AntSword-Loader-v4.0.3-win32-x64/AntSword.exe。
+天狐工具箱/apitool/API-Explorer_v1.0.1.exe,工具主界面,API接管利用工具,天狐 config/tools.json 将此精确路径列为“API接管利用工具”（GUI应用）。 安装包相对位置 gui_scan/apitool/API-Explorer_v1.0.1.exe。
+天狐工具箱/apitool/API-T00L_v1.2.jar,工具主界面,API渗透利用工具,天狐 config/tools.json 将此精确路径列为“API渗透利用工具”（JAVA8(图形化)）。 主类 gui.HttpPacketToolGUI。 安装包相对位置 gui_scan/apitool/API-T00L_v1.2.jar。
+天狐工具箱/appinfo/appmsg.jar,工具主界面,APP检测利用工具,天狐 config/tools.json 将此精确路径列为“APP检测利用工具”（JAVA11(图形化)）。 主类 ApkmsgMain。 安装包相对位置 gui_scan/appinfo/APPjc/appmsg.jar。
+天狐工具箱/apt/IWannaGetAll-vFinal.jar,工具主界面,IWannaGetAll,天狐正式入口指向此 JAR；其主类使用 JavaFX 窗口，归档内含实际界面布局。 天狐 config/tools.json 将此精确路径列为“IWannaGetAll”（JAVA8）。 安装包相对位置 gui_scan/apt/IWannaGetAll-vFinal.jar。
+天狐工具箱/apt/SpringBypassJDK17.jar,待辨认,,主类 Main。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 gui_scan/apt/config/SpringBypassJDK17.jar。
+天狐工具箱/auxtools/AuxTools.exe,工具主界面,AuxTools,天狐 config/tools.json 将此精确路径列为“AuxTools”（GUI应用）。 安装包相对位置 gui_other/auxtools/AuxTools.exe。
+天狐工具箱/Behinder-Mode/Behinder-Mode.jar,同款别名,Behinder,天狐称冰蝎3魔改版；JAR 主类 net.rebeyond.behinder.ui.Main 可交叉核对。 天狐 config/tools.json 将此精确路径列为“冰蝎3魔改版”（JAVA8(图形化)）。 安装包相对位置 gui_webshell/Behinder-Mode/Behinder-Mode.jar。
+天狐工具箱/Behinder/Behinder.jar,同款别名,Behinder,具名来源表将此入口和另一份程序都归入 Behinder。 这份程序的版本或 JAR 元数据为 主类 net.rebeyond.behinder.ui.Launcher。 安装包相对位置 gui_webshell/Behinder/Behinder.jar。
+天狐工具箱/Behinder4/Behinder.jar,同款别名,Behinder,具名来源表将此入口和另一份程序都归入 Behinder。 这份程序的版本或 JAR 元数据为 主类 net.rebeyond.behinder.ui.Launcher。 安装包相对位置 gui_webshell/Behinder4/Behinder.jar。
+天狐工具箱/bjx11/bjx.exe,工具主界面,北极熊综合利用工具,天狐 config/tools.json 将此精确路径列为“北极熊综合利用工具”（GUI应用）。 描述 一款网络安全审计工具。 安装包相对位置 gui_shouji/bjx11/bjx.exe。
+天狐工具箱/bjx11/Polarscan.exe,待辨认,,描述 Scanning tool。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 gui_shouji/bjx11/Polarscan.exe。
+天狐工具箱/burpsuite_pro/burp-loader-keygen-2_1_06.jar,助手进程,Burp Suite 第三方加载器,Manifest 指向第三方加载器的界面对话框，与 Burp Suite 正版主界面相区分。 主类 com.LoaderUI.KeygenDialog。 安装包相对位置 gui_other/burpsuite_pro/burp-loader-keygen-2_1_06.jar。
+天狐工具箱/burpsuite_pro/BurpFastJsonScan.jar,助手进程,Burp Suite,所在套件为 Burp Suite，Manifest 的主类是 burp.BurpExtender。 主类 burp.BurpExtender。 安装包相对位置 gui_other/burpsuite_pro/全扫描/BurpFastJsonScan.jar。
+天狐工具箱/burpsuite_pro/BurpFastJsonScan8.jar,助手进程,Burp Suite,所在套件为 Burp Suite，Manifest 的主类是 burp.BurpExtender。 主类 burp.BurpExtender。 安装包相对位置 gui_other/burpsuite_pro/BurpFastJsonScan8.jar。
+天狐工具箱/burpsuite_pro/burpsuite_pro_v2023.5.1.jar,同款别名,Burp Suite,具名来源表将此入口和另一份程序都归入 Burp Suite。 这份程序的版本或 JAR 元数据为 主类 burp.StartBurp。 安装包相对位置 gui_other/burpsuite_pro/burpsuite_pro_v2023.5.1.jar。
+天狐工具箱/burpsuite_pro/BurpSuiteLoader-UI.jar,助手进程,Burp Suite 第三方加载器,Manifest 指向第三方加载器的界面对话框，与 Burp Suite 正版主界面相区分。 主类 com.LoaderUI.KeygenDialog。 安装包相对位置 gui_other/burpsuite_pro/BurpSuiteLoader-UI.jar。
+天狐工具箱/burpsuite_pro/BurpSuiteLoader_v2022.jar,助手进程,Burp Suite 第三方加载器,Manifest 指向第三方加载器的界面对话框，与 Burp Suite 正版主界面相区分。 主类 com.h3110w0r1d.burploaderkeygencn.KeygenForm。 安装包相对位置 gui_other/burpsuite_pro/BurpSuiteLoader_v2022.jar。
+天狐工具箱/burpsuite_pro/FastjsonScan.jar,助手进程,Burp Suite,所在套件为 Burp Suite，Manifest 的主类是 burp.BurpExtender。 主类 burp.BurpExtender。 安装包相对位置 gui_other/burpsuite_pro/FastjsonScan.jar。
+天狐工具箱/burpsuite_pro/Fiora-v0.1-jar-with-dependencies.jar,工具主界面,Fiora,JAR 标题 Fiora，主类 GUI.MainGUI。 安装包相对位置 gui_other/burpsuite_pro/Fiora-v0.1-jar-with-dependencies.jar。
+天狐工具箱/burpsuite_pro/jaccessinspector.exe,助手进程,Java Access Bridge,文件来自随装 JDK 的 bin 目录，版本资源指定为 JDK 自带的 jaccessinspector 或 jaccesswalker。 安装包相对位置 gui_other/burpsuite_pro/jdk/bin/jaccessinspector.exe。
+天狐工具箱/burpsuite_pro/jaccesswalker.exe,助手进程,Java Access Bridge,文件来自随装 JDK 的 bin 目录，版本资源指定为 JDK 自带的 jaccessinspector 或 jaccesswalker。 安装包相对位置 gui_other/burpsuite_pro/jdk/bin/jaccesswalker.exe。
+天狐工具箱/burpsuite_pro/Log4J-Check-1.0.1-SNAPSHOT-jar-with-dependencies.jar,助手进程,Burp Suite 附带组件,两个 JAR 位于 Burp 分发目录，Manifest 主类均为 burp.GeneratePayload。 主类 burp.GeneratePayload。 安装包相对位置 gui_other/burpsuite_pro/Log4J-Check-1.0.1-SNAPSHOT-jar-with-dependencies.jar。
+天狐工具箱/burpsuite_pro/log4j2Scan.jar,助手进程,Burp Suite,所在套件为 Burp Suite，Manifest 的主类是 burp.BurpExtender。 主类 burp.BurpExtender。 安装包相对位置 gui_other/burpsuite_pro/BurpFastJsonScan8/log4j2Scan.jar。 原始候选键合并了 2 个同名位置。
+天狐工具箱/burpsuite_pro/Log4JScan-1.0.0-SNAPSHOT-jar-with-dependencies.jar,助手进程,Burp Suite 附带组件,两个 JAR 位于 Burp 分发目录，Manifest 主类均为 burp.GeneratePayload。 主类 burp.GeneratePayload。 安装包相对位置 gui_other/burpsuite_pro/Log4JScan-1.0.0-SNAPSHOT-jar-with-dependencies.jar。
+天狐工具箱/clash/enableLoopback.exe,助手进程,EnableLoopback,三个宿主工具附带的程序都以 EnableLoopback 为 PE 产品。 PE 产品 EnableLoopback，原始文件 EnableLoopback.exe。 安装包相对位置 gui_other/clash/resources/enableLoopback.exe。
+天狐工具箱/Cobalt_Strike_4.7/Akagi32.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 PE 产品 UACMe，描述 UACMe main module，原始文件 Akagi.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/OLa/scripts/elevate/UACME/UACME/Compiled/Akagi32.exe。
+天狐工具箱/Cobalt_Strike_4.7/Akagi64.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 PE 产品 UACMe，描述 UACMe main module，原始文件 Akagi.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/OLa/scripts/elevate/UACME/UACME/Compiled/Akagi64.exe。
+天狐工具箱/Cobalt_Strike_4.7/bypass.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/TaoWu/script/x64/bypass.exe。 原始候选键合并了 2 个同名位置。
+天狐工具箱/Cobalt_Strike_4.7/cobaltstrike-client.jar,工具主界面,Cobalt Strike,天狐 config/tools.json 将此精确路径列为“CobaltStrike 4.7”（JAVA8）。 主类 aggressor.Aggressor。 安装包相对位置 gui_other/Cobalt_Strike_4.7/cobaltstrike-client.jar。
+天狐工具箱/Cobalt_Strike_4.7/dis_defender.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 PE 产品 Disable-Windows-Defender，原始文件 Disable-Windows-Defender.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/TaoWu/script/dis_defender.exe。
+天狐工具箱/Cobalt_Strike_4.7/encode.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/TaoWu/script/encode.exe。
+天狐工具箱/Cobalt_Strike_4.7/Everything.exe,同款别名,Everything,具名来源表将此入口和另一份程序都归入 Everything。 这份程序的版本或 JAR 元数据为 Everything / Everything.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/LSTAR/scripts/InfoCollect/everything/Everything.exe。
+天狐工具箱/Cobalt_Strike_4.7/FakeLogonScreen.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 PE 产品 FakeLogonScreen，原始文件 FakeLogonScreen.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/LSTAR/scripts/PassCapture/fakelogonscreen_trunk/DOTNET35/FakeLogonScreen.exe。 原始候选键合并了 5 个同名位置。
+天狐工具箱/Cobalt_Strike_4.7/FakeLogonScreenToFile.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 PE 产品 FakeLogonScreen，原始文件 FakeLogonScreen.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/LSTAR/scripts/PassCapture/fakelogonscreen_trunk/DOTNET35/FakeLogonScreenToFile.exe。 原始候选键合并了 5 个同名位置。
+天狐工具箱/Cobalt_Strike_4.7/LadonExp.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 PE 产品 LadonExpBuild，原始文件 LadonExp.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/Ladon9.3.0_20221128/LadonExp.exe。
+天狐工具箱/Cobalt_Strike_4.7/LadonGUI.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 PE 产品 LadonGUI，描述 Ladon，原始文件 LadonGUI.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/Ladon9.3.0_20221128/LadonGUI.exe。
+天狐工具箱/Cobalt_Strike_4.7/SharpRDPThief.vshost.exe,助手进程,Cobalt Strike,实际文件位于该发行包 plugin 下的模块目录，与客户端 JAR 分发位置不同；本行只登记其随附组件身份。 PE 产品 Microsoft® Visual Studio® 2013，描述 vshost.exe。 安装包相对位置 gui_other/Cobalt_Strike_4.7/plugin/OLa/scripts/Intranet_move/RDP/SharpRDPThief/SharpRDPThief.vshost.exe。
+天狐工具箱/Counter-Strike/Counter-Strike.exe,同款别名,Counter-Strike 1.6（天狐工具包）,同目录包装程序的二进制同时引用 javaw 和 cs.jar；后者自带的 resources/about.html 明确给出 Counter-Strike 1.6 的产品名。 安装包相对位置 gui_other/Counter-Strike/Counter-Strike.exe。
+天狐工具箱/Counter-Strike/cs.jar,工具主界面,Counter-Strike 1.6（天狐工具包）,天狐清单直接引用此 JAR，JAR 自带 resources/about.html 标为 Counter-Strike 1.6 / Advanced Threat Tactics。 天狐 config/tools.json 将此精确路径列为“Counter-Strike”（JAVA8(图形化)）。 安装包相对位置 gui_other/Counter-Strike/cs.jar。
+天狐工具箱/decrypt/DecryptToolsV3.0.jar,工具主界面,DecryptTools综合解密,天狐 config/tools.json 将此精确路径列为“DecryptTools综合解密”（JAVA8(图形化)）。 主类 com.decrypttools.MainApplication。 安装包相对位置 gui_scan/decrypt/DecryptToolsV3.0.jar。
+天狐工具箱/dirscan_3.0/scandir-3.0.jar,工具主界面,scandir 3.0,com.fsq.ScandirPlus 主类的字符串池中有窗口名称 scandir 3.0。 主类 com.fsq.ScandirPlus。 安装包相对位置 gui_shouji/dirscan_3.0/scandir-3.0.jar。
+天狐工具箱/docker/DockerAPITool_v0.1.jar,工具主界面,DockerApi未授权利用工具,天狐 config/tools.json 将此精确路径列为“DockerApi未授权利用工具”（JAVA8(图形化)）。 主类 org.example.dockerapitool.StartApplication。 安装包相对位置 gui_scan/docker/DockerAPITool_v0.1.jar。
+天狐工具箱/dogcs_v2.1/XieBroC2.exe,工具主界面,XieBro_C2,天狐 config/tools.json 将此精确路径列为“XieBro_C2”（GUI应用）。 PE 产品 XieBroC2，原始文件 XieBroC2.exe。 安装包相对位置 gui_other/dogcs_v2.1/XieBroC2.exe。
+天狐工具箱/FastJson_JackSon/FastJson_JackSon.jar,工具主界面,Fastjson/Jackson Deserialization Tester,入口 DeserializationTester 引用 Swing JFrame，内嵌窗口标题为 Fastjson/Jackson Deserialization Tester。 安装包相对位置 gui_scan/FastJson_JackSon/FastJson_JackSon.jar。
+天狐工具箱/fiddler/EnableLoopback.exe,助手进程,EnableLoopback,三个宿主工具附带的程序都以 EnableLoopback 为 PE 产品。 PE 产品 EnableLoopback，原始文件 EnableLoopback.exe。 安装包相对位置 gui_other/fiddler/EnableLoopback.exe。
+天狐工具箱/fiddler/FSE2.exe,助手进程,Fiddler,PE 产品 FiddlerScriptEditor，原始文件 FSE2.exe。 安装包相对位置 gui_other/fiddler/ScriptEditor/FSE2.exe。
+天狐工具箱/fiddler/TrustCert.exe,助手进程,Fiddler,PE 产品 Fiddler，描述 TrustCert，原始文件 TrustCert.exe。 安装包相对位置 gui_other/fiddler/TrustCert.exe。
+天狐工具箱/fiddler/运行FiddlerCap.exe,同款别名,FiddlerCap,PE 产品 运行FiddlerCap，原始文件 运行FiddlerCap.exe。 安装包相对位置 gui_other/fiddler/运行FiddlerCap.exe。
+天狐工具箱/finalshell/finalshell.jar,同款别名,FinalShell,具名来源表将此入口和另一份程序都归入 FinalShell。 这份程序的版本或 JAR 元数据为 主类 st。 安装包相对位置 gui_other/finalshell/finalshell.jar。
+天狐工具箱/finalshell/installer_updater.exe,安装器,FinalShell,随 FinalShell 分发，PE 产品为 FinalShell，此安装更新器与 FinalShell 主界面分开登记。 PE 产品 FinalShell。 安装包相对位置 gui_other/finalshell/installer_updater.exe。
+天狐工具箱/finalshell/winpcap_install.exe,安装器,WinPcap,PE 产品 WinPcap 4.1.3，描述 WinPcap 4.1.3 installer。 安装包相对位置 gui_other/finalshell/winpcap_install.exe。
+天狐工具箱/fine/Fine.exe,工具主界面,Fine,天狐 config/tools.json 将此精确路径列为“Fine”（GUI应用）。 PE 产品 Fine。 安装包相对位置 gui_shouji/fine/Fine.exe。
+天狐工具箱/fine/MFinder_windows_amd64.exe,工具主界面,MFinder,天狐 config/tools.json 将此精确路径列为“MFinder”（GUI应用）。 PE 产品 MFinder。 安装包相对位置 gui_shouji/fine/MFinder_windows_amd64.exe。
+天狐工具箱/fofaviewer/MultiplePupils.exe,工具主界面,网络测绘平台综合收集工具,天狐 config/tools.json 将此精确路径列为“网络测绘平台综合收集工具”（GUI应用）。 安装包相对位置 gui_shouji/fofaviewer/MultiplePupils.exe。
+天狐工具箱/foxbypass/FoxBypass_V1.0.exe,工具主界面,FoxBypass分离免杀工具,天狐 config/tools.json 将此精确路径列为“FoxBypass分离免杀工具”（GUI应用）。 PE 产品 FoxBypass，描述 分离免杀加载器工具，原始文件 FoxBypass.exe。 安装包相对位置 gui_other/foxbypass/FoxBypass_V1.0.exe。
+天狐工具箱/foxbypass/ResourceHacker.exe,同款别名,Resource Hacker,"具名来源表将此入口和另一份程序都归入 Resource Hacker。 这份程序的版本或 JAR 元数据为 ResourceHacker / Resource viewer, decompiler & recompiler / ResHack。 安装包相对位置 gui_other/foxbypass/config/ResourceHacker.exe。"
+天狐工具箱/goby/Goby.exe,工具主界面,Goby_v2.4.7_1400+Poc版本,天狐 config/tools.json 将此精确路径列为“Goby_v2.4.7_1400+Poc版本”（GUI应用）。 PE 产品 Goby。 安装包相对位置 gui_scan/goby/goby-win-x64-2.0.5/Goby.exe。
+天狐工具箱/Godzilla/godzilla.jar,同款别名,Godzilla,具名来源表将此入口和另一份程序都归入 Godzilla。 这份程序的版本或 JAR 元数据为 主类 core.ui.MainActivity。 安装包相对位置 gui_webshell/Godzilla/godzilla.jar。
+天狐工具箱/Godzilla/哥斯拉特战版.jar,同款别名,Godzilla,天狐清单明确标作哥斯拉特战版，并给出这个文件作为 GUI 入口。 天狐 config/tools.json 将此精确路径列为“哥斯拉特战版”（JAVA8）。 安装包相对位置 gui_webshell/Godzilla/tz/哥斯拉特战版.jar。
+天狐工具箱/gorailgun/Railgun.exe,工具主界面,Gorailgun,天狐 config/tools.json 将此精确路径列为“Gorailgun”（GUI应用）。 PE 产品 Railgun。 安装包相对位置 gui_other/gorailgun/Railgun.exe。
+天狐工具箱/Gr33k/Gr33k.exe,工具主界面,Gr33k漏洞利用工具集 Win,天狐 config/tools.json 将此精确路径列为“Gr33k漏洞利用工具集 Win”（GUI应用）。 安装包相对位置 gui_scan/Gr33k/Gr33k.exe。
+天狐工具箱/Gr33k/ysoserial-master-6eca5bc740-1.jar,助手进程,Ysoserial,Manifest 的主类是 ysoserial.GeneratePayload，属于生成器入口，未把它列为图形主界面。 主类 ysoserial.GeneratePayload。 安装包相对位置 gui_scan/Gr33k/tool/ysoserial/ysoserial-master-6eca5bc740-1.jar。
+天狐工具箱/Gr33k/ysoserial-master-8eb5cbfbf6-1.jar,助手进程,Ysoserial,Manifest 的主类是 ysoserial.GeneratePayload，属于生成器入口，未把它列为图形主界面。 主类 ysoserial.GeneratePayload。 安装包相对位置 gui_scan/Gr33k/tool/ysoserial/ysoserial-master-8eb5cbfbf6-1.jar。
+天狐工具箱/gui_other/GDA4.10.exe,同款别名,GDA,具名来源表将此入口和另一份程序都归入 GDA。 这份程序的版本或 JAR 元数据为 Gjoy Dex Analysizer / GDA Interactive Decompiler for Android / GDA.EXE。 安装包相对位置 gui_other/GDA4.10.exe。
+天狐工具箱/gui_other/Jawd-1.0-fat.jar,工具主界面,Jawd,主类使用 JavaFX Stage 并加载 FXML，归档中有 com/alphabugx/Jawd.fxml 及同名 Maven 工件。 天狐 config/tools.json 将此精确路径列为“Jawd”（JAVA8）。 安装包相对位置 gui_other/Jawd-1.0-fat.jar。
+天狐工具箱/gui_scan/API-T00L_v1.2.jar,同款别名,IWannaGetAll,SHA-256 与 misc/Getall.jar 完全相同（a8bb61e4f74f1f89…），内嵌 JavaFX 标题为 I Wanna Get All 1.4。天狐另一个 apitool 子目录中的同名文件使用不同主类。 安装包相对位置 gui_scan/API-T00L_v1.2.jar。
+天狐工具箱/gui_scan/jd-gui-1.6.6.jar,同款别名,JD-GUI,具名来源表将此入口和另一份程序都归入 JD-GUI。 这份程序的版本或 JAR 元数据为 主类 org.jd.gui.App。 安装包相对位置 gui_scan/jd-gui-1.6.6.jar。
+天狐工具箱/gui_scan/Liqunkit_tools.jar,待辨认,,主类 JavaLauncherIdea。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 gui_scan/Liqunkit_tools.jar。
+天狐工具箱/gui_scan/MYExploit-2.0.5-SNAPSHOT.jar,工具主界面,MYExploit,天狐 config/tools.json 将此精确路径列为“MYExploit”（JAVA8(图形化)）。 主类 com.achuna33.MainApplication。 安装包相对位置 gui_scan/MYExploit-2.0.5-SNAPSHOT.jar。
+天狐工具箱/gui_scan/oracleShell.jar,工具主界面,OracleShell,天狐 config/tools.json 将此精确路径列为“OracleShell”（JAVA8(图形化)）。 主类 MainWindow。 安装包相对位置 gui_scan/oracleShell.jar。
+天狐工具箱/gui_scan/PotatoTool-2.4-jdk11+.jar,工具主界面,PotatoTool,天狐 config/tools.json 将此精确路径列为“PotatoTool”（JAVA11(图形化)）。 主类 com.potato.potatotool.ToStart。 安装包相对位置 gui_scan/PotatoTool-2.4-jdk11+.jar。
+天狐工具箱/gui_scan/Seay-Svn源代码泄露漏洞利用工具.exe,工具主界面,Seay-Svn源代码泄露漏洞,天狐 config/tools.json 将此精确路径列为“Seay-Svn源代码泄露漏洞”（GUI应用）。 PE 产品 svn_attack，原始文件 svn_attack.exe。 安装包相对位置 gui_scan/Seay-Svn源代码泄露漏洞利用工具.exe。
+天狐工具箱/gui_shouji/webfinder-next.jar,工具主界面,WebFinder_修改版,天狐 config/tools.json 将此精确路径列为“WebFinder_修改版”（JAVA8(图形化)）。 主类 com.webfinder.portscan.PortScan。 安装包相对位置 gui_shouji/webfinder-next.jar。
+天狐工具箱/heapdump/JDumpSpiderGUI-1.0-SNAPSHOT-full.jar,工具主界面,JDumpSpiderGUI,包内含 cn/wanghw/GUI.fxml 和 Maven 工件 cn.wanghw/JDumpSpiderGUI。 主类 cn.wanghw.Main。 安装包相对位置 gui_scan/heapdump/JDumpSpiderGUI-1.0-SNAPSHOT-full.jar。
+天狐工具箱/hengxiang/gogogo-jar-with-dependencies.jar,工具主界面,内网横向移动利用工具,天狐 config/tools.json 将此精确路径列为“内网横向移动利用工具”（JAVA8(图形化)）。 主类 Main。 安装包相对位置 gui_other/hengxiang/gogogo-jar-with-dependencies.jar。
+天狐工具箱/hikvision/hikvision.exe,工具主界面,海康威视综合利用工具,天狐 config/tools.json 将此精确路径列为“海康威视综合利用工具”（GUI应用）。 PE 产品 hikvision漏洞利用工具，原始文件 hikvision漏洞利用工具.dll。 安装包相对位置 gui_scan/hikvision/hikvision.exe。
+天狐工具箱/hvvoaexploit/Exp-Tools-1.3.1-encrypted.jar,工具主界面,OA-Tools,天狐 config/tools.json 将此精确路径列为“OA-Tools”（JAVA8(图形化)）。 主类 fun.fireline.AppStartUp。 安装包相对位置 gui_scan/hvvoaexploit/Exp-Tools-1.3.1-encrypted.jar。
+天狐工具箱/javaly/jadx-gui-1.4.7.exe,同款别名,JADX GUI,具名来源表将此入口和另一份程序都归入 JADX GUI。 这份程序的版本或 JAR 元数据为 jadx-gui / jadx-gui-1.4.7.exe。 安装包相对位置 gui_other/javaly/jadx-gui-1.4.7.exe。
+天狐工具箱/jboss/JavaJboss.jar,工具主界面,JBoss漏洞检测利用工具,天狐 config/tools.json 将此精确路径列为“JBoss漏洞检测利用工具”（JAVA8(图形化)）。 主类 org.xiaohei.Main。 安装包相对位置 gui_scan/jboss/JavaJboss.jar。
+天狐工具箱/jeecg/jeecgExploitss.jar,工具主界面,Jeecg系列综合利用工具,天狐 config/tools.json 将此精确路径列为“Jeecg系列综合利用工具”（JAVA8(图形化)）。 主类 Main。 安装包相对位置 gui_scan/jeecg/jeecgExploitss.jar。
+天狐工具箱/jenkins/JenkinsExploit-GUI-1.3-SNAPSHOT.jar,工具主界面,Jenkins综合利用工具,天狐 config/tools.json 将此精确路径列为“Jenkins综合利用工具”（JAVA8(图形化)）。 主类 fun.fireline.AppStartUp。 安装包相对位置 gui_scan/jenkins/JenkinsExploit-GUI-1.3-SNAPSHOT.jar。
+天狐工具箱/jiamijiemi/BE-BerylEnigma.exe,工具主界面,加密解密小工具(非MD5版),天狐 config/tools.json 将此精确路径列为“加密解密小工具(非MD5版)”（GUI应用）。 安装包相对位置 gui_scan/jiamijiemi/BE-BerylEnigma.exe。
+天狐工具箱/ladon/ChatLadon.exe,助手进程,Ladon,与清单中的 Ladon GUI 同目录，PE 各自标注为该套件的独立组件。 PE 产品 ChatLadon，原始文件 ChatLadon.exe。 安装包相对位置 gui_other/ladon/ChatLadon.exe。
+天狐工具箱/ladon/LadonExp.exe,助手进程,Ladon,与清单中的 Ladon GUI 同目录，PE 各自标注为该套件的独立组件。 PE 产品 LadonExpBuild，原始文件 LadonExp.exe。 安装包相对位置 gui_other/ladon/LadonExp.exe。
+天狐工具箱/ladon/LadonGUI.exe,工具主界面,Ladon GUI,天狐 config/tools.json 将此精确路径列为“Ladon_GUI”（GUI应用）。 PE 产品 LadonGUI，原始文件 LadonGUI.exe。 安装包相对位置 gui_other/ladon/LadonGUI.exe。
+天狐工具箱/ladon/LadonShell.exe,助手进程,Ladon,与清单中的 Ladon GUI 同目录，PE 各自标注为该套件的独立组件。 PE 产品 LadonShell，原始文件 LadonShell.exe。 安装包相对位置 gui_other/ladon/LadonShell.exe。
+天狐工具箱/ladon/LadonStudy.exe,助手进程,Ladon,与清单中的 Ladon GUI 同目录，PE 各自标注为该套件的独立组件。 PE 产品 Ladon Study，原始文件 LadonStudy.exe。 安装包相对位置 gui_other/ladon/LadonStudy.exe。
+天狐工具箱/leiying/SnowShadow.exe,工具主界面,雪影信息收集工具,天狐 config/tools.json 将此精确路径列为“雪影信息收集工具”（GUI应用）。 安装包相对位置 gui_shouji/leiying/SnowShadow_v1.0/SnowShadow.exe。
+天狐工具箱/LiqunKit_1.5.1/LiqunKit_1.6.2_交流版.jar,工具主界面,Liqun工具箱1.6.2,天狐 config/tools.json 将此精确路径列为“Liqun工具箱1.6.2”（JAVA8(图形化)）。 主类 com.liqun.ui.ExpGUI。 安装包相对位置 gui_scan/LiqunKit_1.5.1/LiqunKit_1.6.2_交流版.jar。
+天狐工具箱/mdut/Multiple.Database.Utilization.Tools-2.1.1-Extend-1.2.0-T00ls-jar-with-dependencies.jar,工具主界面,MDUT增强版,天狐 config/tools.json 将此精确路径列为“MDUT增强版”（JAVA8(图形化)）。 主类 main。 安装包相对位置 gui_scan/mdut/Multiple.Database.Utilization.Tools-2.1.1-Extend-1.2.0-T00ls-jar-with-dependencies.jar。
+天狐工具箱/mdut/Multiple.Database.Utilization.Tools-2.1.1-jar-with-dependencies.jar,工具主界面,MDUT,天狐 config/tools.json 将此精确路径列为“MDUT”（JAVA8(图形化)）。 主类 main。 安装包相对位置 gui_scan/mdut/Multiple.Database.Utilization.Tools-2.1.1/Multiple.Database.Utilization.Tools-2.1.1-jar-with-dependencies.jar。
+天狐工具箱/mitan/mitan-jar-with-dependencies.jar,工具主界面,密探渗透测试工具,天狐 config/tools.json 将此精确路径列为“密探渗透测试工具”（JAVA8(图形化)）。 主类 cn.kkbo.mitan.MitanApplication。 安装包相对位置 gui_scan/mitan/mitan-jar-with-dependencies.jar。
+天狐工具箱/nacos/nacos-exploit-3.0.5-jar-with-dependencies.jar,工具主界面,Alibaba Nacos Exploit,JAR 的 Implementation-Title 为 Alibaba Nacos Exploit，入口引用 SwingUtilities。 天狐 config/tools.json 将此精确路径列为“Nacos综合利用工具”（JAVA8）。 安装包相对位置 gui_scan/nacos/nacos-exploit-3.0.5-jar-with-dependencies.jar。
+天狐工具箱/nacos/NacosExploit-1.0.1-SNAPSHOT-jar-with-dependencies1.jar,同款别名,Alibaba Nacos Exploit,Swing 入口的窗口标题包含 Alibaba Nacos Exploit v1.0.1，与同套件的 3.0.5 发行版对应。 主类 org.example.Main。 安装包相对位置 gui_scan/nacos/NacosExploit-1.0.1-SNAPSHOT-jar-with-dependencies1.jar。
+天狐工具箱/nuclei/nuclei-7.4.8.jar,工具主界面,nuclei-plus,天狐配置列作 nuclei 漏洞扫描器；入口文字和配置名为 nuclei-plus，包内有 com.g3g4x5x6/nuclei Maven 工件。 天狐 config/tools.json 将此精确路径列为“nuclei漏洞扫描器”（JAVA11）。 安装包相对位置 gui_scan/nuclei/nuclei-7.4.8.jar。
+天狐工具箱/OAexp/weekoa.exe,工具主界面,OA漏洞检测利用工具,天狐 config/tools.json 将此精确路径列为“OA漏洞检测利用工具”（GUI应用）。 安装包相对位置 gui_scan/OAexp/weekoa.exe。
+天狐工具箱/poc2jar-WINDOWS/poc2jar.jar,工具主界面,Poc2jar,天狐 config/tools.json 将此精确路径列为“Poc2jar”（JAVA8(图形化)）。 主类 main.Main。 安装包相对位置 gui_scan/poc2jar-WINDOWS/poc2jar.jar。
+天狐工具箱/postgre/postgreUtil-1.0-SNAPSHOT-jar-with-dependencies.jar,工具主界面,Postgresql一键利用工具,天狐 config/tools.json 将此精确路径列为“Postgresql一键利用工具”（JAVA8(图形化)）。 主类 main。 安装包相对位置 gui_scan/postgre/postgreUtil-1.0-SNAPSHOT-jar-with-dependencies.jar。
+天狐工具箱/pppscan/pppscan.exe,工具主界面,PPPScan,天狐 config/tools.json 将此精确路径列为“PPPScan”（GUI应用）。 PE 产品 pppscan。 安装包相对位置 gui_scan/pppscan/pppscan.exe。
+天狐工具箱/proxifire/Helper64.exe,助手进程,Proxifier,PE 产品 Proxifier Portable Edition，描述 Proxifier Portable Edition 64-bit Helper，原始文件 Portable.exe。 安装包相对位置 gui_other/proxifire/Helper64.exe。
+天狐工具箱/proxifire/keygen.exe,助手进程,Proxifier 第三方密钥生成器,版本资源自称 Proxifier Keymaker，作为随附第三方组件登记。 描述 Proxifier Keymaker。 安装包相对位置 gui_other/proxifire/keygen.exe。
+天狐工具箱/proxifire/ProxyChecker.exe,助手进程,Proxifier,PE 产品 Proxifier，描述 Proxy Checker，原始文件 ProxyChecker.exe。 安装包相对位置 gui_other/proxifire/ProxyChecker.exe。
+天狐工具箱/proxifire/ServiceManager.exe,助手进程,Proxifier,PE 产品 Proxifier Standard Edition，描述 Proxifier Service Manager，原始文件 ServiceManager.exe。 安装包相对位置 gui_other/proxifire/ServiceManager.exe。
+天狐工具箱/quasar/Quasar.exe,工具主界面,Quasar,PE 产品 Quasar，描述 Quasar Server，原始文件 Quasar.exe。 安装包相对位置 gui_other/quasar/Quasar.exe。
+天狐工具箱/quasar/Quasar_zh-CHS.exe,同款别名,Quasar,两个变体的 PE 产品为 Quasar，文件描述均为 Quasar Server。 天狐 config/tools.json 将此精确路径列为“Quasar最新内部成员汉化版远控”（GUI应用）。 安装包相对位置 gui_other/quasar/Quasar_zh-CHS.exe。
+天狐工具箱/redis-rogue-server/redis.exe,工具主界面,Redis-Tools,天狐 config/tools.json 将此精确路径列为“Redis-Tools”（GUI应用）。 PE 产品 Another Redis Desktop Manager。 安装包相对位置 gui_scan/redis-rogue-server/redis.exe。
+天狐工具箱/RequestTemplate/RequestTemplate.jar,工具主界面,RequestTemplate,天狐 config/tools.json 将此精确路径列为“RequestTemplate”（JAVA8(图形化)）。 主类 com.ln7erface.App。 安装包相对位置 gui_scan/RequestTemplate/RequestTemplate.jar。
+天狐工具箱/Ruoyi-All-master/druid_sessions.jar,待辨认,,主类 Main。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 gui_scan/Ruoyi-All-master/druid_sessions.jar。
+天狐工具箱/Ruoyi-All-master/RuoYiVueScan-v7.exe,工具主界面,若依检测利用Tools,天狐 config/tools.json 将此精确路径列为“若依检测利用Tools”（GUI应用）。 安装包相对位置 gui_scan/Ruoyi-All-master/ruoyitools/RuoYiVueScan-v7.exe。
+天狐工具箱/Ruoyi-All-master/ruoyiVuln.jar,工具主界面,若依漏洞检测利用工具,天狐 config/tools.json 将此精确路径列为“若依漏洞检测利用工具”（JAVA8(图形化)）。 主类 com.ruoyi.Main。 安装包相对位置 gui_scan/Ruoyi-All-master/ruoyiVuln.jar。
+天狐工具箱/rustms/app.exe,工具主界面,MaLoader免杀工具,天狐 config/tools.json 将此精确路径列为“MaLoader免杀工具”（GUI应用）。 PE 产品 MaLoader。 安装包相对位置 gui_other/rustms/app.exe。
+天狐工具箱/shiro/Pyke-Shiro_0.3.jar,工具主界面,Shiro_Attack,天狐 config/tools.json 将此精确路径列为“Shiro_Attack”（JAVA8(图形化)）。 主类 com.sma11new.AppStartUp。 安装包相对位置 gui_scan/shiro/shiro_attack2/Pyke-Shiro_0.3.jar。
+天狐工具箱/shiro/shiro_attack-4.7.0-SNAPSHOT-all.jar,工具主界面,Shiro反序列化利用工具,天狐 config/tools.json 将此精确路径列为“Shiro反序列化利用工具”（JAVA8(图形化)）。 主类 com.summersec.attack.UI.Main。 安装包相对位置 gui_scan/shiro/shiro/shiro_attack-4.7.0-SNAPSHOT-all.jar。
+天狐工具箱/spring/SpringBootVul_GUI.jar,工具主界面,SpringBootVul-GUI,天狐 config/tools.json 将此精确路径列为“SpringBootVul-GUI”（JAVA8(图形化)）。 JAR 标题 Implementation-Version: ，主类 src.main.springboot_vul。 安装包相对位置 gui_scan/spring/SpringBootVul-GUI/SpringBootVul_GUI.jar。
+天狐工具箱/sqlmap/sqlmap_v1.3.2.jar,工具主界面,SQLMAP-GUI,实际目标为 JAR，包含 org/example/toolsui/hello-view.fxml 和 org.example.toolsui.main 入口。 天狐 config/tools.json 将此精确路径列为“SQLMAP-GUI”（Python）。 安装包相对位置 gui_scan/sqlmap/GUI-sqlmap/sqlmap_v1.3.2.jar。
+天狐工具箱/struts2/hyacinth.jar,工具主界面,JAVA框架漏洞利用工具探测工具,天狐 config/tools.json 将此精确路径列为“JAVA框架漏洞利用工具探测工具”（JAVA8(图形化)）。 主类 com.pureqh.ui.UI。 安装包相对位置 gui_scan/struts2/hyacinth.jar。
+天狐工具箱/struts2/struts2_19.jar,工具主界面,Struts2 全版本漏洞检测工具,天狐 config/tools.json 将此精确路径列为“Struts2 全版本漏洞检测工具”（JAVA8(图形化)）。 主类 struts2_test.tttttt。 安装包相对位置 gui_scan/struts2/struts2_19.jar。
+天狐工具箱/suo5/suo5-gui-windows.exe,工具主界面,Suo5,天狐 config/tools.json 将此精确路径列为“Suo5”（GUI应用）。 PE 产品 suo5-gui。 安装包相对位置 gui_other/suo5/suo5-gui-windows.exe。
+天狐工具箱/supersql/SuperSQLInjection.exe,工具主界面,超级SQL注入工具,天狐 config/tools.json 将此精确路径列为“超级SQL注入工具”（GUI应用）。 PE 产品 超级SQL注入工具，原始文件 SuperSQLInjection.exe。 安装包相对位置 gui_scan/supersql/SuperSQLInjection.exe。
+天狐工具箱/thinkphp/RexHa.jar,待辨认,,主类 RexHha.MiaoWu。 现有证据不足以确定标准名称及入口角色。 安装包相对位置 gui_scan/thinkphp/RexHa.jar。
+天狐工具箱/thinkphp/ThinkPHPKiller.jar,工具主界面,Thinkphp利用工具,天狐 config/tools.json 将此精确路径列为“Thinkphp利用工具”（JAVA8(图形化)）。 主类 com.example.thinkphpgui.ThinkPHPKiller。 安装包相对位置 gui_scan/thinkphp/ThinkPHPKiller.jar。
+天狐工具箱/TianXie/天蝎权限管理工具.jar,工具主界面,天蝎,天狐 config/tools.json 将此精确路径列为“天蝎”（JAVA8(图形化)）。 JAR 标题 天蝎权限管理工具，主类 org.shack2.app.MainView。 安装包相对位置 gui_webshell/TianXie/天蝎权限管理工具.jar。
+天狐工具箱/tscanplus/TscanPlus_Win_Amd64.exe,同款别名,TscanPlus,天狐 config/tools.json 将此精确路径列为“TscanPlus”（GUI应用）。 PE 产品 TscanPlus。 安装包相对位置 gui_scan/tscanplus/TscanPlus_Win_Amd64.exe。
+天狐工具箱/v2ray/EnableLoopback.exe,助手进程,EnableLoopback,三个宿主工具附带的程序都以 EnableLoopback 为 PE 产品。 PE 产品 EnableLoopback，原始文件 EnableLoopback.exe。 安装包相对位置 gui_other/v2ray/bin/EnableLoopback.exe。
+天狐工具箱/vuescan/vue_scan.exe,工具主界面,VUE框架扫描工具,天狐 config/tools.json 将此精确路径列为“VUE框架扫描工具”（GUI应用）。 安装包相对位置 gui_scan/vuescan/vue_scan.exe。
+天狐工具箱/WebCrack-master/2024-03-14-0.1.2-win-x64.exe,同款别名,云资产管理工具,同一分发目录中，此文件和天狐指向的中文名称程序均以云资产管理工具作为 PE 产品名。 PE 产品 云资产管理工具。 安装包相对位置 gui_scan/WebCrack-master/2024-03-14-0.1.2-win-x64.exe。
+天狐工具箱/WebCrack-master/云资产管理工具.exe,工具主界面,云资产管理工具,天狐 config/tools.json 将此精确路径列为“AK SK利用工具(图形化版)”（GUI应用）。 PE 产品 云资产管理工具。 安装包相对位置 gui_scan/WebCrack-master/云资产管理工具.exe。
+天狐工具箱/weblogic/WeblogicTool_1.3.jar,工具主界面,WeblogicTool,天狐 config/tools.json 将此精确路径列为“WeblogicTool”（JAVA8(图形化)）。 主类 com.itkim.HelloApplication。 安装包相对位置 gui_scan/weblogic/WeblogicTool_1.3.jar。
+天狐工具箱/webshellsc/Webshell_Generate-1.2.4.jar,工具主界面,Webshell生成器,天狐 config/tools.json 将此精确路径列为“Webshell生成器”（JAVA8(图形化)）。 主类 sample.Main。 安装包相对位置 gui_other/webshellsc/Webshell_Generate-1.2.4.jar。
+天狐工具箱/weekpasswd/JUBILANT-WOLF-V2.0.1.exe,工具主界面,Week-Passwd,天狐 config/tools.json 将此精确路径列为“Week-Passwd”（GUI应用）。 PE 产品 JUBILANT-WOLF-V2.0.1。 安装包相对位置 gui_scan/weekpasswd/JUBILANT-WOLF-V2.0.1.exe。
+天狐工具箱/wy876/jaccessinspector.exe,助手进程,Java Access Bridge,文件来自随装 JDK 的 bin 目录，版本资源指定为 JDK 自带的 jaccessinspector 或 jaccesswalker。 安装包相对位置 gui_scan/wy876/openjdk21/bin/jaccessinspector.exe。
+天狐工具箱/wy876/jaccesswalker.exe,助手进程,Java Access Bridge,文件来自随装 JDK 的 bin 目录，版本资源指定为 JDK 自带的 jaccessinspector 或 jaccesswalker。 安装包相对位置 gui_scan/wy876/openjdk21/bin/jaccesswalker.exe。
+天狐工具箱/wy876/jconsole.exe,同款别名,JConsole,具名来源表将此入口和另一份程序都归入 JConsole。 这份程序的版本或 JAR 元数据为 OpenJDK Platform 21.0.1 / OpenJDK Platform binary / jconsole.exe。 安装包相对位置 gui_scan/wy876/openjdk21/bin/jconsole.exe。
+天狐工具箱/wy876/poc20241231.jar,工具主界面,wy876 漏洞检测工具,JavaFX 主类 poc.Main 的字符串池中含标题 wy876漏洞检测工具 内部版 v1.8.5。 主类 poc.Main。 安装包相对位置 gui_scan/wy876/poc20241231.jar。
+天狐工具箱/XG_NTAI_V2/XG_NTAI.jar,工具主界面,XG NTAI,正式启动器目标和 JAR 主类 com.xg.ntai.ui.MainApplication 相符，类引用 JavaFX Stage。 天狐 config/tools.json 将此精确路径列为“XG拟态WEBSHELL免杀工具”（JAVA8）。 安装包相对位置 gui_other/XG_NTAI_V2/XG_NTAI.jar。
+天狐工具箱/xray/super-xray-1.7-system-jre.exe,工具主界面,XRAY图形化版工具,天狐 config/tools.json 将此精确路径列为“XRAY图形化版工具”（GUI应用）。 安装包相对位置 gui_other/xray/super-xray-1.7-system-jre.exe。
+天狐工具箱/xxljob/XXL-JOB漏洞综合利用工具_1.5.jar,工具主界面,XXL-JOB漏洞利用工具,天狐 config/tools.json 将此精确路径列为“XXL-JOB漏洞利用工具”（JAVA8(图形化)）。 主类 com.exploit.gui.dfsfesdffg。 安装包相对位置 gui_scan/xxljob/XXL-JOB漏洞综合利用工具_1.5.jar。
+天狐工具箱/yanri/yanri.exe,工具主界面,掩日红队免杀工具,天狐 config/tools.json 将此精确路径列为“掩日红队免杀工具”（GUI应用）。 PE 产品 掩日4，原始文件 掩日4.exe。 安装包相对位置 gui_other/yanri/yanri.exe。
+天狐工具箱/yjdirscanv1.1/御剑2.exe,工具主界面,御剑2珍藏版,天狐 config/tools.json 将此精确路径列为“御剑2珍藏版”（GUI应用）。 PE 产品 御剑孤独，描述 御剑后台扫描工具珍藏版，原始文件 YuJianScan.exe。 安装包相对位置 gui_shouji/yjdirscanv1.1/御剑2.exe。
+天狐工具箱/yongheng/方程式工具包图形界面版V0.51.jar,工具主界面,方程式工具包,正式工具菜单列为方程式工具包；该 JAR 的主类使用 JFrame 和 EventQueue。 天狐 config/tools.json 将此精确路径列为“方程式工具包”（JAVA11）。 安装包相对位置 gui_scan/yongheng/方程式工具包图形界面版V0.51.jar。
+天狐工具箱/yso/ysoserial-all1.jar,助手进程,Ysoserial,Manifest 的主类是 ysoserial.GeneratePayload，属于生成器入口，未把它列为图形主界面。 主类 ysoserial.GeneratePayload。 安装包相对位置 gui_scan/yso/ysoserial-all1.jar。
+天狐工具箱/yso/ysoserial.jar,助手进程,Ysoserial,Manifest 主类为 ysoserial.GeneratePayload，是 Ysoserial 的命令行生成器入口。 安装包相对位置 gui_scan/yso/ysoserial.jar。

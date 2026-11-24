@@ -12,6 +12,54 @@ import tempfile
 
 SAMPLES = Path(__file__).resolve().parents[2] / "web" / "practice" / "files"
 LESSONS = {
+    "capinfos": (
+        ("查看抓包容器、帧数和记录的帧字节总数。",
+         ["capinfos", "-t", "-c", "-d", "mentor.pcap"]),
+        ("再查看链路封装和整个文件的大小。",
+         ["capinfos", "-E", "-s", "mentor.pcap"]),
+    ),
+    "editcap": (
+        ("保留样本中的第 1 帧，另存到临时抓包。",
+         ["editcap", "-r", "mentor.pcap", "selected.pcapng", "1"]),
+        ("确认输出的容器和帧数。",
+         ["capinfos", "-t", "-c", "selected.pcapng"]),
+    ),
+    "mergecap": (
+        ("将同一个一帧练习包作为两个输入。",
+         ["mergecap", "-w", "combined.pcapng", "mentor.pcap", "mentor.pcap"]),
+        ("对合并结果读帧数与帧数据总量。",
+         ["capinfos", "-c", "-d", "combined.pcapng"]),
+    ),
+    "7z": (
+        ("列出归档中的文件和原始大小。",
+         ["7z", "l", "-ba", "mentor.zip"]),
+        ("在不解压到磁盘的情况下测试归档。",
+         ["7z", "t", "mentor.zip"]),
+    ),
+    "readelf": (
+        ("把样本编译为可保留函数名的目标文件。",
+         ["gcc", "-O1", "-c", "mentor-pixels.c", "-o", "mentor-pixels.o"]),
+        ("查看 ELF 符号表并寻找 pixel_count。",
+         ["readelf", "--wide", "--symbols", "mentor-pixels.o"]),
+    ),
+    "objdump": (
+        ("将像素数函数优化编译为目标文件。",
+         ["gcc", "-O1", "-c", "mentor-pixels.c", "-o", "mentor-pixels.o"]),
+        ("仅阅读该函数的机器指令及立即数。",
+         ["objdump", "-d", "-M", "intel", "--disassemble=pixel_count", "mentor-pixels.o"]),
+    ),
+    "radare2": (
+        ("编译固定的 C 函数用于静态阅读。",
+         ["gcc", "-O1", "-c", "mentor-pixels.c", "-o", "mentor-pixels.o"]),
+        ("在只读会话内按函数名筛出对应符号。",
+         ["radare2", "-q", "-c", "is~pixel_count", "mentor-pixels.o"]),
+    ),
+    "foremost": (
+        ("在临时副本中按 PNG 文件特征恢复图像。",
+         ["foremost", "-Q", "-t", "png", "-i", "mentor.png", "-o", "recovered"]),
+        ("计算源样本和恢复结果的 SHA-256。",
+         ["sha256sum", "mentor.png", "recovered/png/00000000.png"]),
+    ),
     "wsl": (
         ("识别当前 Linux 内核的 WSL 版本。",
          ["uname", "-r"]),
@@ -153,6 +201,9 @@ for lesson, (emulator, compiler) in EMULATORS.items():
     )
 
 BUILD_SAMPLES = {
+    **dict.fromkeys(("editcap", "mergecap"), "mentor.pcap"),
+    **dict.fromkeys(("readelf", "objdump", "radare2"), "mentor-pixels.c"),
+    "foremost": "mentor.png",
     "gdb": "mentor-pixels.c",
     "gdb-multiarch": "mentor-width-arm64.s",
     "gcc-mips": "mentor-pixels.c",

@@ -14,7 +14,9 @@ const offlineViews = require("./offline-views.cjs");
 const extraViews = require("./extra-views.cjs");
 const textTools = require("./text-tools.cjs");
 const {openSample, chromeSource} = require("./chrome-source.cjs");
+const loopbackPages = require("./loopback-pages.cjs");
 const toolPages = {
+    ...loopbackPages.pages,
     ...textTools.pages,
     ...extraViews.pages,
     ...offlineViews.pages,
@@ -67,6 +69,7 @@ async function locate(tool) {
     for (const root of roots.filter(Boolean)) {
         const index = path.resolve(root, "7z.dist", "libdll", toolPages[tool]);
         if (fs.existsSync(index)) {
+            if (Object.hasOwn(loopbackPages.pages, tool)) return loopbackPages.openInstalledPage(tool, index);
             return { url: pathToFileURL(index).href, site: tool === "caesar" ? index : path.dirname(index) };
         }
     }
@@ -176,6 +179,7 @@ async function run() {
         "pixeljihad-read": (page, step) => pixeljihad(page, step, true),
         ...require("./encoding.cjs"), ...require("./file-views.cjs"), ...require("./puzzles.cjs"),
         ...formatTools.lessons, ...offlineViews.lessons, ...extraViews.lessons, ...textTools.lessons,
+        ...loopbackPages.lessons,
     };
     if (extra.length || !Object.hasOwn(replays, tool)) {
         throw new Error("用法：node examples/browser-practice/replay.cjs " + Object.keys(replays).join("|"));

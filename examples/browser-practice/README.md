@@ -43,6 +43,8 @@
 | `node examples/browser-practice/replay.cjs character-usage` | 查询 Ω，在工具保存的资料里找到 Greek, Modern 与文字名称 Greek |
 | `node examples/browser-practice/replay.cjs standard-c` | 在 C 语言函数速查里搜索 strlen，再对照本页列表的用途说明 |
 | `node examples/browser-practice/replay.cjs whitelips` | 新建 Whitespace 文件，放入仅含空白的固定指令，运行后读到 A |
+| `node examples/browser-practice/replay.cjs regex101-local` | 在随装 PCRE 引擎中输入两位数的正则，核对两个匹配 12 和 34 |
+| `node examples/browser-practice/replay.cjs watermark-wasm` | 用公开练习口令嵌入 OK，将输出放入提取框，读回相同的两个字母 |
 
 回放使用现有的 Chrome、Node.js 18+ 和 Playwright 1.48+。Playwright 可以来自项目可访问的 Node 模块目录或 Windows 用户的 npm 全局目录。本机独立版 CyberChef 10.18.8 需要先从桌面快捷方式启动，回放会依次检查 `127.0.0.1` 的 48175 至 48179 端口，找到带有该版启动器标记的服务。
 
@@ -57,3 +59,5 @@
 字符列表、数学绘图、Logo 和水印等九个练习的输入收在[额外界面样本](../../web/practice/files/mentor-extra-views.json)中。水印字段按 JSON 字符串读取，包含两个不可见字符。
 
 Chrome 双视图使用[练习网页](../../web/practice/files/mentor-chrome-source.html)。回放临时在 127.0.0.1 提供该文件，关闭窗口后结束服务。编码对照、文字查询、C 函数及 Whitelips 的输入在[文字工具样本](../../web/practice/files/mentor-text-tools.json)中。手动复制 Whitespace 指令时，请使用 JSON 解码得到的空格、Tab 和换行。
+
+regex101 和 WebAssembly 文本水印页通过临时的 127.0.0.1 地址加载安装包内的页面与资源。两项共用[固定输入](../../web/practice/files/mentor-browser-inputs.json)。当前安装包带有 regex101 的 PCRE worker。

@@ -6,7 +6,7 @@
 
 ## 查工具覆盖进度
 
-在项目根目录运行 `py inventory/coverage.py`，可看到工具与环境名称、已练习数量、练习条数、独立截图和附件数。macOS 或 Linux 把 `py` 换成 `python3`。统计直接读取[具名工具来源](inventory/tool-sources.csv)、[候选文件表](inventory/gui-candidates.csv)和[实测记录](web/practice/verified.json)。
+在项目根目录运行 `py inventory/coverage.py`，可看到具名工具和环境的总数、各状态数量、练习条数以及独立截图数。macOS 或 Linux 把 `py` 换成 `python3`。统计采用桌面及官方来源、工具包文件和实测证据。[具名工具来源](inventory/tool-sources.csv) · [候选文件表](inventory/gui-candidates.csv) · [文件身份依据](inventory/candidate-identities.csv) · [实测记录](web/practice/verified.json)
 
 | 想核对的内容 | 命令 |
 | --- | --- |
@@ -18,11 +18,13 @@
 | 一个名称的各平台入口、来源和实测截图 | `py inventory/coverage.py --tool "JADX GUI"` |
 | 已确认受阻的条目 | `py inventory/coverage.py --status blocked --list` |
 | 仅有官方名称的条目 | `py inventory/coverage.py --status official --list` |
-| 工具包每条候选文件的归属 | `py inventory/coverage.py --candidates` |
+| 工具包每个候选文件的角色、标准名称、原始路径和判断依据 | `py inventory/coverage.py --candidates` |
 
 **已练习**需要在实测记录中找到实际操作、界面读数和可以打开的证据文件。同一工具可以有多条练习。**仅发现**表示已有工具文件、桌面快捷方式、可见终端命令、离线页面或具名清点记录。**受阻或宿主未配置**保留已知的许可证、文件或版本问题，具体原因可以用 `--tool` 查询。**仅有官方名称**表示缺少可以独立确认该名称的本机或来宾依据。例如发行表写的是 LovelyMem，本机发现的 LovelymemLuxe 和 lovelymem.v3 各自保留一个入口。
 
-桌面来源是 2026-11-24 对「CTF-OS 工具」目录内《工具索引.csv》的清点，台账保存了 226 个快捷方式的相对路径。《CTF-OS官方清单对照.csv》将发行表中的组合项展开成 73 行，Z3 同时出现在两个分类，按名称合为一项。Windows 开发环境与 WSL 发行环境另有 12 个来源行。全表包含图形应用、网页、可见终端命令、库和环境组合。工具包原始索引中的启动器、组件和身份待辨认文件可用 `--candidates` 查到。名称、版本或入口尚未对应的文件保留在候选表。[CTF-os Windows Beta 发行清单](https://github.com/ProbiusOfficial/CTF-OS/blob/main/README_OpenBeta.md)
+桌面来源是 2026-11-24 对「CTF-OS 工具」目录内《工具索引.csv》的清点，台账保存了 226 个快捷方式的相对路径。《CTF-OS官方清单对照.csv》将发行表中的组合项展开成 73 行，Z3 同时出现在两个分类，按名称合为一项。Windows 开发环境与 WSL 发行环境另有 12 个来源行。全表包含图形应用、网页、可见终端命令、库和环境组合。[CTF-os Windows Beta 发行清单](https://github.com/ProbiusOfficial/CTF-OS/blob/main/README_OpenBeta.md)
+
+`--candidates` 为每个原始文件保留一行。确认是工具主界面或同款入口时，按标准名称和已核实别名合并，同一工具只计一次。尚无练习记录的新工具归到「仅发现」。助手进程、安装器、文档入口和待辨认项按文件角色列在候选清单中。运行 `py inventory/coverage.py --tool "R-Studio"` 可以在同一工具下对照主程序、便携入口、随附组件和帮助查看器。
 
 新增实测只需在实测记录里登记样本、步骤、读数和截图。新工具名称随实测自动进入统计；已有工具的另一种拼写可在来源表的「已核实别名」补充。WSL 终端实测截图沿用 `evidence/wsl-*.png` 命名。WSL 的统计只计算在该终端留下的练习。例如 JADX GUI 同时在 Windows 和 WSL 有入口，一次 Windows 演示计入工具总进度。查看 `--tool WSL` 可以单独读出在 WSL 里演示的各个命令。
 
@@ -31,6 +33,8 @@
 每个入口都可以在本机重做练习。选择[原生应用](examples/native-practice/README.md)、[浏览器工具](examples/browser-practice/README.md)或 [WSL 可见终端](examples/wsl-practice/README.md)，按对应说明逐步核对窗口里的读数。
 
 JD-GUI、Honeyview 和 VS Code 文件比较的启动方法见[原生查看器练习](examples/native-viewers/README.md)。
+
+WinHex 21.9 的偏移练习也在原生查看器中。进制和像素数换算可在[三款计算器界面](examples/calculators/README.md)重复操作，Windows 上的文本比较与字节读取见[命令提示符和 PowerShell 练习](examples/windows-terminal/README.md)。
 
 | 工具 | 本地样本 | 已核对的界面结果 |
 | --- | --- | --- |
@@ -70,7 +74,7 @@ JD-GUI、Honeyview 和 VS Code 文件比较的启动方法见[原生查看器练
 
 每行列出可辨认的工具名称。发行版和入口有实际区别时分别标注。同一工具可以用于多个题型。
 
-附表保留了两个工具包里的 376 条候选文件记录，覆盖 Windows 窗口程序、包含界面库的可启动 JAR，以及已辨认的交互网页。一个产品可能对应多个组件或版本，部分文件还需要辨认是否能独立使用。桌面快捷方式、WSL 和 CTF-os 发布清单另见正文。[工具包候选文件索引](inventory/gui-candidates.csv)
+两个工具包的原始索引共有 376 条文件线索，涵盖 Windows 窗口程序、含图形库的可启动 JAR 和交互网页。项目用快捷方式的实际目标、产品元数据、窗口标题、宿主对组件的直接引用或相同文件的哈希确认归属。当前可逐项复核，证据不足的文件保留为「待辨认」。[原始候选文件索引](inventory/gui-candidates.csv) · [文件身份依据](inventory/candidate-identities.csv)
 
 | 用途 | 已识别的界面、工具与独立入口 |
 | --- | --- |

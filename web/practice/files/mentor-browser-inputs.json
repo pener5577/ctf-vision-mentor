@@ -1,0 +1,7 @@
+{
+  "text": "A12 B34",
+  "pattern": "[0-9]{2}",
+  "password": "mentor-practice",
+  "watermark": "OK",
+  "cover": "Public practice note. Public practice note. Public practice note."
+}

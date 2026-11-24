@@ -1,6 +1,7 @@
 """在本机 Windows 应用中逐步核对项目自带的样本。"""
 
 import argparse
+import hashlib
 import os
 from pathlib import Path
 import shutil
@@ -125,6 +126,34 @@ LESSONS = {
         "在查找框输入 marker，核对 1 of 2。第 1 行高亮的位置为变量赋值。",
         "在查找框按一次 Enter，核对 2 of 2。第 2 行高亮的位置是 len(marker) 的实参。",
     ),
+    "ida": (
+        "IDA_ROOT", "IDA Professional 9.4", "ida.exe", "mentor-pixels.pe",
+        "在 Load a new file 窗口核对首选格式 Portable executable for AMD64 (PE)。",
+        "点击 OK，在 IDA View 中等待初步分析完成。",
+        "在反汇编视图按 G，打开 Jump!。",
+        "输入 pixel_count，核对结果中的函数名。",
+        "按 Enter 跳到 pixel_count。",
+        "按 F5 打开 Pseudocode，读出 return 512，对照原 C 函数计算的 32 × 16。",
+    ),
+    "x64dbg": (
+        "X64DBG_ROOT", "x64dbg", "release/x64/x64dbg.exe", "mentor-pixels.pe",
+        "先看窗口标题，核对正在调试的是 mentor-pixels.exe。在 CPU 页确认当前模块。",
+        "本次从 ntdll 的系统断点按一次 F9，到达 mentor-pixels.exe 的入口。若当前已在样本入口，直接核对指令。",
+        "从 RIP 所指行读 mov eax,200，下一行是 ret。x64dbg 此处按十六进制显示立即数。",
+        "仅在 RIP 指向这条 mov 指令时按一次 F7。核对 RIP 移到 ret，RAX 为 0000000000000200，即十进制 512。",
+    ),
+    "yakit": (
+        "YAKIT_ROOT", "one_fox/tools/gui_other/yakit/Yakit", "Yakit.exe", "mentor-codec.txt",
+        "在本地模式的项目管理页选择「临时项目」。",
+        "在窗口顶部 Codec 左侧输入框键入 MENTOR-OK，共 9 个 ASCII 字符。",
+        "在「编码」菜单选择「Base64 编码」，核对右栏 TUVOVE9SLU9L。",
+        "点击两栏中间的交换箭头，确认 TUVOVE9SLU9L 已在左侧。",
+        "在「解码」菜单选择「Base64 解码」，核对右栏 MENTOR-OK。",
+        "点击交换箭头，让 MENTOR-OK 回到左侧。",
+        "在「编码」菜单选择「十六进制编码」，核对右栏 4d454e544f522d4f4b。",
+        "点击交换箭头，将这 18 个十六进制字符送到左侧。",
+        "在「解码」菜单选择「十六进制解码」，核对右栏再次显示 MENTOR-OK。",
+    ),
 }
 
 
@@ -140,6 +169,10 @@ def find_program(env_name, package, relative):
         roots.append(Path("D:/MCP/jadx-mcp") / package)
     if env_name == "TRAE_ROOT":
         roots.append(Path("D:/Programs") / package)
+    if env_name == "IDA_ROOT":
+        roots.append(Path("D:/IDA94"))
+    if env_name == "X64DBG_ROOT":
+        roots.append(Path("D:/x64dbg"))
     if env_name in ("TRAE_ROOT", "VSCODE_ROOT") and os.environ.get("LOCALAPPDATA"):
         roots.append(Path(os.environ["LOCALAPPDATA"]) / "Programs" / package)
     if env_name == "VSCODE_ROOT":
@@ -160,6 +193,19 @@ def practice(tool):
     working_directory = program.parent
     if tool in ("ctf-neta", "lovelyspark"):
         arguments = []
+    elif tool == "yakit":
+        profile = Path(tempfile.gettempdir()) / "ctf-mentor-yakit-profile"
+        arguments = ["--user-data-dir", str(profile)]
+    elif tool in ("ida", "x64dbg"):
+        payload = sample.read_bytes()
+        if hashlib.sha256(payload).hexdigest() != "da7dd1951d8cea6bd96fe8d100562c5125bf333ea0da8676c5ef48c7928e79e9":
+            raise ValueError("mentor-pixels.pe 的 SHA-256 与项目练习样本不符。请恢复项目中的原文件。")
+        working_directory = Path(tempfile.mkdtemp(prefix=f"ctf-mentor-{tool}-"))
+        sample = working_directory / "mentor-pixels.exe"
+        sample.write_bytes(payload)
+        arguments = [str(sample)]
+        if tool == "ida":
+            arguments.insert(0, f"-o{working_directory / 'mentor-pixels-training.i64'}")
     elif tool in ("trae", "vscode"):
         if tool == "trae":
             practice_dir = Path(tempfile.mkdtemp(prefix="ctf-mentor-trae-"))
@@ -203,6 +249,10 @@ def practice(tool):
         input("第 1 步　按 Enter 打开 StegSolve。")
     elif tool == "trae":
         input(f"第 1 步　按 Enter 在 TRAE CN 的独立练习窗口打开空白文件 {sample}。")
+    elif tool == "yakit":
+        input("第 1 步　按 Enter 打开 Yakit 练习窗口。")
+    elif tool in ("ida", "x64dbg"):
+        input(f"第 1 步　按 Enter 用 {name} 打开项目数学练习的临时副本 {sample}。")
     else:
         input(f"第 1 步　按 Enter 用 {name} 打开练习文件 {filename}。")
     subprocess.Popen([str(program), *arguments], cwd=working_directory)
@@ -220,7 +270,7 @@ if __name__ == "__main__":
         parser.exit(1, "请在安装相应工具的 Windows 电脑上运行。\n")
     try:
         practice(args.tool)
-    except OSError as error:
+    except (OSError, ValueError) as error:
         parser.exit(1, f"{error}\n")
     except (EOFError, KeyboardInterrupt):
         parser.exit(0, "\n本次练习已结束。\n")

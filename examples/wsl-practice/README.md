@@ -44,6 +44,14 @@ wsl -d kali-linux --exec python3 examples/wsl-practice/replay.py xxd
 | `qemu-mips` | 用 qemu-mips 运行项目自带的问候程序 |
 | `qemu-mipsel` | 用 qemu-mipsel 运行项目自带的问候程序 |
 | `vim`、`nvim` | 在编辑器中逐键查找第 2 行的 `MENTOR-OK`，查看 `fileformat=dos`。 |
+| `capinfos` | 读取以太网抓包的格式、帧数和两种长度 |
+| `editcap` | 将离线抓包的指定帧另存为 pcapng |
+| `mergecap` | 合并两份单帧练习抓包并核对帧数 |
+| `7z` | 在终端查看 ZIP 条目并测试归档完整性 |
+| `readelf` | 从自制 ELF 目标文件核对函数符号 |
+| `objdump` | 阅读自制函数的常量返回指令 |
+| `radare2` | 从自制 ELF 中定位像素常量函数 |
+| `foremost` | 从离线图像样本中恢复 PNG 并对比字节 |
 
 OpenSSL 练习使用 `mentor-comparison.zip` 中的两份文本。项目目录内已包含这两个文件，直接运行即可。TShark 练习读取本地的单包样本 `mentor.pcap`。
 
