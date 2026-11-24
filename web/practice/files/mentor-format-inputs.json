@@ -1,0 +1,15 @@
+{
+  "base64": "TUVOVE9SLU9L",
+  "cjk": "中文",
+  "uu": "Cat",
+  "entities": "&lt;tag&gt; &amp; OK",
+  "html": "<p>Read <strong>MENTOR-OK</strong>.</p>",
+  "markdown": "Read **MENTOR-OK**.",
+  "compactJson": "{\"sample\":{\"marker\":{\"_text\":\"MENTOR-OK\"},\"count\":{\"_text\":\"3\"}}}",
+  "css": "p{color:blue;margin:0}",
+  "javascript": "function label(){return \"MENTOR-OK\";}",
+  "nestedHtml": "<section><p>MENTOR-OK</p><p>END</p></section>",
+  "graphemes": "é中",
+  "coordinates": "12.5 34.25",
+  "cfrs": "[[[[[F]]]]]"
+}

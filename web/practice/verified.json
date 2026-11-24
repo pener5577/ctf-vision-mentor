@@ -550,5 +550,545 @@
       }
     ],
     "evidence": "evidence/lovelyspark-payload.png"
+  },
+  {
+    "tool": "Base64 编码器和解码器",
+    "title": "解码一段 Base64 文本",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 base64 字段填入输入框",
+        "purpose": "读取一段 Base64 表示的文本。",
+        "observed": "输入框显示 TUVOVE9SLU9L。",
+        "evidence": "evidence/base64-text-input.png"
+      },
+      {
+        "action": "点击「解码 Base64」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\nMENTOR-OK"
+      }
+    ],
+    "evidence": "evidence/base64-text-output.png"
+  },
+  {
+    "tool": "Unicode Base64 编码器和解码器",
+    "title": "从汉字读出 UTF-8 的 Base64 表示",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 cjk 字段填入输入框",
+        "purpose": "将两个汉字的 UTF-8 字节编码为 Base64。",
+        "observed": "输入框显示 中文。",
+        "evidence": "evidence/base64-unicode-input.png"
+      },
+      {
+        "action": "点击「对文本进行编码」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\n5Lit5paH"
+      }
+    ],
+    "evidence": "evidence/base64-unicode-output.png"
+  },
+  {
+    "tool": "Uuencode 编码器和解码器和 Xxencode",
+    "title": "查看三个 ASCII 字节的 UUencode 输出",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 uu 字段填入输入框",
+        "purpose": "查看三个 ASCII 字节在 UUencode 下的表示。",
+        "observed": "输入框显示 Cat。",
+        "evidence": "evidence/uuencode-input.png"
+      },
+      {
+        "action": "点击「对文本进行编码」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\n#0V%T\n`"
+      }
+    ],
+    "evidence": "evidence/uuencode-output.png"
+  },
+  {
+    "tool": "HTML 编码器和解码器",
+    "title": "解码尖括号与与号的实体引用",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 entities 字段填入输入框",
+        "purpose": "将尖括号和与号的实体引用还原为文本。",
+        "observed": "输入框显示 &lt;tag&gt; &amp; OK。",
+        "evidence": "evidence/html-entities-input.png"
+      },
+      {
+        "action": "点击「解码 HTML」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\n<tag> & OK"
+      }
+    ],
+    "evidence": "evidence/html-entities-output.png"
+  },
+  {
+    "tool": "HTML 到 Markdown 转换器",
+    "title": "把带粗体的 HTML 段落转为 Markdown",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 html 字段填入输入框",
+        "purpose": "对照 HTML 的 strong 元素与 Markdown 的粗体标记。",
+        "observed": "输入框显示 <p>Read <strong>MENTOR-OK</strong>.</p>。",
+        "evidence": "evidence/html-to-markdown-input.png"
+      },
+      {
+        "action": "点击「转换为 Markdown」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\nRead **MENTOR-OK**."
+      }
+    ],
+    "evidence": "evidence/html-to-markdown-output.png"
+  },
+  {
+    "tool": "Markdown 到 Html 转换器",
+    "title": "把 Markdown 的粗体转为 HTML 元素",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 markdown 字段填入输入框",
+        "purpose": "查看段落及加粗文字转换得到的 HTML 结构。",
+        "observed": "输入框显示 Read **MENTOR-OK**.。",
+        "evidence": "evidence/markdown-to-html-input.png"
+      },
+      {
+        "action": "点击「转换为 HTML」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\n<p>Read <strong>MENTOR-OK</strong>.</p>"
+      }
+    ],
+    "evidence": "evidence/markdown-to-html-output.png"
+  },
+  {
+    "tool": "JSON 到 XML 转换器",
+    "title": "把两个 JSON 文本字段转为 XML 子元素",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 compactJson 字段填入输入框",
+        "purpose": "检查两个 _text 字段怎样成为元素内的文字。",
+        "observed": "输入框显示 {\"sample\":{\"marker\":{\"_text\":\"MENTOR-OK\"},\"count\":{\"_text\":\"3\"}}}。",
+        "evidence": "evidence/json-to-xml-input.png"
+      },
+      {
+        "action": "点击「转换为 XML」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\n<sample>\n    <marker>MENTOR-OK</marker>\n    <count>3</count>\n</sample>"
+      }
+    ],
+    "evidence": "evidence/json-to-xml-output.png"
+  },
+  {
+    "tool": "CSS 美化器",
+    "title": "展开包含两条属性声明的 CSS",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 css 字段填入输入框",
+        "purpose": "将一行样式展开，核对两条属性声明。",
+        "observed": "输入框显示 p{color:blue;margin:0}。",
+        "evidence": "evidence/css-pretty-input.png"
+      },
+      {
+        "action": "点击「CSS 美化器」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\np {\n    color: blue;\n    margin: 0\n}"
+      }
+    ],
+    "evidence": "evidence/css-pretty-output.png"
+  },
+  {
+    "tool": "JavaScript 美化器",
+    "title": "展开函数并定位 return 语句",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 javascript 字段填入输入框",
+        "purpose": "展开一行示例函数，定位 return 语句。",
+        "observed": "输入框显示 function label(){return \"MENTOR-OK\";}。",
+        "evidence": "evidence/js-pretty-input.png"
+      },
+      {
+        "action": "点击「美化 JavaScript」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\nfunction label() {\n    return \"MENTOR-OK\";\n}"
+      }
+    ],
+    "evidence": "evidence/js-pretty-output.png"
+  },
+  {
+    "tool": "HTML 美化器",
+    "title": "展开 HTML 并核对同级段落",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将练习样本的 nestedHtml 字段填入输入框",
+        "purpose": "从缩进中识别 section 的两个段落。",
+        "observed": "输入框显示 <section><p>MENTOR-OK</p><p>END</p></section>。",
+        "evidence": "evidence/html-pretty-input.png"
+      },
+      {
+        "action": "点击「HTML 美化器」",
+        "purpose": "从输出框核对转换结果。",
+        "observed": "输出框显示\n<section>\n    <p>MENTOR-OK</p>\n    <p>END</p>\n</section>"
+      }
+    ],
+    "evidence": "evidence/html-pretty-output.png"
+  },
+  {
+    "tool": "file",
+    "title": "识别 PNG 的格式、尺寸与 MIME 类型",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "先从文件内容判断图像的格式和尺寸。",
+        "action": "在 WSL 终端运行 file -b mentor.png。",
+        "observed": "输出包含 PNG image data、32 x 16、8-bit/color RGB 和 non-interlaced。",
+        "evidence": "evidence/wsl-file-1.png"
+      },
+      {
+        "purpose": "查看同一文件的 MIME 类型。",
+        "action": "在 WSL 终端运行 file -b --mime-type mentor.png。",
+        "observed": "MIME 类型为 image/png。"
+      }
+    ],
+    "evidence": "evidence/wsl-file-2.png"
+  },
+  {
+    "tool": "strings",
+    "title": "从文本的可打印片段定位标记",
+    "fixture": "files/mentor.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "列出长度至少为八的连续可打印字符。",
+        "action": "在 WSL 终端运行 strings -n 8 mentor.txt。",
+        "observed": "读到两段文本，第二段是 MENTOR-OK。",
+        "evidence": "evidence/wsl-strings-1.png"
+      },
+      {
+        "purpose": "以十六进制显示每段文字的起始偏移。",
+        "action": "在 WSL 终端运行 strings -t x mentor.txt。",
+        "observed": "第一段从 0 开始，MENTOR-OK 从 0x20 开始。"
+      }
+    ],
+    "evidence": "evidence/wsl-strings-2.png"
+  },
+  {
+    "tool": "xxd",
+    "title": "从 PNG 的字节读取宽和高",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "按单字节查看文件头和 IHDR 标记。",
+        "action": "在 WSL 终端运行 xxd -g 1 -l 32 mentor.png。",
+        "observed": "开头为 89 50 4e 47 0d 0a 1a 0a，字符栏显示 IHDR。",
+        "evidence": "evidence/wsl-xxd-1.png"
+      },
+      {
+        "purpose": "从偏移 16 起读取两个四字节大端数。",
+        "action": "在 WSL 终端运行 xxd -g 4 -s 16 -l 8 mentor.png。",
+        "observed": "00000020 为宽 32，00000010 为高 16。"
+      }
+    ],
+    "evidence": "evidence/wsl-xxd-2.png"
+  },
+  {
+    "tool": "ExifTool",
+    "title": "通过元数据核对 PNG 的格式与尺寸",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "查看文件格式与 MIME 类型。",
+        "action": "在 WSL 终端运行 exiftool -s -FileType -MIMEType mentor.png。",
+        "observed": "FileType 为 PNG，MIMEType 为 image/png。",
+        "evidence": "evidence/wsl-exiftool-1.png"
+      },
+      {
+        "purpose": "只读取宽度、高度和颜色类型。",
+        "action": "在 WSL 终端运行 exiftool -s -ImageWidth -ImageHeight -ColorType mentor.png。",
+        "observed": "ImageWidth 为 32，ImageHeight 为 16，ColorType 为 RGB。"
+      }
+    ],
+    "evidence": "evidence/wsl-exiftool-2.png"
+  },
+  {
+    "tool": "ffprobe",
+    "title": "区分 WAV 容器与其中的音频流",
+    "fixture": "files/mentor-tone.wav",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "读取容器格式和时长。",
+        "action": "在 WSL 终端运行 ffprobe -v error -show_entries format=format_name,duration -of default=noprint_wrappers=1 mentor-tone.wav。",
+        "observed": "format_name=wav，duration=1.000000。",
+        "evidence": "evidence/wsl-ffprobe-1.png"
+      },
+      {
+        "purpose": "查看音频流的编码、采样率和声道数。",
+        "action": "在 WSL 终端运行 ffprobe -v error -show_entries stream=codec_name,sample_rate,channels -of default=noprint_wrappers=1 mentor-tone.wav。",
+        "observed": "codec_name=pcm_s16le，sample_rate=8000，channels=1。"
+      }
+    ],
+    "evidence": "evidence/wsl-ffprobe-2.png"
+  },
+  {
+    "tool": "OpenSSL",
+    "title": "用 SHA-256 对照两份文本",
+    "fixture": "files/mentor-comparison.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "对原始文本计算 SHA-256。",
+        "action": "打开样本包里的两份文本所在目录。在 WSL 终端运行 openssl dgst -sha256 mentor.txt。",
+        "observed": "mentor.txt 的摘要以 b54e1426 开头，以 0073277b 结尾。",
+        "evidence": "evidence/wsl-openssl-1.png"
+      },
+      {
+        "purpose": "对只改了两个字母的文本重复计算。",
+        "action": "在 WSL 终端运行 openssl dgst -sha256 mentor-revised.txt。",
+        "observed": "第二个摘要以 726856f1 开头，以 f8fd4c38 结尾。两份文件的 SHA-256 不同。"
+      }
+    ],
+    "evidence": "evidence/wsl-openssl-2.png"
+  },
+  {
+    "tool": "TShark",
+    "title": "在离线抓包中读 UDP 端点与载荷",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "从每个数据包读取源、目的和 UDP 长度。",
+        "action": "在 WSL 终端运行 tshark -n -r mentor.pcap -T fields -e ip.src -e udp.srcport -e ip.dst -e udp.dstport -e udp.length。",
+        "observed": "唯一一行从 192.0.2.10:40000 发往 198.51.100.20:4242，UDP 长度字段为 17，含 8 字节头。",
+        "evidence": "evidence/wsl-tshark-1.png"
+      },
+      {
+        "purpose": "单独读取这一包的 UDP 载荷。",
+        "action": "在 WSL 终端运行 tshark -n -r mentor.pcap -T fields -e udp.payload。",
+        "observed": "输出 4d454e544f522d4f4b，九个字节按 ASCII 读取为 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/wsl-tshark-2.png"
+  },
+  {
+    "tool": "unzip",
+    "title": "核对 ZIP 目录并读取条目内容",
+    "fixture": "files/mentor.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "列出归档内部的文件与大小。",
+        "action": "在 WSL 终端运行 unzip -l mentor.zip。",
+        "observed": "归档有一个条目 mentor.txt，长 43 字节。",
+        "evidence": "evidence/wsl-unzip-1.png"
+      },
+      {
+        "purpose": "把该条目的内容显示到终端。",
+        "action": "在 WSL 终端运行 unzip -p mentor.zip mentor.txt。",
+        "observed": "文本第二行为 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/wsl-unzip-2.png"
+  },
+  {
+    "tool": "ImageMagick identify",
+    "title": "查看 PNG 的几何信息和颜色空间",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "显示图像的编码格式、尺寸和位深。",
+        "action": "在 WSL 终端运行 identify -format '%m %w x %h %z-bit\\n' mentor.png。",
+        "observed": "终端显示 PNG 32 x 16 8-bit。",
+        "evidence": "evidence/wsl-identify-1.png"
+      },
+      {
+        "purpose": "读取这张图的颜色空间。",
+        "action": "在 WSL 终端运行 identify -format '%[colorspace]\\n' mentor.png。",
+        "observed": "颜色空间为 sRGB。"
+      }
+    ],
+    "evidence": "evidence/wsl-identify-2.png"
+  },
+  {
+    "tool": "Binwalk",
+    "title": "定位 PNG 及内部 zlib 数据的文件偏移",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "扫描这个小文件的格式签名，先读第一条。",
+        "action": "在 WSL 终端运行 binwalk mentor.png。",
+        "observed": "偏移 0x0 是 PNG image，宽 32、高 16。",
+        "evidence": "evidence/wsl-binwalk-1.png"
+      },
+      {
+        "purpose": "在相同样本中只显示 zlib 识别行。",
+        "action": "在 WSL 终端运行 binwalk -y zlib mentor.png。",
+        "observed": "Zlib compressed data 位于十进制 41，即 0x29。"
+      }
+    ],
+    "evidence": "evidence/wsl-binwalk-2.png"
+  },
+  {
+    "tool": "FFmpeg",
+    "title": "从生成的正弦波样本中找出两段静音",
+    "fixture": "files/mentor-tone.wav",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "运行静音检测，核对首尾区间。",
+        "action": "在 WSL 终端运行 ffmpeg -hide_banner -nostats -i mentor-tone.wav -af silencedetect=noise=-40dB:d=0.1 -f null -。",
+        "observed": "两段静音分别约为 0 至 0.250125 秒、0.75 至 1 秒。"
+      }
+    ],
+    "evidence": "evidence/wsl-ffmpeg-1.png"
+  },
+  {
+    "tool": "R-Viewer",
+    "title": "旋转棋盘图并核对方向",
+    "fixture": "files/mentor-checker.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "建立原始方向和尺寸对照。",
+        "action": "用 R-Viewer 打开 mentor-checker.png，观察左上格和底部状态栏。",
+        "observed": "原图八列四行，左上角为蓝色。状态栏显示 Current size 100%, 256x128, depth 32 bits。",
+        "evidence": "evidence/rviewer-checker.png"
+      },
+      {
+        "purpose": "用棋盘方向核对顺时针旋转。",
+        "action": "点击工具栏上顺时针旋转的箭头一次。",
+        "observed": "棋盘变成四列八行，左上格为橙色。状态栏仍显示源图尺寸 256x128。"
+      }
+    ],
+    "evidence": "evidence/rviewer-clockwise.png"
+  },
+  {
+    "tool": "Resource Hacker",
+    "title": "从 Windows 字符串表读取编号、语言和文本",
+    "fixture": "files/mentor-string.res",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "定位资源编号和语言。",
+        "action": "打开 mentor-string.res，展开左侧 String Table。",
+        "observed": "树中显示唯一的 1 : 1033，底栏显示 String Table contains 1 resource。",
+        "evidence": "evidence/resource-hacker-tree.png"
+      },
+      {
+        "purpose": "从资源源码读取字符串条目。",
+        "action": "选中 1 : 1033，阅读右侧 Editor View。",
+        "observed": "第 2 行是 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US，第 4 行的字符串 ID 为 1，文本为 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/resource-hacker-string.png"
+  },
+  {
+    "tool": "字素分割器",
+    "title": "观察组合尖音符和字母的字素簇边界",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在文本框中填入 graphemes 字段",
+        "purpose": "输入字母 e、组合尖音符和汉字中。",
+        "observed": "输入框中看见带尖音符的 e 和汉字中。",
+        "evidence": "evidence/graphemes-input.png"
+      },
+      {
+        "action": "点击「Unicode 字素簇」",
+        "purpose": "看分隔线画在字符之间的哪个位置。",
+        "observed": "结果区显示两个字素簇 é 和 中，中间有一条分隔线。"
+      }
+    ],
+    "evidence": "evidence/graphemes-output.png"
+  },
+  {
+    "tool": "转换纬度/经度",
+    "title": "将十进制度坐标转为度分秒",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在 GPS 坐标框填入 coordinates 字段",
+        "purpose": "使用给定的两个十进制度数。",
+        "observed": "输入框显示 12.5 34.25。",
+        "evidence": "evidence/coordinates-input.png"
+      },
+      {
+        "action": "点击「转换」",
+        "purpose": "对照十进制度数和度分秒。",
+        "observed": "十进制行显示 12.500000 34.250000，度分秒行显示 12° 30' 0\" N 34° 15' 0\" E。"
+      }
+    ],
+    "evidence": "evidence/coordinates-output.png"
+  },
+  {
+    "tool": "CFRS[]",
+    "title": "逐字绘制直线并用两次旋转画出直角",
+    "fixture": "files/mentor-format-inputs.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在画布下方的输入框逐字键入 cfrs 字段",
+        "purpose": "五层重复各执行两次，让 F 朝上画 32 格。",
+        "observed": "黑色画布中出现一条竖线。状态栏显示 11 bytes, 125 ops。",
+        "evidence": "evidence/cfrs-drawing-input.png"
+      },
+      {
+        "action": "点两次 R，再在代码末尾键入同一段 cfrs",
+        "purpose": "每次 R 顺时针转 45 度，继续画 32 格便能观察直角。",
+        "observed": "竖线顶端向右画出了第二条线，状态栏显示 24 bytes, 252 ops。"
+      }
+    ],
+    "evidence": "evidence/cfrs-drawing-output.png"
   }
 ]

@@ -9,7 +9,11 @@ const files = path.resolve(__dirname, "../../web/practice/files");
 const qrFile = path.join(files, "mentor-qr.png");
 const pixelFile = path.join(files, "mentor-pixel.png");
 const pixelPage = "misc/PixelJihad-master/index.html";
+const formatTools = require("./format-tools.cjs");
+const offlineViews = require("./offline-views.cjs");
 const toolPages = {
+    ...offlineViews.pages,
+    ...formatTools.pages,
     qrazybox: "misc/qrazybox-master/index.html",
     pixeljihad: pixelPage,
     "pixeljihad-read": pixelPage,
@@ -160,7 +164,7 @@ async function cyberchef(page, step) {
 
 async function run() {
     const [tool, ...extra] = process.argv.slice(2);
-    const replays = { qrazybox, pixeljihad, cyberchef, ...require("./encoding.cjs"), ...require("./file-views.cjs"), ...require("./puzzles.cjs"),
+    const replays = { qrazybox, pixeljihad, cyberchef, ...require("./encoding.cjs"), ...require("./file-views.cjs"), ...require("./puzzles.cjs"), ...formatTools.lessons, ...offlineViews.lessons,
         "pixeljihad-read": (page, step) => pixeljihad(page, step, true) };
     if (extra.length || !Object.hasOwn(replays, tool)) {
         throw new Error("用法：node examples/browser-practice/replay.cjs " + Object.keys(replays).join("|"));

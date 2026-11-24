@@ -89,6 +89,18 @@ LESSONS = {
         "核对帧长 60 字节和 Len=9。在右下 Hex Dump 的字符区把 MENTOR 与下一行的 -OK 连起来。"
         "左下 Data → ASCII Preview 也可一次读出 MENTOR-OK。",
     ),
+    "rviewer": (
+        "CTFTOOLS_ROOT", "CTFtools_all", "7z.dist/libdll/R-Studio/App/RStudio/R-Viewer.exe", "mentor-checker.png",
+        "看原图。横向八列、纵向四行，左上角是蓝色。",
+        "看状态栏。样本尺寸为 256 × 128，显示深度为 32 bits。",
+        "点击工具栏的顺时针旋转箭头一次。核对棋盘变成四列八行，左上角变为橙色。",
+    ),
+    "resource-hacker": (
+        "RESOURCE_HACKER_ROOT", "one_fox/tools/gui_other/rqed/tools", "ResourceHacker.exe", "mentor-string.res",
+        "展开左侧 String Table，找到 1 : 1033。",
+        "选中 1 : 1033，在 Editor View 中读出 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US。",
+        "阅读 Editor View 第 4 行，核对字符串 ID 为 1、内容为 MENTOR-OK。",
+    ),
 }
 
 

@@ -16,6 +16,19 @@
 | `node examples/browser-practice/replay.cjs unicode-codepoints` | 输入「中文」，对照两个 Unicode 码点和六个 UTF-8 字节 |
 | `node examples/browser-practice/replay.cjs brainfuck-visualizer` | 单步执行[四条指令](../../web/practice/files/mentor-letter.bf)，观察存储格，输入 `@` 并读回输出 `A` |
 | `node examples/browser-practice/replay.cjs maze-solver` | 在[五行迷宫](../../web/practice/files/mentor-maze.txt)里核对起终点，从结果区读出方向键序列 |
+| `node examples/browser-practice/replay.cjs base64-text` | 解码 `TUVOVE9SLU9L`，看到 `MENTOR-OK` |
+| `node examples/browser-practice/replay.cjs base64-unicode` | 将「中文」按 UTF-8 编为 Base64，看到 `5Lit5paH` |
+| `node examples/browser-practice/replay.cjs uuencode` | 对 `Cat` 做 UUencode，在输出第一行读到 `#0V%T`，第二行是一个反引号 |
+| `node examples/browser-practice/replay.cjs html-entities` | 还原尖括号和与号的 HTML 实体，看到 `<tag> & OK` |
+| `node examples/browser-practice/replay.cjs html-to-markdown` | 把含 strong 元素的段落转为 Markdown，看到文字两侧各有两个星号 |
+| `node examples/browser-practice/replay.cjs markdown-to-html` | 把带粗体的 Markdown 转为 HTML，核对 p 与 strong 元素 |
+| `node examples/browser-practice/replay.cjs json-to-xml` | 将 JSON 的两项 `_text` 转为 XML，读到 marker 为 `MENTOR-OK`、count 为 `3` |
+| `node examples/browser-practice/replay.cjs css-pretty` | 展开一行 CSS，在四行样式里核对 color 和 margin |
+| `node examples/browser-practice/replay.cjs js-pretty` | 展开一行 JavaScript，看清 return 语句及返回的文字 |
+| `node examples/browser-practice/replay.cjs html-pretty` | 展开一行 HTML，看到 section 内两个同级的段落 |
+| `node examples/browser-practice/replay.cjs graphemes` | 输入 e、组合尖音符和中，看分隔器怎样将三个码点分成两个字素簇 |
+| `node examples/browser-practice/replay.cjs coordinates` | 将给定的十进制坐标 12.5、34.25 转为北纬 12 度 30 分、东经 34 度 15 分 |
+| `node examples/browser-practice/replay.cjs cfrs-drawing` | 在 CFRS[] 的黑色画布上画 32 格长的竖线，用两次 R 转向，接着画出直角 |
 
 回放使用现有的 Chrome、Node.js 18+ 和 Playwright 1.48+。Playwright 可以来自项目可访问的 Node 模块目录或 Windows 用户的 npm 全局目录。本机独立版 CyberChef 10.18.8 需要先从桌面快捷方式启动，回放会依次检查 `127.0.0.1` 的 48175 至 48179 端口，找到带有该版启动器标记的服务。
 
@@ -24,3 +37,5 @@
 终端里的“观察”可以直接引用到导师对话或 WP。已有[实测截图](../../web/practice/evidence/)随项目提供，回放只向终端输出本次读数。
 
 位平面练习使用从原 PNG 等比例放大的[蓝橙棋盘格](../../web/practice/files/mentor-checker.png)。两个文字练习共用 [XML 样本](../../web/practice/files/mentor-unicode.xml)，Unicode 转换器取其中 `label` 的文本「中文」。
+
+十项编码和格式转换练习各自打开一个本地工具页面。回放会指出[练习输入](../../web/practice/files/mentor-format-inputs.json)中的字段名，方便手动复现。
