@@ -4,3 +4,7 @@ mentor-revised.txt binary
 mentor-unicode.xml text eol=lf
 mentor-letter.bf text eol=lf
 mentor-maze.txt text eol=lf
+mentor-pixels.c text eol=lf
+mentor-hello.c text eol=lf
+mentor-width-arm64.s text eol=lf
+mentor-width.smt2 text eol=lf

@@ -27,5 +27,24 @@ wsl -d kali-linux --exec python3 examples/wsl-practice/replay.py xxd
 | `identify` | 查看 PNG 的几何信息和颜色空间 |
 | `binwalk` | 定位 PNG 及内部 zlib 数据的文件偏移 |
 | `ffmpeg` | 从生成的正弦波样本中找出两段静音 |
+| `wsl` | 在 Kali 终端确认 WSL 2 并读取 Windows 上的样本 |
+| `z3` | 验证宽度约束的唯一整数解 |
+| `git` | 对比两份文本在 Git 中的对象标识 |
+| `python` | 逐步从 PNG 字节读取签名与尺寸 |
+| `gcc` | 观察 C 预处理器展开常量宏 |
+| `gdb` | 在练习目标文件的调试信息中阅读函数源码 |
+| `gdb-multiarch` | 在自己的 ARM64 目标文件中查看返回常量的函数 |
+| `gcc-arm64` | 核对 aarch64-linux-gnu 编译目标与对象文件 |
+| `gcc-armhf` | 核对 arm-linux-gnueabihf 编译目标与对象文件 |
+| `gcc-arm` | 核对 arm-linux-gnueabi 编译目标与对象文件 |
+| `gcc-mips` | 核对 MIPS 编译目标与函数的汇编输出 |
+| `qemu-x64` | 用 qemu-x86_64 运行项目自带的问候程序 |
+| `qemu-arm64` | 用 qemu-aarch64 运行项目自带的问候程序 |
+| `qemu-arm` | 用 qemu-arm 运行项目自带的问候程序 |
+| `qemu-mips` | 用 qemu-mips 运行项目自带的问候程序 |
+| `qemu-mipsel` | 用 qemu-mipsel 运行项目自带的问候程序 |
+| `vim`、`nvim` | 在编辑器中逐键查找第 2 行的 `MENTOR-OK`，查看 `fileformat=dos`。 |
 
 OpenSSL 练习使用 `mentor-comparison.zip` 中的两份文本。项目目录内已包含这两个文件，直接运行即可。TShark 练习读取本地的单包样本 `mentor.pcap`。
+
+GDB、交叉编译和 QEMU 练习在临时目录中构建自己的样本。QEMU 的 x86-64 练习使用 GCC，其余四个架构使用 Zig 的 C 编译器和随附运行库。可在对应的回放中看到实际目标架构和编译命令。

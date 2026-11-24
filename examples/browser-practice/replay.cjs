@@ -11,7 +11,12 @@ const pixelFile = path.join(files, "mentor-pixel.png");
 const pixelPage = "misc/PixelJihad-master/index.html";
 const formatTools = require("./format-tools.cjs");
 const offlineViews = require("./offline-views.cjs");
+const extraViews = require("./extra-views.cjs");
+const textTools = require("./text-tools.cjs");
+const {openSample, chromeSource} = require("./chrome-source.cjs");
 const toolPages = {
+    ...textTools.pages,
+    ...extraViews.pages,
     ...offlineViews.pages,
     ...formatTools.pages,
     qrazybox: "misc/qrazybox-master/index.html",
@@ -40,6 +45,7 @@ function loadPlaywright() {
 }
 
 async function locate(tool) {
+    if (tool === "chrome-source") return openSample();
     if (tool === "cyberchef") {
         for (let port = 48175; port <= 48179; port++) {
             const origin = "http://127.0.0.1:" + port;
@@ -67,7 +73,8 @@ async function locate(tool) {
     throw new Error("未找到 " + toolPages[tool] + "。CTFTOOLS_ROOT 应指向本机安装的 CTFtools_all 目录。");
 }
 
-function allowed(address, { site, origin }) {
+function allowed(address, { site, origin, sourceURL }) {
+    if (address === sourceURL) return true;
     const url = new URL(address);
     if (url.protocol === "data:" || url.href === "about:blank") return true;
     if (url.protocol === "blob:") return url.origin === (origin || "null");
@@ -164,8 +171,12 @@ async function cyberchef(page, step) {
 
 async function run() {
     const [tool, ...extra] = process.argv.slice(2);
-    const replays = { qrazybox, pixeljihad, cyberchef, ...require("./encoding.cjs"), ...require("./file-views.cjs"), ...require("./puzzles.cjs"), ...formatTools.lessons, ...offlineViews.lessons,
-        "pixeljihad-read": (page, step) => pixeljihad(page, step, true) };
+    const replays = {
+        qrazybox, pixeljihad, cyberchef, "chrome-source": chromeSource,
+        "pixeljihad-read": (page, step) => pixeljihad(page, step, true),
+        ...require("./encoding.cjs"), ...require("./file-views.cjs"), ...require("./puzzles.cjs"),
+        ...formatTools.lessons, ...offlineViews.lessons, ...extraViews.lessons, ...textTools.lessons,
+    };
     if (extra.length || !Object.hasOwn(replays, tool)) {
         throw new Error("用法：node examples/browser-practice/replay.cjs " + Object.keys(replays).join("|"));
     }
@@ -224,6 +235,7 @@ async function run() {
         process.removeListener("SIGINT", interrupt);
         terminal.close();
         await browser.close();
+        if (app.close) app.close();
     }
 }
 

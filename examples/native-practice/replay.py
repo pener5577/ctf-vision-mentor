@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import shutil
 import subprocess
+import tempfile
 
 
 FILES = Path(__file__).resolve().parents[2] / "web" / "practice" / "files"
@@ -101,6 +102,29 @@ LESSONS = {
         "选中 1 : 1033，在 Editor View 中读出 LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US。",
         "阅读 Editor View 第 4 行，核对字符串 ID 为 1、内容为 MENTOR-OK。",
     ),
+    "peid": (
+        "CTFTOOLS_ROOT", "CTFtools_all", "7z.dist/libdll/upD/PEiD/PEID.EXE", "mentor-dotnet.pe",
+        "在 PEiD 主窗口核对 PEiDScan 的识别结果 Microsoft Visual C# / Basic .NET。",
+        "读入口点 000022FE、EP 段 .text 和文件偏移 000004FE，区分入口点相对虚拟地址与磁盘偏移。",
+        "点「扩展信息」，在弹窗核对「检测为」与主窗口一致，扫描模式是「普通」。",
+    ),
+    "trae": (
+        "TRAE_ROOT", "Trae CN", "Trae CN.exe", "mentor-length.py",
+        "如果看到「IDE 偏好设置」，可点「跳过」。在右侧编辑器核对此次的空白练习文件。",
+        '切换英文输入。输入第一行 marker = "MENTOR-OK"，它把待计数文本存入变量 marker。',
+        "按 Enter 换行，输入 print(len(marker))。len 会把连字符也计入，print 会显示结果。",
+        "按 Ctrl+S 保存。",
+        "按 Ctrl+Shift+P，打开命令面板。",
+        "搜索 Terminal: Create New Terminal，选择「终端: 创建新的终端」。首次使用终端时，核对打开的是本轮练习文件，再决定是否信任。",
+        '在集成终端输入 py -3 "{sample}" 并回车，核对输出是否为 9。',
+    ),
+    "vscode": (
+        "VSCODE_ROOT", "Microsoft VS Code", "Code.exe", "mentor-length.py",
+        "在编辑区按 Ctrl+Home，把光标移到第 1 行开头。",
+        "按 Ctrl+F，打开当前文件的查找框。",
+        "在查找框输入 marker，核对 1 of 2。第 1 行高亮的位置为变量赋值。",
+        "在查找框按一次 Enter，核对 2 of 2。第 2 行高亮的位置是 len(marker) 的实参。",
+    ),
 }
 
 
@@ -114,6 +138,13 @@ def find_program(env_name, package, relative):
     roots.append(Path("D:/Program Files") / package)
     if env_name == "JADX_ROOT":
         roots.append(Path("D:/MCP/jadx-mcp") / package)
+    if env_name == "TRAE_ROOT":
+        roots.append(Path("D:/Programs") / package)
+    if env_name in ("TRAE_ROOT", "VSCODE_ROOT") and os.environ.get("LOCALAPPDATA"):
+        roots.append(Path(os.environ["LOCALAPPDATA"]) / "Programs" / package)
+    if env_name == "VSCODE_ROOT":
+        repo = Path(__file__).resolve().parents[2]
+        roots.append(repo.parent.parent / "work" / "editor-test-runtime" / "app")
     for root in roots:
         program = root / relative
         if program.is_absolute() and program.is_file():
@@ -129,6 +160,18 @@ def practice(tool):
     working_directory = program.parent
     if tool in ("ctf-neta", "lovelyspark"):
         arguments = []
+    elif tool in ("trae", "vscode"):
+        if tool == "trae":
+            practice_dir = Path(tempfile.mkdtemp(prefix="ctf-mentor-trae-"))
+            sample = practice_dir / filename
+            sample.touch()
+        profile = Path(tempfile.gettempdir()) / "ctf-mentor-editor-profiles" / tool
+        arguments = ["--user-data-dir", str(profile), "--extensions-dir", str(profile / "extensions"),
+                     "--disable-extensions", "--new-window", "--goto", f"{sample}:1:1"]
+        working_directory = sample.parent
+    elif tool == "peid":
+        arguments = [sample.name]
+        working_directory = sample.parent
     elif tool == "winmerge":
         revised = (FILES / "mentor-revised.txt").resolve(strict=True)
         arguments = ["/u", "/wl", "/wr", str(sample), str(revised)]
@@ -158,6 +201,8 @@ def practice(tool):
         input("第 1 步　按 Enter 用 WinMerge 以只读方式对照 mentor.txt 和 mentor-revised.txt。")
     elif tool == "stegsolve":
         input("第 1 步　按 Enter 打开 StegSolve。")
+    elif tool == "trae":
+        input(f"第 1 步　按 Enter 在 TRAE CN 的独立练习窗口打开空白文件 {sample}。")
     else:
         input(f"第 1 步　按 Enter 用 {name} 打开练习文件 {filename}。")
     subprocess.Popen([str(program), *arguments], cwd=working_directory)

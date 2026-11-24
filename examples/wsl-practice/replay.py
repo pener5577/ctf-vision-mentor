@@ -1,15 +1,63 @@
 """在 WSL 的可见终端中逐步运行本地样本练习。"""
 
 import argparse
+from contextlib import nullcontext
 from pathlib import Path
 import shlex
 import shutil
 import subprocess
 import sys
+import tempfile
 
 
 SAMPLES = Path(__file__).resolve().parents[2] / "web" / "practice" / "files"
 LESSONS = {
+    "wsl": (
+        ("识别当前 Linux 内核的 WSL 版本。",
+         ["uname", "-r"]),
+        ("读取项目样本的文件名和字节数。",
+         ["stat", "--printf=%n %s bytes\\n", "mentor.png"]),
+    ),
+    "z3": (
+        ("用 SMT-LIB 求解 16 × width = 512，再排除候选解。",
+         ["z3", "-smt2", "mentor-width.smt2"]),
+    ),
+    "git": (
+        ("对原始文本计算 Git blob 标识。",
+         ["git", "hash-object", "mentor.txt"]),
+        ("对改动了两个字母的文本重复计算。",
+         ["git", "hash-object", "mentor-revised.txt"]),
+    ),
+    "python": (
+        ("读取文件开头八个字节，按十六进制显示。",
+         ["python3", "-c", "from pathlib import Path; print(Path('mentor.png').read_bytes()[:8].hex(' '))"]),
+        ("将 IHDR 中的两个四字节大端整数解包。",
+         ["python3", "-c", "from pathlib import Path; from struct import unpack_from; print(unpack_from('>II', Path('mentor.png').read_bytes(), 16))"]),
+    ),
+    "gcc": (
+        ("先看该源文件的用户头文件依赖。",
+         ["gcc", "-MM", "mentor-pixels.c"]),
+        ("展开两个宏，读出预处理后的返回表达式。",
+         ["gcc", "-E", "-P", "mentor-pixels.c"]),
+    ),
+    "gdb": (
+        ("编译自带的小函数并保留调试信息。",
+         ["gcc", "-g", "-O0", "-c", "mentor-pixels.c", "-o", "mentor-pixels.o"]),
+        ("在 GDB 中查询函数并显示对应源代码。",
+         ["gdb", "-nx", "-q", "-batch", "-ex", "info functions pixel_count", "-ex", "list pixel_count", "mentor-pixels.o"]),
+    ),
+    "gdb-multiarch": (
+        ("用 AArch64 汇编器生成带函数符号的目标文件。",
+         ["aarch64-linux-gnu-as", "-o", "mentor-width.o", "mentor-width-arm64.s"]),
+        ("在多架构 GDB 中识别架构并读取函数指令。",
+         ["gdb-multiarch", "-nx", "-q", "-batch", "-ex", "show architecture", "-ex", "disassemble sample_width", "mentor-width.o"]),
+    ),
+    "gcc-mips": (
+        ("核对交叉编译器的目标三元组。",
+         ["mips-linux-gnu-gcc", "-dumpmachine"]),
+        ("把固定的 C 函数编译成可阅读的 MIPS 汇编。",
+         ["mips-linux-gnu-gcc", "-S", "-O1", "-o", "-", "mentor-pixels.c"]),
+    ),
     "file": (
         ("先从文件内容判断图像的格式和尺寸。",
          ["file", "-b", "mentor.png"]),
@@ -77,22 +125,86 @@ LESSONS = {
 }
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tool", choices=LESSONS)
-    args = parser.parse_args()
-    if sys.platform != "linux":
-        parser.exit(2, "请在已安装对应工具的 WSL 或 Linux 终端中运行。\n")
-    for step, (purpose, command) in enumerate(LESSONS[args.tool], start=1):
+ARM_COMPILERS = {
+    "gcc-arm64": "aarch64-linux-gnu-gcc",
+    "gcc-armhf": "arm-linux-gnueabihf-gcc",
+    "gcc-arm": "arm-linux-gnueabi-gcc",
+}
+for lesson, compiler in ARM_COMPILERS.items():
+    LESSONS[lesson] = (
+        ("核对交叉编译器的目标三元组。", [compiler, "-dumpmachine"]),
+        ("从固定的 C 源码生成该目标的对象文件。",
+         [compiler, "-c", "mentor-pixels.c", "-o", "mentor-pixels.o"]),
+        ("查看生成文件的架构、位数与字节序。", ["file", "-b", "mentor-pixels.o"]),
+    )
+
+EMULATORS = {
+    "qemu-x64": ("qemu-x86_64", ["gcc"]),
+    "qemu-arm64": ("qemu-aarch64", ["zig", "cc", "-target", "aarch64-linux-musl"]),
+    "qemu-arm": ("qemu-arm", ["zig", "cc", "-target", "arm-linux-musleabi"]),
+    "qemu-mips": ("qemu-mips", ["zig", "cc", "-target", "mips-linux-musleabi"]),
+    "qemu-mipsel": ("qemu-mipsel", ["zig", "cc", "-target", "mipsel-linux-musleabi"]),
+}
+for lesson, (emulator, compiler) in EMULATORS.items():
+    LESSONS[lesson] = (
+        ("为目标架构静态编译固定的本地问候程序。",
+         [*compiler, "-static", "-O1", "-o", "mentor-hello", "mentor-hello.c"]),
+        ("在用户态模拟器中运行该问候程序。", [emulator, "./mentor-hello"]),
+    )
+
+BUILD_SAMPLES = {
+    "gdb": "mentor-pixels.c",
+    "gdb-multiarch": "mentor-width-arm64.s",
+    "gcc-mips": "mentor-pixels.c",
+    **dict.fromkeys(ARM_COMPILERS, "mentor-pixels.c"),
+    **dict.fromkeys(EMULATORS, "mentor-hello.c"),
+}
+
+EDITORS = {"vim": "vim", "nvim": "nvim"}
+
+
+def editor_practice(program):
+    if not shutil.which(program):
+        raise SystemExit(f"此终端找不到 {program}。")
+    print("先确认屏幕中的两行文本。输入 /MENTOR-OK 并按 Enter，观察高亮标记和所在行。")
+    print("再输入 :set fileformat? 并按 Enter，从底部读取换行格式。")
+    print("查看完成后按 Esc，输入 :q! 并按 Enter 退出只读样本。")
+    command = [program, "-u", "NONE", "-i", "NONE", "-n", "-R",
+               "--cmd", "set fileformats=unix,dos",
+               "+set number ruler hlsearch", "mentor.txt"]
+    print("$ " + shlex.join(command))
+    input("按 Enter 打开编辑器 > ")
+    subprocess.run(command, cwd=SAMPLES, check=True)
+
+
+def run_steps(tool, directory):
+    for step, (purpose, command) in enumerate(LESSONS[tool], start=1):
         if not shutil.which(command[0]):
-            parser.exit(1, f"此终端找不到 {command[0]}。\n")
+            raise SystemExit(f"此终端找不到 {command[0]}。")
         print(f"\n第 {step} 步  {purpose}")
         print("$ " + shlex.join(command))
         input("按 Enter 运行这一步 > ")
-        result = subprocess.run(command, cwd=SAMPLES)
+        result = subprocess.run(command, cwd=directory)
         if result.returncode:
-            parser.exit(result.returncode, f"{command[0]} 退出码为 {result.returncode}。\n")
+            raise SystemExit(f"{command[0]} 退出码为 {result.returncode}。")
     input("\n核对终端读数后，按 Enter 结束。")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("tool", choices=sorted(set(LESSONS) | set(EDITORS)))
+    args = parser.parse_args()
+    if sys.platform != "linux":
+        parser.exit(2, "请在已安装对应工具的 WSL 或 Linux 终端中运行。\n")
+    if args.tool in EDITORS:
+        editor_practice(EDITORS[args.tool])
+        return
+    source = BUILD_SAMPLES.get(args.tool)
+    directory = tempfile.TemporaryDirectory(prefix="ctf-mentor-") if source else nullcontext(SAMPLES)
+    with directory as work:
+        if source:
+            shutil.copyfile(SAMPLES / source, Path(work) / source)
+        run_steps(args.tool, work)
 
 
 if __name__ == "__main__":

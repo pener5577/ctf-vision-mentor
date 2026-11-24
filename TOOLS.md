@@ -30,6 +30,8 @@
 
 每个入口都可以在本机重做练习。选择[原生应用](examples/native-practice/README.md)、[浏览器工具](examples/browser-practice/README.md)或 [WSL 可见终端](examples/wsl-practice/README.md)，按对应说明逐步核对窗口里的读数。
 
+JD-GUI、Honeyview 和 VS Code 文件比较的启动方法见[原生查看器练习](examples/native-viewers/README.md)。
+
 | 工具 | 本地样本 | 已核对的界面结果 |
 | --- | --- | --- |
 | 7-Zip File Manager | [mentor.zip](web/practice/files/mentor.zip) | 根目录只有 `mentor.txt`，原始大小 43 字节。 |

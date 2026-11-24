@@ -1090,5 +1090,821 @@
       }
     ],
     "evidence": "evidence/cfrs-drawing-output.png"
+  },
+  {
+    "tool": "PEiD",
+    "title": "从托管 PE 样本核对入口点与识别结果",
+    "fixture": "files/mentor-dotnet.pe",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "区分入口点的相对虚拟地址和文件偏移。",
+        "action": "用 PEiD v0.95 打开 mentor-dotnet.pe，阅读入口点、文件偏移和 EP 段。",
+        "observed": "入口点为 000022FE，文件偏移为 000004FE，EP 段为 .text；PEiDScan 显示 Microsoft Visual C# / Basic .NET。",
+        "evidence": "evidence/peid-managed-header.png"
+      },
+      {
+        "purpose": "对照检测结果使用的扫描模式。",
+        "action": "点击「扩展信息」。",
+        "observed": "文件名为 mentor-dotnet.pe，检测为 Microsoft Visual C# / Basic .NET，扫描模式为普通。"
+      }
+    ],
+    "evidence": "evidence/peid-managed-details.png"
+  },
+  {
+    "tool": "分析字符串工具",
+    "title": "对照拉丁字母和希腊字母的码点、名称",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "清空顶部框并点一次分析，再填入 letters 字段",
+        "purpose": "清掉页面自带的示例，准备比较 A 和 Ω。",
+        "observed": "文本框显示 AΩ。",
+        "evidence": "evidence/character-details-input.png"
+      },
+      {
+        "action": "点击「分析上面的文本」",
+        "purpose": "在结果中依次读取两个字母的码点和名称。",
+        "observed": "U+0041 LATIN CAPITAL LETTER A，U+03A9 GREEK CAPITAL LETTER OMEGA。"
+      }
+    ],
+    "evidence": "evidence/character-details-output.png"
+  },
+  {
+    "tool": "列出字符工具",
+    "title": "比较两份字符列表的交集和差集",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在两个比较框分别填入 left 和 right",
+        "purpose": "用两份都含 B 和中的列表，找出各自独有的字。",
+        "observed": "左侧显示 AB中，右侧显示 BC中。",
+        "evidence": "evidence/character-lists-input.png"
+      },
+      {
+        "action": "点击两个列表下的「比较」",
+        "purpose": "核对左侧独有、双方共有、右侧独有的结果。",
+        "observed": "左侧独有 A，双方共有 B 和中，右侧独有 C。"
+      }
+    ],
+    "evidence": "evidence/character-lists-output.png"
+  },
+  {
+    "tool": "计数器样式转换器",
+    "title": "将 4、9、14 转为大写罗马计数标记",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在数字框输入 numbers 字段",
+        "purpose": "准备三个可以对照的十进制数。",
+        "observed": "数字框显示 4 9 14。",
+        "evidence": "evidence/roman-counters-input.png"
+      },
+      {
+        "action": "选择大写罗马数字样式，点击「转换」",
+        "purpose": "依次核对 4、9、14 对应的可见计数符。",
+        "observed": "输出中依次读到 IV.、IX.、XIV.，各项都带列表项末尾的点。"
+      }
+    ],
+    "evidence": "evidence/roman-counters-output.png"
+  },
+  {
+    "tool": "Language Subtag Lookup",
+    "title": "查找 Latn 的文字名称",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在 Look up 输入框填入 subtag 字段",
+        "purpose": "查询一个固定的语言文字子标签。",
+        "observed": "Look up 输入框中显示 Latn。",
+        "evidence": "evidence/language-subtag-input.png"
+      },
+      {
+        "action": "点击 Look up",
+        "purpose": "核对字母标签对应的文字名称。",
+        "observed": "script codes 结果行中显示 latn 和 latin。"
+      }
+    ],
+    "evidence": "evidence/language-subtag-output.png"
+  },
+  {
+    "tool": "塔珀自指公式",
+    "title": "把整数画到方格，再从图形读回整数",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在 Number 框填入 tupper 并点击 Number to graph，画好后清空数字框",
+        "purpose": "只保留网格中的图形，准备从网格独立读回整数。",
+        "observed": "网格左侧出现两列相邻的黑色方格，数字框为空。",
+        "evidence": "evidence/tupper-graph-input.png"
+      },
+      {
+        "action": "点击 Graph to number",
+        "purpose": "从当前网格重新计算整数，核对图形与输入是否对应。",
+        "observed": "数字框重新显示 292057776111。"
+      }
+    ],
+    "evidence": "evidence/tupper-graph-output.png"
+  },
+  {
+    "tool": "FBCS Multi-Encoder-Decoder",
+    "title": "对照 ROT13 栏读取五字母单词的旋转结果",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将 rot13 字段填入 Input / Eingabe",
+        "purpose": "用一个五字母单词对照不同旋转量的输出。",
+        "observed": "输入框显示 HELLO。",
+        "evidence": "evidence/multi-encoder-input.png"
+      },
+      {
+        "action": "点击 Encode，再滚动到 ROT13 输出框",
+        "purpose": "逐字核对字母表旋转十三位的结果。",
+        "observed": "ROT13 结果框显示 URYYB。"
+      }
+    ],
+    "evidence": "evidence/multi-encoder-output.png"
+  },
+  {
+    "tool": "Logo Interpreter",
+    "title": "逐字输入乘法算式并显示结果",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "逐字键入 logo 字段中的指令",
+        "purpose": "让 Logo 打印 6 乘以 7 的结果。",
+        "observed": "命令框显示 print 6 * 7。",
+        "evidence": "evidence/logo-interpreter-input.png"
+      },
+      {
+        "action": "点击 Run",
+        "purpose": "在画布的输出文字区核对返回值。",
+        "observed": "Logo 输出区显示 42。"
+      }
+    ],
+    "evidence": "evidence/logo-interpreter-output.png"
+  },
+  {
+    "tool": "蝌蚪文加解密",
+    "title": "将两个字母转为蝌蚪文并解回",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在上方的原文框逐字键入 tadpole 字段",
+        "purpose": "观察工具输入时生成的蝌蚪文。",
+        "observed": "原文框显示 OK，旁边的输出框出现蝌蚪文符号。",
+        "evidence": "evidence/tadpole-codec-input.png"
+      },
+      {
+        "action": "将上一步生成的符号放入下方的待解码框，按方向键触发刷新",
+        "purpose": "检查同一份符号能否还原成两个原字符。",
+        "observed": "下方的明文框显示 OK，字段实际还带一个末尾空格。"
+      }
+    ],
+    "evidence": "evidence/tadpole-codec-output.png"
+  },
+  {
+    "tool": "文本隐水印",
+    "title": "从固定的文本样本读出单字符水印",
+    "fixture": "files/mentor-extra-views.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "将 markedText 字段填入第二部分的待提取文本框",
+        "purpose": "用练习样本读取预先放入的单字母水印。",
+        "observed": "输入框中肉眼可见的文字是 abcdefg。",
+        "evidence": "evidence/text-watermark-input.png"
+      },
+      {
+        "action": "点击 extract=>",
+        "purpose": "读取水印结果框。",
+        "observed": "水印结果框显示 A。"
+      }
+    ],
+    "evidence": "evidence/text-watermark-output.png"
+  },
+  {
+    "tool": "WSL 2",
+    "title": "在 Kali 终端确认 WSL 2 并读取 Windows 上的样本",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "识别当前 Linux 内核的 WSL 版本。",
+        "action": "在 WSL 终端运行 uname -r。",
+        "observed": "本机内核名称包含 microsoft-standard-WSL2。",
+        "evidence": "evidence/wsl-wsl-1.png"
+      },
+      {
+        "purpose": "读取项目样本的文件名和字节数。",
+        "action": "在 WSL 终端运行 stat '--printf=%n %s bytes\\n' mentor.png。",
+        "observed": "终端显示 mentor.png 101 bytes。"
+      }
+    ],
+    "evidence": "evidence/wsl-wsl-2.png"
+  },
+  {
+    "tool": "Z3",
+    "title": "验证宽度约束的唯一整数解",
+    "fixture": "files/mentor-width.smt2",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "用 SMT-LIB 求解 16 × width = 512，再排除候选解。",
+        "action": "在 WSL 终端运行 z3 -smt2 mentor-width.smt2。",
+        "observed": "第一组约束返回 sat，width 为 32；加入 width 与 32 不相等的约束后返回 unsat。"
+      }
+    ],
+    "evidence": "evidence/wsl-z3-1.png"
+  },
+  {
+    "tool": "Git",
+    "title": "对比两份文本在 Git 中的对象标识",
+    "fixture": "files/mentor-comparison.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "对原始文本计算 Git blob 标识。",
+        "action": "解压练习包，进入两份文本所在的目录。在 WSL 终端运行 git hash-object mentor.txt。",
+        "observed": "此环境输出 5b71c2a4f1d176a75f5274573fdf025824cce28f。",
+        "evidence": "evidence/wsl-git-1.png"
+      },
+      {
+        "purpose": "对改动了两个字母的文本重复计算。",
+        "action": "在 WSL 终端运行 git hash-object mentor-revised.txt。",
+        "observed": "第二份文本的标识为 83f0d335f7db48024811feac53e41ac73daf4250。"
+      }
+    ],
+    "evidence": "evidence/wsl-git-2.png"
+  },
+  {
+    "tool": "Python 3",
+    "title": "逐步从 PNG 字节读取签名与尺寸",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "读取文件开头八个字节，按十六进制显示。",
+        "action": "在 WSL 终端运行 python3 -c 'from pathlib import Path; print(Path('\\''mentor.png'\\'').read_bytes()[:8].hex('\\'' '\\''))'。",
+        "observed": "打印出 89 50 4e 47 0d 0a 1a 0a。",
+        "evidence": "evidence/wsl-python-1.png"
+      },
+      {
+        "purpose": "将 IHDR 中的两个四字节大端整数解包。",
+        "action": "在 WSL 终端运行 python3 -c 'from pathlib import Path; from struct import unpack_from; print(unpack_from('\\''>II'\\'', Path('\\''mentor.png'\\'').read_bytes(), 16))'。",
+        "observed": "得到 (32, 16)，分别对应图像的宽和高。"
+      }
+    ],
+    "evidence": "evidence/wsl-python-2.png"
+  },
+  {
+    "tool": "GCC",
+    "title": "观察 C 预处理器展开常量宏",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "先看该源文件的用户头文件依赖。",
+        "action": "在 WSL 终端运行 gcc -MM mentor-pixels.c。",
+        "observed": "依赖行只有 mentor-pixels.o: mentor-pixels.c。",
+        "evidence": "evidence/wsl-gcc-1.png"
+      },
+      {
+        "purpose": "展开两个宏，读出预处理后的返回表达式。",
+        "action": "在 WSL 终端运行 gcc -E -P mentor-pixels.c。",
+        "observed": "pixel_count 函数体中的返回表达式变成 return 32 * 16;。"
+      }
+    ],
+    "evidence": "evidence/wsl-gcc-2.png"
+  },
+  {
+    "tool": "GDB",
+    "title": "在练习目标文件的调试信息中阅读函数源码",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "编译自带的小函数并保留调试信息。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 gcc -g -O0 -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "编译器正常返回，生成的目标文件位于本次练习的临时目录。",
+        "evidence": "evidence/wsl-gdb-1.png"
+      },
+      {
+        "purpose": "在 GDB 中查询函数并显示对应源代码。",
+        "action": "在 WSL 终端运行 gdb -nx -q -batch -ex 'info functions pixel_count' -ex 'list pixel_count' mentor-pixels.o。",
+        "observed": "GDB 将 pixel_count 定位到 mentor-pixels.c，并列出 GRID_WIDTH、GRID_HEIGHT 与函数的返回语句。"
+      }
+    ],
+    "evidence": "evidence/wsl-gdb-2.png"
+  },
+  {
+    "tool": "gdb-multiarch",
+    "title": "在自己的 ARM64 目标文件中查看返回常量的函数",
+    "fixture": "files/mentor-width-arm64.s",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "用 AArch64 汇编器生成带函数符号的目标文件。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 aarch64-linux-gnu-as -o mentor-width.o mentor-width-arm64.s。",
+        "observed": "汇编器正常返回，下一步可以读取 sample_width 符号。",
+        "evidence": "evidence/wsl-gdb-multiarch-1.png"
+      },
+      {
+        "purpose": "在多架构 GDB 中识别架构并读取函数指令。",
+        "action": "在 WSL 终端运行 gdb-multiarch -nx -q -batch -ex 'show architecture' -ex 'disassemble sample_width' mentor-width.o。",
+        "observed": "架构为 aarch64，sample_width 将 0x20 放入 w0 后执行 ret。"
+      }
+    ],
+    "evidence": "evidence/wsl-gdb-multiarch-2.png"
+  },
+  {
+    "tool": "GCC AArch64",
+    "title": "核对 aarch64-linux-gnu 编译目标与对象文件",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "核对交叉编译器的目标三元组。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 aarch64-linux-gnu-gcc -dumpmachine。",
+        "observed": "目标三元组为 aarch64-linux-gnu。",
+        "evidence": "evidence/wsl-gcc-arm64-1.png"
+      },
+      {
+        "purpose": "从固定的 C 源码生成该目标的对象文件。",
+        "action": "在 WSL 终端运行 aarch64-linux-gnu-gcc -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "编译正常返回。",
+        "evidence": "evidence/wsl-gcc-arm64-2.png"
+      },
+      {
+        "purpose": "查看生成文件的架构、位数与字节序。",
+        "action": "在 WSL 终端运行 file -b mentor-pixels.o。",
+        "observed": "结果为 ELF 64-bit LSB relocatable, ARM aarch64。"
+      }
+    ],
+    "evidence": "evidence/wsl-gcc-arm64-3.png"
+  },
+  {
+    "tool": "GCC ARM hard-float",
+    "title": "核对 arm-linux-gnueabihf 编译目标与对象文件",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "核对交叉编译器的目标三元组。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 arm-linux-gnueabihf-gcc -dumpmachine。",
+        "observed": "目标三元组为 arm-linux-gnueabihf。",
+        "evidence": "evidence/wsl-gcc-armhf-1.png"
+      },
+      {
+        "purpose": "从固定的 C 源码生成该目标的对象文件。",
+        "action": "在 WSL 终端运行 arm-linux-gnueabihf-gcc -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "编译正常返回。",
+        "evidence": "evidence/wsl-gcc-armhf-2.png"
+      },
+      {
+        "purpose": "查看生成文件的架构、位数与字节序。",
+        "action": "在 WSL 终端运行 file -b mentor-pixels.o。",
+        "observed": "结果为 ELF 32-bit LSB relocatable, ARM, EABI5。"
+      }
+    ],
+    "evidence": "evidence/wsl-gcc-armhf-3.png"
+  },
+  {
+    "tool": "GCC ARM soft-float",
+    "title": "核对 arm-linux-gnueabi 编译目标与对象文件",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "核对交叉编译器的目标三元组。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 arm-linux-gnueabi-gcc -dumpmachine。",
+        "observed": "目标三元组为 arm-linux-gnueabi。",
+        "evidence": "evidence/wsl-gcc-arm-1.png"
+      },
+      {
+        "purpose": "从固定的 C 源码生成该目标的对象文件。",
+        "action": "在 WSL 终端运行 arm-linux-gnueabi-gcc -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "编译正常返回。",
+        "evidence": "evidence/wsl-gcc-arm-2.png"
+      },
+      {
+        "purpose": "查看生成文件的架构、位数与字节序。",
+        "action": "在 WSL 终端运行 file -b mentor-pixels.o。",
+        "observed": "结果为 ELF 32-bit LSB relocatable, ARM, EABI5。"
+      }
+    ],
+    "evidence": "evidence/wsl-gcc-arm-3.png"
+  },
+  {
+    "tool": "GCC MIPS",
+    "title": "核对 MIPS 编译目标与函数的汇编输出",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "核对交叉编译器的目标三元组。",
+        "action": "在 WSL 终端运行 mips-linux-gnu-gcc -dumpmachine。",
+        "observed": "目标三元组为 mips-linux-gnu。",
+        "evidence": "evidence/wsl-gcc-mips-1.png"
+      },
+      {
+        "purpose": "把固定的 C 函数编译成可阅读的 MIPS 汇编。",
+        "action": "在 WSL 终端运行 mips-linux-gnu-gcc -S -O1 -o - mentor-pixels.c。",
+        "observed": "pixel_count 的汇编中显示 li $2,512，即把 32 × 16 的结果放进返回值寄存器。"
+      }
+    ],
+    "evidence": "evidence/wsl-gcc-mips-2.png"
+  },
+  {
+    "tool": "QEMU x86-64",
+    "title": "用 qemu-x86_64 运行项目自带的问候程序",
+    "fixture": "files/mentor-hello.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "为目标架构静态编译固定的本地问候程序。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 gcc -static -O1 -o mentor-hello mentor-hello.c。",
+        "observed": "编译器正常返回，生成临时程序 mentor-hello。",
+        "evidence": "evidence/wsl-qemu-x64-1.png"
+      },
+      {
+        "purpose": "在用户态模拟器中运行该问候程序。",
+        "action": "在 WSL 终端运行 qemu-x86_64 ./mentor-hello。",
+        "observed": "模拟器中程序输出 MENTOR-OK 512 pixels。"
+      }
+    ],
+    "evidence": "evidence/wsl-qemu-x64-2.png"
+  },
+  {
+    "tool": "QEMU AArch64",
+    "title": "用 qemu-aarch64 运行项目自带的问候程序",
+    "fixture": "files/mentor-hello.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "为目标架构静态编译固定的本地问候程序。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 zig cc -target aarch64-linux-musl -static -O1 -o mentor-hello mentor-hello.c。",
+        "observed": "编译器正常返回，生成临时程序 mentor-hello。",
+        "evidence": "evidence/wsl-qemu-arm64-1.png"
+      },
+      {
+        "purpose": "在用户态模拟器中运行该问候程序。",
+        "action": "在 WSL 终端运行 qemu-aarch64 ./mentor-hello。",
+        "observed": "模拟器中程序输出 MENTOR-OK 512 pixels。"
+      }
+    ],
+    "evidence": "evidence/wsl-qemu-arm64-2.png"
+  },
+  {
+    "tool": "QEMU ARM",
+    "title": "用 qemu-arm 运行项目自带的问候程序",
+    "fixture": "files/mentor-hello.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "为目标架构静态编译固定的本地问候程序。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 zig cc -target arm-linux-musleabi -static -O1 -o mentor-hello mentor-hello.c。",
+        "observed": "编译器正常返回，生成临时程序 mentor-hello。",
+        "evidence": "evidence/wsl-qemu-arm-1.png"
+      },
+      {
+        "purpose": "在用户态模拟器中运行该问候程序。",
+        "action": "在 WSL 终端运行 qemu-arm ./mentor-hello。",
+        "observed": "模拟器中程序输出 MENTOR-OK 512 pixels。"
+      }
+    ],
+    "evidence": "evidence/wsl-qemu-arm-2.png"
+  },
+  {
+    "tool": "QEMU MIPS",
+    "title": "用 qemu-mips 运行项目自带的问候程序",
+    "fixture": "files/mentor-hello.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "为目标架构静态编译固定的本地问候程序。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 zig cc -target mips-linux-musleabi -static -O1 -o mentor-hello mentor-hello.c。",
+        "observed": "编译器正常返回，生成临时程序 mentor-hello。",
+        "evidence": "evidence/wsl-qemu-mips-1.png"
+      },
+      {
+        "purpose": "在用户态模拟器中运行该问候程序。",
+        "action": "在 WSL 终端运行 qemu-mips ./mentor-hello。",
+        "observed": "模拟器中程序输出 MENTOR-OK 512 pixels。"
+      }
+    ],
+    "evidence": "evidence/wsl-qemu-mips-2.png"
+  },
+  {
+    "tool": "QEMU MIPSel",
+    "title": "用 qemu-mipsel 运行项目自带的问候程序",
+    "fixture": "files/mentor-hello.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "为目标架构静态编译固定的本地问候程序。",
+        "action": "把样本复制到空练习目录，进入该目录。在 WSL 终端运行 zig cc -target mipsel-linux-musleabi -static -O1 -o mentor-hello mentor-hello.c。",
+        "observed": "编译器正常返回，生成临时程序 mentor-hello。",
+        "evidence": "evidence/wsl-qemu-mipsel-1.png"
+      },
+      {
+        "purpose": "在用户态模拟器中运行该问候程序。",
+        "action": "在 WSL 终端运行 qemu-mipsel ./mentor-hello。",
+        "observed": "模拟器中程序输出 MENTOR-OK 512 pixels。"
+      }
+    ],
+    "evidence": "evidence/wsl-qemu-mipsel-2.png"
+  },
+  {
+    "tool": "Vim",
+    "title": "在只读文本中定位标记并确认换行格式",
+    "fixture": "files/mentor.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "在两行文本中准确找到标记。",
+        "action": "从 WSL 回放打开只读文件，输入 /MENTOR-OK 并按 Enter。",
+        "observed": "第 2 行的 MENTOR-OK 高亮，光标位置为 2,1。",
+        "evidence": "evidence/wsl-vim-1.png"
+      },
+      {
+        "purpose": "从编辑器查询当前文件的换行格式。",
+        "action": "在普通模式输入 :set fileformat? 并按 Enter，读屏幕底部。",
+        "observed": "底部显示 fileformat=dos，对应该样本的 CRLF 换行。"
+      }
+    ],
+    "evidence": "evidence/wsl-vim-2.png"
+  },
+  {
+    "tool": "Neovim",
+    "title": "在只读文本中定位标记并确认换行格式",
+    "fixture": "files/mentor.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "在两行文本中准确找到标记。",
+        "action": "从 WSL 回放打开只读文件，输入 /MENTOR-OK 并按 Enter。",
+        "observed": "第 2 行的 MENTOR-OK 高亮，光标位置为 2,1。",
+        "evidence": "evidence/wsl-nvim-1.png"
+      },
+      {
+        "purpose": "从编辑器查询当前文件的换行格式。",
+        "action": "在普通模式输入 :set fileformat? 并按 Enter，读屏幕底部。",
+        "observed": "底部显示 fileformat=dos，对应该样本的 CRLF 换行。"
+      }
+    ],
+    "evidence": "evidence/wsl-nvim-2.png"
+  },
+  {
+    "tool": "TRAE CN",
+    "title": "逐行输入字符串长度代码并在集成终端运行",
+    "fixture": "files/mentor-length.py",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "给待计数字符串命名。",
+        "action": "在 TRAE CN 练习编辑区切换英文输入，逐字输入 marker = \"MENTOR-OK\"。",
+        "observed": "第 1 行显示变量赋值，字符串中间保留一个连字符。",
+        "evidence": "evidence/trae-length-first.png"
+      },
+      {
+        "purpose": "把字符串长度送到标准输出。",
+        "action": "换行，输入 print(len(marker))，按 Ctrl+S 保存。",
+        "observed": "第 2 行显示两个嵌套函数调用，两端括号成对。",
+        "evidence": "evidence/trae-length-second.png"
+      },
+      {
+        "purpose": "核对保存的脚本可在本机 Python 运行。",
+        "action": "在命令面板选择 Terminal: Create New Terminal。在练习文件所在目录运行 py -3 mentor-length.py。",
+        "observed": "集成终端在命令的下一行输出 9。"
+      }
+    ],
+    "evidence": "evidence/trae-length-terminal.png"
+  },
+  {
+    "tool": "Honeyview",
+    "title": "从棋盘格原图读出图像尺寸和颜色格式",
+    "fixture": "files/mentor-checker.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认载入的图案。",
+        "action": "用 Honeyview 打开 mentor-checker.png，从左上角沿横向和纵向数格子。",
+        "observed": "画面为八列四行，左上格蓝色，右侧相邻格为橙色。",
+        "evidence": "evidence/direct-honeyview-pattern.png"
+      },
+      {
+        "purpose": "用文件信息核对显示格式。",
+        "action": "在 Honeyview 按 Tab 显示文件信息，读 Image Size 和 Image Information。",
+        "observed": "Image Size 为 477B，Image Information 为 256x128 (PNG,RGB24)。"
+      }
+    ],
+    "evidence": "evidence/direct-honeyview-file-info.png"
+  },
+  {
+    "tool": "JD-GUI",
+    "title": "展开 Java 包并从反编译视图读出方法返回值",
+    "fixture": "files/mentor-bytecode.jar",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "在归档中定位类。",
+        "action": "用 JD-GUI 打开 mentor-bytecode.jar，在左侧点 practice 前的加号。",
+        "observed": "归档顶层显示 META-INF 和 practice，practice 下展开 Marker.class。",
+        "evidence": "evidence/direct-jd-package.png"
+      },
+      {
+        "purpose": "确定返回标记的是哪个方法。",
+        "action": "双击 Marker.class，在右侧查看包声明、方法声明和 return 行。",
+        "observed": "代码显示 package practice，public final class Marker 中的 public static String label() 返回 \"MENTOR-OK\"。"
+      }
+    ],
+    "evidence": "evidence/direct-jd-return.png"
+  },
+  {
+    "tool": "Visual Studio Code",
+    "title": "用并排比较定位文本标记改动的行",
+    "fixture": "files/mentor-comparison.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "读出原来的文字。",
+        "action": "将 mentor-comparison.zip 解压到同一目录，用 Visual Studio Code 打开 mentor.txt，定位第 2 行。",
+        "observed": "第 1 行为 CTF Mentor offline fixture v1，第 2 行为 MENTOR-OK。",
+        "evidence": "evidence/direct-vscode-original.png"
+      },
+      {
+        "purpose": "对比改动行的完整文字。",
+        "action": "在 VS Code 内置比较编辑器中，把 mentor.txt 作为左文件、mentor-revised.txt 作为右文件。",
+        "observed": "两侧第 1 行相同。第 2 行左侧红色显示 MENTOR-OK，右侧绿色显示 MENTOR-GO。"
+      }
+    ],
+    "evidence": "evidence/direct-vscode-diff.png"
+  },
+  {
+    "tool": "Visual Studio Code",
+    "title": "在两行代码中跟踪同一变量的定义和使用",
+    "fixture": "files/mentor-length.py",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "找出变量接收字符串的位置。",
+        "action": "在编辑区按 Ctrl+Home，再按 Ctrl+F，输入 marker。",
+        "observed": "查找框显示 1 of 2，第 1 行的 marker 高亮，右边给它赋值为 MENTOR-OK。",
+        "evidence": "evidence/vscode-marker-first.png"
+      },
+      {
+        "purpose": "找出变量作为函数实参的位置。",
+        "action": "保持查找框焦点，按一次 Enter。",
+        "observed": "查找框变为 2 of 2，第 2 行 print(len(marker)) 中的 marker 高亮。"
+      }
+    ],
+    "evidence": "evidence/vscode-marker-next.png"
+  },
+  {
+    "tool": "Google Chrome",
+    "title": "对照普通网页和 Chrome 内置源代码视图",
+    "fixture": "files/mentor-chrome-source.html",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在普通网页中读取 Visible marker",
+        "purpose": "找出浏览器实际绘制到页面上的练习文字。",
+        "observed": "页面显示标题 Mentor Chrome Practice 和标记 MENTOR-OK。",
+        "evidence": "evidence/chrome-source-input.png"
+      },
+      {
+        "action": "在当前地址前加上 view-source: 并进入 Chrome 内置源代码视图",
+        "purpose": "对照浏览器显示的 HTML，找到普通页面中看不到的注释。",
+        "observed": "内置源代码视图用行号列出 HTML，其中一行显示 <!-- SOURCE-ONLY-42 -->。"
+      }
+    ],
+    "evidence": "evidence/chrome-source-output.png"
+  },
+  {
+    "tool": "编码转换器",
+    "title": "比较同一字符的 UTF-8 与 Windows-1252 字节",
+    "fixture": "files/mentor-text-tools.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在左边的 Unicode 字符框输入 accent 字段",
+        "purpose": "使用同一个字符对照两种字节编码。",
+        "observed": "输入框显示 é。",
+        "evidence": "evidence/legacy-encodings-input.png"
+      },
+      {
+        "action": "点击左侧的「转换」",
+        "purpose": "从 UTF-8 和 Windows-1252 两行读取十六进制字节。",
+        "observed": "UTF-8 行显示 c3 a9，Windows-1252 行显示 E9。"
+      }
+    ],
+    "evidence": "evidence/legacy-encodings-output.png"
+  },
+  {
+    "tool": "字符使用",
+    "title": "查询单个字符所对应的语言资料和文字名称",
+    "fixture": "files/mentor-text-tools.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在「查找字符」框填入 omega 字段",
+        "purpose": "用一个希腊大写字母查询该页的语言资料。",
+        "observed": "查找字符框显示 Ω。",
+        "evidence": "evidence/character-usage-input.png"
+      },
+      {
+        "action": "点击查找字符框下方的按钮",
+        "purpose": "核对结果中列出的语言和文字。",
+        "observed": "该页资料列出 Greek, Modern，文字一栏显示 Greek。"
+      }
+    ],
+    "evidence": "evidence/character-usage-output.png"
+  },
+  {
+    "tool": "Standard C 语言标准函数库速查",
+    "title": "查询一个字符串函数所属类别和用途",
+    "fixture": "files/mentor-text-tools.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "在 C 语言函数搜索框逐字输入 cFunction 字段",
+        "purpose": "查看 strlen 所在的函数类别。",
+        "observed": "搜索框显示 strlen，候选列表显示「[字符操作] strlen」。",
+        "evidence": "evidence/standard-c-input.png"
+      },
+      {
+        "action": "向下滚动到本页的 strlen(); 条目",
+        "purpose": "读取速查表给出的函数用途。",
+        "observed": "函数列表显示「strlen(); 计算字符串长度」。"
+      }
+    ],
+    "evidence": "evidence/standard-c-output.png"
+  },
+  {
+    "tool": "Whitelips",
+    "title": "在新文件中运行固定 Whitespace 程序输出字符",
+    "fixture": "files/mentor-text-tools.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "action": "关闭启动提示，点击 New，将 whitespaceA 的空格、Tab 和换行放入新文件",
+        "purpose": "把只包含空白字符的固定程序放入独立练习文件。",
+        "observed": "编辑器已收到这段空白程序。可在右侧对照反汇编。",
+        "evidence": "evidence/whitelips-input.png"
+      },
+      {
+        "action": "点击编辑器上方的 Run，再将输出窗格滚回左上角",
+        "purpose": "运行这段将 65 作为字符输出的程序。",
+        "observed": "Input/Output 面板显示 A。"
+      }
+    ],
+    "evidence": "evidence/whitelips-output.png"
   }
 ]
