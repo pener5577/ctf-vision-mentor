@@ -39,7 +39,7 @@ py -3 mentor.py
 
 要在有界面的浏览器中逐步重现这些操作，可使用项目配套的[浏览器练习回放](examples/browser-practice/README.md)。
 
-7-Zip、TweakPNG、Wireshark、ReHex、JADX GUI 和 010 Editor 设有[Windows 原生练习入口](examples/native-practice/README.md)。打开固定样本后，按步骤在程序窗口中核对读数。练习卡附有当时的窗口截图。
+7-Zip、TweakPNG、Wireshark、CTF-NetA、ReHex、JADX GUI 和 010 Editor 设有[Windows 原生练习入口](examples/native-practice/README.md)。打开固定样本后，按步骤在程序窗口中核对读数。练习卡附有当时的窗口截图。
 
 ## 截图与隐私
 

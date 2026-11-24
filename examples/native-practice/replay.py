@@ -39,6 +39,14 @@ LESSONS = {
         "看 0x10 处选中的四个字节。按大端读取 00 00 00 20，核对宽度是否为 32 像素。",
         "沿同一行读 0x14 处紧随的四个字节。按大端读取 00 00 00 10，核对高度是否为 16 像素。",
     ),
+    "ctf-neta": (
+        "CTF_NETA_ROOT", "CTF-NetA-V2", "CTF-NetA.exe", "mentor.pcap",
+        "在启动器点「一键启动」，等待 CTF-NetA 主程序出现。",
+        "在主程序的「流量分析 → 输入控制」中点「选择文件」，选取练习样本 {sample}。",
+        "点「统计 → 统计 IP会话信息」，找到 IPv4 Endpoints 表。",
+        "读 192.0.2.10 的 Tx 和 198.51.100.20 的 Rx，分别核对 1 包、60 字节。"
+        "两端的 Packets 都应为 1，表示同一个 UDP 包分别计入了发送端和接收端。",
+    ),
 }
 
 
@@ -64,7 +72,9 @@ def practice(tool):
     program = find_program(env_name, package, relative)
     sample = (FILES / filename).resolve(strict=True)
     arguments = [str(sample)]
-    if tool == "wireshark":
+    if tool == "ctf-neta":
+        arguments = []
+    elif tool == "wireshark":
         arguments = ["-r", str(sample), "-Y", "udp.dstport == 4242", "-g", "1"]
     elif tool == "010-width":
         arguments = [str(sample), "-readonly", "-select:16:4"]
@@ -73,10 +83,13 @@ def practice(tool):
         arguments = ["-cp", str(gui_jar), "jadx.gui.JadxGUI", "--select-class", "practice.Marker", str(sample)]
 
     name = "JADX GUI" if tool == "jadx" else program.name
-    input(f"第 1 步　按 Enter 用 {name} 打开练习文件 {filename}。")
+    if tool == "ctf-neta":
+        input("第 1 步　按 Enter 打开 CTF-NetA 启动器。")
+    else:
+        input(f"第 1 步　按 Enter 用 {name} 打开练习文件 {filename}。")
     subprocess.Popen([str(program), *arguments], cwd=program.parent)
     for number, check in enumerate(checks, start=2):
-        print(f"第 {number} 步　{check}")
+        print(f"第 {number} 步　{check.format(sample=sample)}")
         input("请在工具窗口核对并记下实际读数，回到这里按 Enter 继续。")
     print("练习结束。可将刚记录的读数和对应的窗口截图一起交给导师。")
 

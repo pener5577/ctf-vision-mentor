@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | 7-Zip File Manager | [mentor.zip](web/practice/files/mentor.zip) | 根目录只有 `mentor.txt`，原始大小 43 字节。 |
 | Wireshark | [mentor.pcap](web/practice/files/mentor.pcap) | 显示过滤器 `udp.dstport == 4242` 命中 1 包。UDP 负载为 9 字节，字符区显示 `MENTOR-OK`。 |
+| CTF-NetA | [mentor.pcap](web/practice/files/mentor.pcap) | 「统计 IP会话信息」列出了两个 IPv4 端点，一端发出 1 包、60 字节，另一端收到同一个包。 |
 | TweakPNG | [mentor.png](web/practice/files/mentor.png) | 三个数据块依次为 IHDR、IDAT、IEND，图像尺寸为 32 × 16。 |
 | 010 Editor | [mentor.png](web/practice/files/mentor.png) | 选中了偏移 `0x10` 的四字节宽度字段，按大端读取为 32。 |
 | ReHex | [mentor.txt](web/practice/files/mentor.txt) | 十六进制字节 `4D` 对应的 ASCII 标记从偏移 `0x20` 开始。 |

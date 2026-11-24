@@ -354,5 +354,31 @@
       }
     ],
     "evidence": "evidence/010-width-selection.png"
+  },
+  {
+    "tool": "CTF-NetA",
+    "title": "导入离线抓包并读取 IPv4 端点统计",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "进入可以载入抓包的主程序。",
+        "action": "打开 CTF-NetA，在启动器点「一键启动」，等待主界面出现。",
+        "observed": "主界面标题显示 CTF-NetA-V2.13.00，流量分析页出现「输入控制」。"
+      },
+      {
+        "purpose": "确认统计使用的是本次练习文件。",
+        "action": "在「输入控制」点「选择文件」，在文件对话框中打开 mentor.pcap。",
+        "observed": "「文件路径」框的末尾显示 web/practice/files/mentor.pcap。",
+        "evidence": "evidence/ctf-neta-input.png"
+      },
+      {
+        "purpose": "根据发送和接收方向核对两个端点。",
+        "action": "在菜单中展开「统计」，点击「统计 IP会话信息」，查看日志区的 IPv4 Endpoints。",
+        "observed": "192.0.2.10 发送 1 包、60 字节，接收为 0；198.51.100.20 接收 1 包、60 字节，发送为 0。两行描述同一个包的两端。"
+      }
+    ],
+    "evidence": "evidence/ctf-neta-endpoints.png"
   }
 ]
