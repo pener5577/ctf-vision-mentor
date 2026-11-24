@@ -1,0 +1,18 @@
+{
+  "name": "ctf-mentor-workbench",
+  "displayName": "CTF 视觉导师 · 逐步演示",
+  "description": "在真实 Python 编辑器中，一步一步阅读 PNG 文件头并写出分析代码。",
+  "publisher": "pener5577",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Education"],
+  "main": "./extension.js",
+  "activationEvents": ["onCommand:ctfMentor.start", "onCommand:ctfMentor.openPng", "onCommand:ctfMentor.next"],
+  "contributes": {
+    "commands": [
+      { "command": "ctfMentor.start", "title": "CTF 视觉导师：开始逐步演示" },
+      { "command": "ctfMentor.openPng", "title": "CTF 视觉导师：分析自己的 PNG 文件头" },
+      { "command": "ctfMentor.next", "title": "CTF 视觉导师：下一步" }
+    ]
+  }
+}

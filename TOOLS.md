@@ -55,14 +55,14 @@ WinHex 21.9 的偏移练习也在原生查看器中。进制和像素数换算�
 
 表中列出供逐项测试使用的材料。每项已完成的操作、当时的读数和对应截图见[实测操作记录](web/practice/verified.json)。
 
-## 本次点名的工具
+## 本机点名工具的入口与版本
 
 | 工具或入口 | 可在屏幕上观察的内容 | 本机核对结果 |
 | --- | --- | --- |
 | CTF-NetA | CTF 流量题中的数据包和分析结果 | CTF-NetA-V2 目录内有 CTF-NetA.exe |
-| LovelySpark（lovelyspark） | 流量取证中的抓包分析 | lovelyspark.exe，产品版本 0.4.7 |
+| LovelySpark（lovelyspark） | 流量取证中的抓包分析 | 0.4.9 已打开项目的练习抓包，读到 UDP 目的端口 4242。 |
 | LovelymemLuxe | 内存镜像分析、结果表与详情 | LovelymemLuxe.exe，产品版本 2.5.0 |
-| lovelymem.v3 | 内存镜像分析，保留本版本单独的界面入口 | lovelymem.v3.exe，产品版本 3.1.0。与上一项同属 Lovelymem Luxe |
+| lovelymem.v3 | 内存镜像分析，保留本版本单独的界面入口 | 3.1.0 启动后要求更新至 3.2.2，打开样本的步骤仍待验证。 |
 | MMSSTV | 慢扫描电视（SSTV）音频的图像解码和接收画面 | MMSSTV 1.13A 的开始菜单和程序均在 |
 | JADX GUI（jadx-gui） | APK 或 DEX 的包、类、资源与反编译代码 | Windows 工具包中有 jadx-gui.exe，本机 Kali 中也有 jadx-gui |
 | Google Chrome（谷歌浏览器）及 DevTools | 题目页面、DOM、样式、脚本和已有网络记录 | Chrome 快捷方式指向 chrome.exe。页面与 DevTools 分别作为可观察界面 |

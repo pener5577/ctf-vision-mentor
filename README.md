@@ -1,28 +1,18 @@
 # CTF 视觉导师
 
-你拿鼠标，导师看截图。它帮你在 IDA、x64dbg、Stegsolve、010 Editor、WinHex、Yakit、FinalShell、Burp Suite 等工具里找到一个值得观察的细节，说明下一步手动操作和判断依据，然后等你反馈。
+在学习者点「下一步」时，根据工具窗口里看得见的内容讲解一个动作。你可以从本机的图文练习开始，也可以把自己正在用的工具窗口交给导师看一帧。练习结束后可导出带截图的 WP。
 
-## 取得解题 WP
+## 快速开始
 
-在能操作桌面和生成文件的对话中，导师边实操边留存关键窗口截图与读数。题目解完后，在同一条对话里提供图文 PDF 和可编辑包。每个判断都能追溯到当时的原图、源码或实际输出，结尾说明最终结果如何核验。[查看 WP 写作模板](references/wp-template.md)
-
-使用本地网页时，点 **「导出 WP」** 下载当前练习的 ZIP。它包含各成功轮次实际发送的截图、导师回复、可编辑的 `WP.md` 和排版好的 `WP.html`。先解压，再打开 HTML 并打印为 PDF。刷新页面或开始新练习前，先导出要保留的记录。处理还在进行时导出的记录可用于复盘；解题结束后可在 Markdown 中补上最终答案和验证情况。
-
-已有自己的 `WP.md` 时，将插图和原图放在文档所在目录或其子目录内，用相对路径引用。在项目根目录执行以下命令，打包器会把正文以及链接到的本地材料一起装入 ZIP。
+在项目根目录打开终端，使用 Python 3.9 或更高版本启动网页。网页服务使用 Python 标准库。
 
 ```powershell
-python tools/package_wp.py "解题记录/WP.md" "解题记录.zip"
+py -3 mentor.py
 ```
 
-## 直接在视觉助手里使用
+打开 [本机导师](http://127.0.0.1:8765)。在「当前工具」选 **Burp Suite**，展开 **查看实测操作**，就能看到在 Decoder 输入 Base64、选解码格式、读原文和核对十六进制的实测截图。浏览这些练习无需模型密钥。在 macOS 或 Linux 中使用 `python3 mentor.py`。
 
-把 [SKILL.md](SKILL.md) 作为支持图片输入的助手的自定义指令，或作为文本附件发给助手并请它按这份说明教学。再附上当前工具截图，说说你想看懂什么。
-
-例如，你在 010 Editor 中打开了一份图片练习附件，可以连同截图问「我想确认文件格式，第一眼应该看哪里？」如果截图里能辨认出偏移列，导师可能提示「请从偏移 0 开始选中前 8 个字节，看看字符区对应了哪些可读字符」。操作后再发选区截图或回复读数。
-
-## 在 Windows 运行本地网页
-
-准备 Python 3.9 或更高版本，以及支持图片输入、兼容 Chat Completions 的模型服务。应用只用 Python 标准库。在项目目录打开 PowerShell，执行以下命令。模型名请填写服务商提供的实际标识。
+要获得针对自己截图的回复，需要支持图像输入和 Chat Completions 的模型服务。在 PowerShell 中按 Ctrl+C 停止网页，配置后重新启动。默认模型服务根地址是 `https://api.openai.com/v1`。其他兼容服务可通过 `MENTOR_BASE_URL` 指定，例如 `http://127.0.0.1:8000/v1`。服务端会追加 `/chat/completions`。
 
 ```powershell
 $env:MENTOR_MODEL = Read-Host '视觉模型名称'
@@ -31,16 +21,55 @@ $env:MENTOR_API_KEY = [System.Net.NetworkCredential]::new('', $mentorSecret).Pas
 py -3 mentor.py
 ```
 
-默认模型服务根地址为 `https://api.openai.com/v1`。如使用其他服务，在启动前设置 `$env:MENTOR_BASE_URL`，例如本机服务可以填 `http://127.0.0.1:8000/v1`。应用会自动追加 `/chat/completions`。如果系统用 `python` 启动 Python 3，可用 `python mentor.py`。更改配置后重启服务。
+## 边操作边看图
 
-打开[本机导师页面](http://127.0.0.1:8765)，选择、粘贴或拖入一张 PNG、JPEG 或 WebP 截图（最大 6 MiB），写下问题，点击「请导师指点下一步」。操作后用新截图继续提问；同一张截图也可以继续追问。回到 PowerShell 按 Ctrl+C 可停止服务。
+- **手动操作**。在工具中打开练习样本，在导师页点「选择工具窗口」并允许浏览器共享该窗口。点「下一步」才会发送当前一帧。按导师提示在工具里操作，再点「下一步」发送新画面。也可上传、粘贴或拖入 PNG、JPEG、WebP 截图，单张最多 6 MiB。
+- **自动看图**。载入本地图像后，每点一次「下一步」，模型可以让网页内置查看器做一次居中缩放、RGB 通道切换、最低位显示或重置。画面变化后再点下一步，导师才能解读新画面。此模式需要模型服务支持 `response_format: json_schema`。你也可以直接点查看器按钮调整显示。
+- **保留证据**。网页把成功轮次的图片和回复保存在本页内存中。切换指导模式、刷新页面或新建练习前，点 **导出 WP**。解压后，`WP.md` 可继续编辑，`WP.html` 可在浏览器打印成 PDF，`screenshots/` 保存该轮实际发送的画面。
 
-展开「当前工具」下的 **查看实测操作**，可逐步对照练习文件、操作目的和当时的界面读数。有过程图的步骤附有「查看这一步」，练习末尾可以打开结果图。保留「从截图判断」能浏览全部记录，选定具体工具后只显示该工具的练习。已登记的工具在手动问答中也会提供对应的操作参考。[实测记录](web/practice/verified.json)
+网页监听本机回环地址。共享窗口的视频仅作本地预览。发起一轮时，本地服务会向配置的模型发送当轮的一张截图、问题、工具名及最多 12 条历史文字消息。可以先裁去窗口中与题目无关的令牌或个人信息。
 
-要在有界面的浏览器中逐步重现这些操作，可使用项目配套的[浏览器练习回放](examples/browser-practice/README.md)。
+## 在当前 Codex 对话里使用两个按钮
 
-7-Zip、TweakPNG、Wireshark、CTF-NetA、ReHex、JADX GUI 和 010 Editor 设有[Windows 原生练习入口](examples/native-practice/README.md)。打开固定样本后，按步骤在程序窗口中核对读数。练习卡附有当时的窗口截图。
+Windows 控件只负责取得一帧并向指定对话排队。**你看一看** 请求导师在原对话解释当前画面，键盘鼠标由你使用。**你来操作** 请求具备桌面操作能力的宿主演示一个本地查看动作，例如展开已选节点或选中一个字段。导师先讲目的，核对当前窗口后演示一步，再在原对话报告屏幕上的结果。
 
-## 截图与隐私
+控件需要 Windows、带 Tk 的 Python 3.12、Pillow 11.2.1 或更高版本，以及支持 `codex queue` 的 Codex CLI。把命令中的对话 UUID 和目录替换成自己的值。当前 Codex 宿主需要能读取这个目录。
 
-网页仅监听本机回环地址。选择图片时只在浏览器预览；点击提问才会将当前截图、工具名称、问题和最近最多 12 条文字消息发往配置的模型服务。之前的截图不会作为历史附件重发。本地应用把练习保存在当前页面内存，刷新页面或开始新练习会清空页面记录。模型服务端如何处理已发送内容取决于服务商。发送前可裁去终端密钥、请求令牌等无关内容。
+```powershell
+py -3.12 -m pip install "Pillow>=11.2.1"
+pyw -3.12 tools/visual_control.pyw --thread "[当前对话UUID]" --session-dir "[本地记录目录]"
+```
+
+点击后，在两秒内切回要展示的工具窗口。控件将本轮截图保存到记录目录。「已排队」表示原对话尚待处理该帧；若宿主提示需要恢复，可回到同一对话说「处理控件请求」。也可以直接在支持图片输入的助手中使用项目的教学指令，手动发送工具截图。[教学指令](SKILL.md)
+
+## 选择练习
+
+| 想练的操作 | 入口 |
+| --- | --- |
+| 查看清单、区分发现与实测、定位某款工具的截图 | [工具总表](TOOLS.md) |
+| 打开桌面样本、读界面字段、定位文件偏移 | [Windows 原生工具](examples/native-practice/README.md) · [文件查看与反编译](examples/native-viewers/README.md) |
+| 阅读网页元素、比较编码转换、在可见终端逐条运行命令 | [浏览器练习](examples/browser-practice/README.md) · [WSL 练习](examples/wsl-practice/README.md) |
+| 在编辑器看代码并核对输出 | [编辑器练习](examples/editor-practice/README.md) |
+| 在 010 Editor 逐字段核对 PNG 的签名、块类型、宽度和高度 | [PNG 样本与脚本](examples/png/README.md) |
+
+练习包带有样本与实测截图。重做某款工具的界面操作需要本机安装对应程序。可在项目根目录运行 `py -3 inventory/coverage.py` 查看当前统计，或运行 `py -3 inventory/coverage.py --tool "FinalShell"` 查看指定工具的入口、已验证步骤和截图。
+
+### 在 VS Code 逐行写出 PNG 分析代码
+
+在 VS Code 1.85 或更高版本中，打开扩展视图的「…」菜单，选择 **Install from VSIX…**，选中发布页的 `ctf-mentor-workbench-0.1.0.vsix`。也可以从项目根目录运行下面的命令，在独立窗口加载扩展源码。[下载 v0.1.0](https://github.com/pener5577/ctf-vision-mentor/releases/tag/v0.1.0)
+
+```powershell
+code --new-window --extensionDevelopmentPath="$PWD/editor-extension"
+```
+
+在加载了扩展的窗口按 Ctrl+Shift+P，运行 **CTF 视觉导师：开始逐步演示**。点击「下一步」，扩展会在新建的 Python 编辑器里逐行写入分析代码，同步高亮所读字节。默认步骤在本机运行，支持模型接口的编辑器可另行启用 AI 讲解。也可从命令面板选 **CTF 视觉导师：分析自己的 PNG 文件头**。[扩展定义](editor-extension/package.json)
+
+## 整理自己的 WP
+
+记录打开题目、选择工具、实际读数和验证结果。把参考练习的结果与自己这一轮的截图分开注明。网页导出的 Markdown 可以直接作为初稿。[WP 写作模板](references/wp-template.md)
+
+若已有 Markdown 和相对路径引用的本地图像，可从项目根目录执行以下命令，生成包含正文和所引用材料的 ZIP。
+
+```powershell
+py -3 tools/package_wp.py "解题记录/WP.md" "解题记录.zip"
+```

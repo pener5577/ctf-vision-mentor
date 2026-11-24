@@ -1,0 +1,45 @@
+// Run once for each step with the PNG data tab active.
+// Highlighting a range is the only change made to the target editor.
+BigEndian();
+if (FileSize() < 33 || ReadUInt(0) != 0x89504e47 || ReadUInt(4) != 0x0d0a1a0a
+    || ReadUInt(8) != 13 || ReadUInt(12) != 0x49484452) {
+    Printf("请先打开本练习中的 mentor.png，并选中它的数据标签。\n");
+    return;
+}
+
+int64 previous = GetSelStart();
+int64 count = GetSelSize();
+int start = 0, size = 8, step = 1;
+string field = "PNG 签名";
+string reason = "开头八个字节要一起核对；字符区出现 PNG 只说明其中三个字符相符。";
+
+if (previous == 0 && count == 8) {
+    step = 2; start = 8; size = 4;
+    field = "首个数据块的长度";
+    reason = "按大端序读取四字节数值。它只计算后续数据区的长度，块名和校验码另计。";
+} else if (previous == 8 && count == 4) {
+    step = 3; start = 12; size = 4;
+    field = "数据块类型";
+    reason = "对照右侧字符区读出 IHDR。知道块类型以后，才知道后面的字段怎样排列。";
+} else if (previous == 12 && count == 4) {
+    step = 4; start = 16; size = 4;
+    field = "图像宽度";
+    reason = "IHDR 数据区的前四字节表示宽度。按大端序，把十六进制值换算为像素数。";
+} else if (previous == 16 && count == 4) {
+    step = 5; start = 20; size = 4;
+    field = "图像高度";
+    reason = "紧随宽度的四字节表示高度。独立读取后，把宽和高与图片实际尺寸核对。";
+} else if (previous == 20 && count == 4) {
+    Printf("五个字段已读完。想再走一遍时，在十六进制区单击以取消选区，再运行脚本。\n");
+    return;
+}
+
+SetSelection(start, size);
+Printf("第 %d/5 步 · %s · 偏移 0x%02X\n", step, field, start);
+Printf("当前选区  ");
+int i;
+for (i = 0; i < size; i++) Printf("%02X ", ReadUByte(start + i));
+Printf("\n%s\n", reason);
+if (step == 2) Printf("读数  %u 字节\n", ReadUInt(start));
+if (step == 4 || step == 5) Printf("读数  %u 像素\n", ReadUInt(start));
+StatusMessage("第 %d/5 步 · %s · 0x%02X", step, field, start);
