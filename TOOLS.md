@@ -4,7 +4,18 @@
 
 清单更新于 2026-11-23。本机依据包括安装记录、指向现存文件的快捷方式、工具包里的程序与页面、WSL 应用菜单及命令入口。CTF-os 虚拟机按官方 Windows Beta 清单收录。下列状态说明工具从哪里找到；能否在某个版本执行具体视觉操作，留到该工具验收时记录。
 
-每项已完成的操作、当时的读数和对应截图见[实测操作记录](web/practice/verified.json)。
+## 逐项实测用的练习文件
+
+| 工具 | 本地样本 | 已核对的界面结果 |
+| --- | --- | --- |
+| 7-Zip File Manager | [mentor.zip](web/practice/files/mentor.zip) | 根目录只有 `mentor.txt`，原始大小 43 字节。 |
+| Wireshark | [mentor.pcap](web/practice/files/mentor.pcap) | 显示过滤器 `udp.dstport == 4242` 命中 1 包。UDP 负载为 9 字节，字符区显示 `MENTOR-OK`。 |
+| TweakPNG | [mentor.png](web/practice/files/mentor.png) | 三个数据块依次为 IHDR、IDAT、IEND，图像尺寸为 32 × 16。 |
+| 010 Editor | [mentor.png](web/practice/files/mentor.png) | 选中了偏移 `0x10` 的四字节宽度字段，按大端读取为 32。 |
+| ReHex | [mentor.txt](web/practice/files/mentor.txt) | 十六进制字节 `4D` 对应的 ASCII 标记从偏移 `0x20` 开始。 |
+| JADX GUI | [mentor-bytecode.jar](web/practice/files/mentor-bytecode.jar) | 反编译视图中 `practice.Marker.label()` 直接返回 `"MENTOR-OK"`。 |
+
+表中列出供逐项测试使用的材料。每项已完成的操作、当时的读数和对应截图见[实测操作记录](web/practice/verified.json)。
 
 ## 本次点名的工具
 

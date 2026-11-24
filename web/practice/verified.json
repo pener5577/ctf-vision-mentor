@@ -158,5 +158,201 @@
       }
     ],
     "evidence": "evidence/pixeljihad-read.png"
+  },
+  {
+    "tool": "7-Zip File Manager",
+    "title": "核对归档的条目和原始大小",
+    "fixture": "files/mentor.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认压缩包里有哪些文件。",
+        "action": "用 7-Zip 文件管理器打开 mentor.zip，查看根目录的文件列表。",
+        "observed": "窗口只有一个条目，名称为 mentor.txt。"
+      },
+      {
+        "purpose": "区分文件的原始大小和压缩包本身的大小。",
+        "action": "沿 mentor.txt 这一行读「大小」列。",
+        "observed": "条目的原始大小是 43 字节。"
+      }
+    ],
+    "evidence": "evidence/7zip-entry.png"
+  },
+  {
+    "tool": "TweakPNG",
+    "title": "读取 PNG 数据块的类型、长度和尺寸",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认怎样组织这个 PNG。",
+        "action": "用 TweakPNG 打开 mentor.png，从上到下对照 Chunk 和 Length 两列。",
+        "observed": "依次是 IHDR（13 字节）、IDAT（44 字节）和 IEND（0 字节）。"
+      },
+      {
+        "purpose": "从头块读取图像尺寸。",
+        "action": "观察 IHDR 同一行的 Contents，再查看窗口底部的文件大小。",
+        "observed": "IHDR 显示 32×16、8 bits/sample；整个 PNG 为 101 字节。"
+      }
+    ],
+    "evidence": "evidence/tweakpng-chunks.png"
+  },
+  {
+    "tool": "Wireshark",
+    "title": "按目的端口读取离线 UDP 包和负载",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "定位练习包里的 UDP 数据。",
+        "action": "在 Wireshark 中打开 mentor.pcap。本次通过启动参数应用显示过滤器 udp.dstport == 4242 并选中第 1 帧。",
+        "observed": "绿色过滤栏显示该条件，列表只有第 1 帧，源地址 192.0.2.10、目的地址 198.51.100.20。",
+        "evidence": "evidence/wireshark-filter.png"
+      },
+      {
+        "purpose": "核对传输层字段和实际文字。",
+        "action": "先读左下角的 Frame、User Datagram Protocol 和 Data，再对照右边字节及 ASCII 两列。",
+        "observed": "帧长 60 字节，源端口 40000、目的端口 4242。9 字节负载为 4d 45 4e 54 4f 52 2d 4f 4b，跨行拼出 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/wireshark-udp-fields.png"
+  },
+  {
+    "tool": "ReHex",
+    "title": "把跨行的 ASCII 标记定位到字节偏移",
+    "fixture": "files/mentor.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "在字符区识别被换行拆开的文本。",
+        "action": "用 ReHex 打开 mentor.txt，沿字符区读到下一行，并回到同一行的十六进制区对照。",
+        "observed": "这一窗口中第二行末尾为 MENT，第三行开头为 OR-OK，连起来是 MENTOR-OK。"
+      },
+      {
+        "purpose": "根据行首地址计算标记起点。",
+        "action": "从第二行的行首偏移 0x12 数到字节 4D。其他窗口宽度下可以按当前行首偏移计数。",
+        "observed": "4D 前面有 14 个字节，0x12 + 0x0E = 0x20。"
+      }
+    ],
+    "evidence": "evidence/rehex-offset.png"
+  },
+  {
+    "tool": "JADX GUI",
+    "title": "从练习 JAR 定位方法并读取返回值",
+    "fixture": "files/mentor-bytecode.jar",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "定位这份练习的类。",
+        "action": "用 JADX GUI 打开 mentor-bytecode.jar。本次在启动时用 --select-class practice.Marker 定位到类。",
+        "observed": "左侧「源代码」下的 practice 包选中了 Marker，右侧显示 package practice。"
+      },
+      {
+        "purpose": "核对方法名、返回类型和字面量。",
+        "action": "读右侧反编译视图第 5 行的方法声明和第 6 行的 return。",
+        "observed": "label() 的返回类型是 String，方法体直接返回字符串 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/jadx-marker.png"
+  },
+  {
+    "tool": "图片LSB查看器",
+    "title": "按通道比较同一位在图像上的分布",
+    "fixture": "files/mentor-checker.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "建立位平面对照。",
+        "action": "点击「选择图片」，打开 mentor-checker.png。",
+        "observed": "模式栏显示「原图」，画布上是八列四行蓝橙棋盘格。",
+        "evidence": "evidence/lsb-original.png"
+      },
+      {
+        "purpose": "查看不透明图像的 Alpha 通道。",
+        "action": "从原图点击一次左箭头。",
+        "observed": "模式栏变为 Alpha Plane 2，画布为白色。"
+      },
+      {
+        "purpose": "对照蓝通道。",
+        "action": "再点击一次左箭头。",
+        "observed": "模式栏变为 Blue Plane 2，画布为黑色。",
+        "evidence": "evidence/lsb-blue2.png"
+      },
+      {
+        "purpose": "检查哪些色块在绿通道的同一位上不同。",
+        "action": "再点击一次左箭头。",
+        "observed": "Green Plane 2 显示八列四行黑白棋盘格，左上角为白色。"
+      }
+    ],
+    "evidence": "evidence/lsb-green2.png"
+  },
+  {
+    "tool": "XML 到 JSON 转换器",
+    "title": "从 XML 子元素找到 JSON 文本字段",
+    "fixture": "files/mentor-unicode.xml",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认待转换的 XML 结构。",
+        "action": "将 mentor-unicode.xml 内容填入输入框。",
+        "observed": "sample 内有 label 和 marker 两个子元素，文字分别为「中文」和 MENTOR-OK。",
+        "evidence": "evidence/xml-input.png"
+      },
+      {
+        "purpose": "检查转换后的字段层级。",
+        "action": "点击「转换为 JSON」，向下滚动到输出框。",
+        "observed": "在 sample 下，label 的 _text 为「中文」，marker 的 _text 为 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/xml-json.png"
+  },
+  {
+    "tool": "Unicode 代码转换器",
+    "title": "把两个汉字的 Unicode 码点与 UTF-8 字节对齐",
+    "fixture": "files/mentor-unicode.xml",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确定要查看的字符。",
+        "action": "在顶部绿色输入框输入样本 label 的内容「中文」。",
+        "observed": "绿色输入框中显示两个汉字。",
+        "evidence": "evidence/unicode-input.png"
+      },
+      {
+        "purpose": "读取码点及其 UTF-8 表示。",
+        "action": "点击顶部「转换」，向下滚动到「U + 十六进制」和「UTF-8 代码单元」。",
+        "observed": "码点框显示 U+4E2DU+6587，UTF-8 框显示 E4 B8 AD E6 96 87。前三个字节对应「中」，后三个对应「文」。"
+      }
+    ],
+    "evidence": "evidence/unicode-codepoints.png"
+  },
+  {
+    "tool": "010 Editor",
+    "title": "选中 PNG 宽度并核对大端字节顺序",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "定位 IHDR 的宽度字段。",
+        "action": "以只读方式打开 mentor.png，选中从偏移 0x10 开始的 4 字节。本次使用启动参数 -readonly -select:16:4。",
+        "observed": "状态栏显示起始为 16 [10h]、选定为 4 [4h]，文件大小为 101。",
+        "evidence": "evidence/010-width-status.png"
+      },
+      {
+        "purpose": "用 PNG 的字节顺序还原尺寸。",
+        "action": "在十六进制区读蓝色选区，再读紧挨着的四个字节，分别按大端顺序解读。",
+        "observed": "选中的是 00 00 00 20，下一组为 00 00 00 10，因此宽为 32、高为 16，与 TweakPNG 的头块读数一致。"
+      }
+    ],
+    "evidence": "evidence/010-width-selection.png"
   }
 ]
