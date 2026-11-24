@@ -1,3 +1,6 @@
 # The hex exercises rely on the exact CRLF bytes and the marker at 0x20.
 mentor.txt binary
+mentor-revised.txt binary
 mentor-unicode.xml text eol=lf
+mentor-letter.bf text eol=lf
+mentor-maze.txt text eol=lf

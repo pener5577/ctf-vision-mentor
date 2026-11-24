@@ -19,6 +19,8 @@ const toolPages = {
     "image-lsb": "newUP/ImageLSBViewer/index.html",
     "xml-to-json": "newUP/wb/XML2JSON.html",
     "unicode-codepoints": "zen/svg/Unicode代码转换器.html",
+    "brainfuck-visualizer": "up2/bk/BrainfuckVisualizer.html",
+    "maze-solver": "misc/MazeSolver/index.html",
 };
 const cancelled = Symbol("cancelled");
 
@@ -158,7 +160,7 @@ async function cyberchef(page, step) {
 
 async function run() {
     const [tool, ...extra] = process.argv.slice(2);
-    const replays = { qrazybox, pixeljihad, cyberchef, ...require("./encoding.cjs"), ...require("./file-views.cjs"),
+    const replays = { qrazybox, pixeljihad, cyberchef, ...require("./encoding.cjs"), ...require("./file-views.cjs"), ...require("./puzzles.cjs"),
         "pixeljihad-read": (page, step) => pixeljihad(page, step, true) };
     if (extra.length || !Object.hasOwn(replays, tool)) {
         throw new Error("用法：node examples/browser-practice/replay.cjs " + Object.keys(replays).join("|"));

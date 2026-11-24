@@ -3,6 +3,7 @@
 import argparse
 import os
 from pathlib import Path
+import shutil
 import subprocess
 
 
@@ -47,6 +48,44 @@ LESSONS = {
         "读 192.0.2.10 的 Tx 和 198.51.100.20 的 Rx，分别核对 1 包、60 字节。"
         "两端的 Packets 都应为 1，表示同一个 UDP 包分别计入了发送端和接收端。",
     ),
+    "winmerge": (
+        "CTFTOOLS_ROOT", "CTFtools_all", "7z.dist/libdll/WinMerge/WinMergeU.exe", "mentor.txt",
+        "查看差异计数，逐行对照左侧 mentor.txt 与右侧 mentor-revised.txt，找到唯一一处差异。",
+        "读出左边的 MENTOR-OK 和右边的 MENTOR-GO，核对改变的位置。",
+    ),
+    "audacity": (
+        "CTFTOOLS_ROOT", "CTFtools_all", "7z.dist/libdll/misc/audacity-win-3.6.4-64bit/Audacity.exe",
+        "mentor-tone.wav", "从左往右看音轨，找到中间连续的波形与两端的静音段。",
+        "对照上方时间标尺，核对中间的音调从约 0.25 秒持续到 0.75 秒。",
+        "点击「选择 → 全部」，选中完整音轨。",
+        "点击「分析 → 绘制频谱」，等待频谱窗口显示图形。",
+        "将指针移到主峰附近，读峰值栏。本次样本的参考读数为 1000 Hz（B5）、−8.8 dB。",
+    ),
+    "stegsolve": (
+        "CTFTOOLS_ROOT", "CTFtools_all", "7z.dist/libdll/StegSolve.jar", "mentor-checker.png",
+        "在 StegSolve 的 File 菜单点 Open，在文件对话框选择 {sample}。",
+        "在 Normal Image 视图辨认八列四行的蓝橙棋盘格。",
+        "点击一次 >，读模式栏的 Colour Inversion (Xor)。",
+        "点击一次 >，在 Alpha plane 7 核对图像区域是否全白。",
+        *(f"点击一次 >，核对模式栏是否变为 Alpha plane {bit}。" for bit in range(6, -1, -1)),
+        "点击一次 >，在 Red plane 7 观察黑白棋盘，核对左上格是否为黑色。",
+    ),
+    "imhex": (
+        "CTFTOOLS_ROOT", "CTFtools_all", "7z.dist/libdll/imhex-1.35.3-Windows-Portable-x86_64/imhex-gui.exe",
+        "mentor.png", "从偏移 0 开始读八个字节，核对 PNG 签名 89 50 4E 47 0D 0A 1A 0A。",
+        "查看格式识别提示中的两个候选模式文件名，核对 png.hexpat 和 png2.hexpat。",
+    ),
+    "lovelyspark": (
+        "LOVELYSPARK_ROOT", "Lovelymem_1113/LovelymemLuxe", "lovelyspark.exe", "mentor.pcap",
+        "在主界面点击「选择文件」。",
+        "在文件对话框中打开本项目的 {sample}，确认出现「深度分析」配置页。",
+        "点击「一键取消全部」，清空已有的分析选项。",
+        "在「基础网络与交换路由」勾选 UDP，核对选项计数为 1/138。",
+        "点击「开始分析」，等待显示这个样本的结果。",
+        "打开「数据包 1」，查看包列表的 1/1 packets。",
+        "单击唯一的 UDP 行，读出源端点 192.0.2.10:40000 和目的端点 198.51.100.20:4242。",
+        "核对帧长 60 字节和 Len=9。在右下 Hex Dump 的字符区把 MENTOR 与下一行的 -OK 连起来。",
+    ),
 }
 
 
@@ -72,8 +111,21 @@ def practice(tool):
     program = find_program(env_name, package, relative)
     sample = (FILES / filename).resolve(strict=True)
     arguments = [str(sample)]
-    if tool == "ctf-neta":
+    working_directory = program.parent
+    if tool in ("ctf-neta", "lovelyspark"):
         arguments = []
+    elif tool == "winmerge":
+        revised = (FILES / "mentor-revised.txt").resolve(strict=True)
+        arguments = ["/u", "/wl", "/wr", str(sample), str(revised)]
+    elif tool == "stegsolve":
+        arguments = ["-jar", str(program)]
+        java_home = os.environ.get("JAVA_HOME")
+        javaw = Path(java_home) / "bin/javaw.exe" if java_home else None
+        if not javaw or not javaw.is_file():
+            javaw = shutil.which("javaw.exe")
+        if not javaw:
+            raise FileNotFoundError("请将 JAVA_HOME 设为本机 Java 目录，或将 javaw.exe 加入 PATH。")
+        program = Path(javaw)
     elif tool == "wireshark":
         arguments = ["-r", str(sample), "-Y", "udp.dstport == 4242", "-g", "1"]
     elif tool == "010-width":
@@ -85,9 +137,15 @@ def practice(tool):
     name = "JADX GUI" if tool == "jadx" else program.name
     if tool == "ctf-neta":
         input("第 1 步　按 Enter 打开 CTF-NetA 启动器。")
+    elif tool == "lovelyspark":
+        input("第 1 步　按 Enter 打开 LovelySpark。")
+    elif tool == "winmerge":
+        input("第 1 步　按 Enter 用 WinMerge 以只读方式对照 mentor.txt 和 mentor-revised.txt。")
+    elif tool == "stegsolve":
+        input("第 1 步　按 Enter 打开 StegSolve。")
     else:
         input(f"第 1 步　按 Enter 用 {name} 打开练习文件 {filename}。")
-    subprocess.Popen([str(program), *arguments], cwd=program.parent)
+    subprocess.Popen([str(program), *arguments], cwd=working_directory)
     for number, check in enumerate(checks, start=2):
         print(f"第 {number} 步　{check.format(sample=sample)}")
         input("请在工具窗口核对并记下实际读数，回到这里按 Enter 继续。")

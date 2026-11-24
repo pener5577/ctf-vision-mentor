@@ -15,6 +15,13 @@
 | 010 Editor | [mentor.png](web/practice/files/mentor.png) | 选中了偏移 `0x10` 的四字节宽度字段，按大端读取为 32。 |
 | ReHex | [mentor.txt](web/practice/files/mentor.txt) | 十六进制字节 `4D` 对应的 ASCII 标记从偏移 `0x20` 开始。 |
 | JADX GUI | [mentor-bytecode.jar](web/practice/files/mentor-bytecode.jar) | 反编译视图中 `practice.Marker.label()` 直接返回 `"MENTOR-OK"`。 |
+| WinMerge | [mentor-comparison.zip](web/practice/files/mentor-comparison.zip) | 两份文本只有一行差异，左侧为 `MENTOR-OK`，右侧为 `MENTOR-GO`。 |
+| Audacity | [mentor-tone.wav](web/practice/files/mentor-tone.wav) | 频谱峰值栏显示 1000 Hz、−8.8 dB。 |
+| StegSolve | [mentor-checker.png](web/practice/files/mentor-checker.png) | Alpha plane 7 为白色，Red plane 7 呈八列四行黑白棋盘格。 |
+| ImHex | [mentor.png](web/practice/files/mentor.png) | 文件头的前八字节为 PNG 签名，「接受模式」列出 `png.hexpat` 和 `png2.hexpat`。 |
+| LovelySpark | [mentor.pcap](web/practice/files/mentor.pcap) | UDP 源端口 40000、目的端口 4242，Data 下的 ASCII Preview 显示九字节的 `MENTOR-OK`。 |
+| Brainfuck Visualizer | [mentor-letter.bf](web/practice/files/mentor-letter.bf) | 输入 `@` 后逐步执行，首个存储格显示 65，输出区显示 `A`。 |
+| 迷宫解决器 v2 | [mentor-maze.txt](web/practice/files/mentor-maze.txt) | 5 × 7 的迷宫在解决方案区显示十步路线 `ddddssaaaa`。 |
 
 表中列出供逐项测试使用的材料。每项已完成的操作、当时的读数和对应截图见[实测操作记录](web/practice/verified.json)。
 

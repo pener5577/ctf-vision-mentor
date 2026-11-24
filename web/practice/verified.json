@@ -380,5 +380,175 @@
       }
     ],
     "evidence": "evidence/ctf-neta-endpoints.png"
+  },
+  {
+    "tool": "WinMerge",
+    "title": "在两份文本中定位唯一变化",
+    "fixture": "files/mentor-comparison.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确定有几处不同。",
+        "action": "解压样本，把 mentor.txt 放在左侧、mentor-revised.txt 放在右侧，在 WinMerge 中以只读方式打开比较。",
+        "observed": "窗口底部显示「找到 1 处差异」。",
+        "evidence": "evidence/winmerge-count.png"
+      },
+      {
+        "purpose": "逐字核对被标出的行。",
+        "action": "对照左右两栏的黄色高亮行，阅读连字符后的两个字符。",
+        "observed": "第一行相同，第二行左侧是 MENTOR-OK，右侧是 MENTOR-GO。"
+      }
+    ],
+    "evidence": "evidence/winmerge-change.png"
+  },
+  {
+    "tool": "Audacity",
+    "title": "从波形和频谱核对单音出现的时间与频率",
+    "fixture": "files/mentor-tone.wav",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "从时间轴定位有声段。",
+        "action": "在 Audacity 中打开 mentor-tone.wav，对照波形和上方的秒刻度。",
+        "observed": "轨道总长 1 秒，约 0.25 到 0.75 秒之间出现波形，前后两段为平直的零线。",
+        "evidence": "evidence/audacity-wave.png"
+      },
+      {
+        "purpose": "核对主峰的频率。",
+        "action": "点「选择 → 全部」和「分析 → 绘制频谱」，保留 1024 大小、Hann 窗口、对数频率轴，将指针移到主峰附近。",
+        "observed": "这次光标位置为 998 Hz，旁边的峰值栏显示 1000 Hz (B5) = -8.8 dB。"
+      }
+    ],
+    "evidence": "evidence/audacity-spectrum.png"
+  },
+  {
+    "tool": "Brainfuck Visualizer",
+    "title": "单步跟踪字符输入和存储格",
+    "fixture": "files/mentor-letter.bf",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确定要执行的指令及初始状态。",
+        "action": "在代码框中输入 +,+.。",
+        "observed": "编辑框内有四条指令，顶部第一个存储格为 0。",
+        "evidence": "evidence/bf-code.png"
+      },
+      {
+        "purpose": "查看加号对存储格的影响。",
+        "action": "点击代码框右上两个绿色按钮中靠右的单步按钮。",
+        "observed": "第一条加号呈灰色高亮，顶部第一个存储格显示 1。",
+        "evidence": "evidence/bf-cell.png"
+      },
+      {
+        "purpose": "为逗号指令提供一个字符。",
+        "action": "再点一次单步。这时单步键位于红色停止键左侧。在出现的字符框输入 @。",
+        "observed": "字符输入框显示 @，Output 区仍空白。",
+        "evidence": "evidence/bf-input.png"
+      },
+      {
+        "purpose": "核对下一条加号和句点的结果。",
+        "action": "点击字符输入框右侧的发送按钮，读代码区上方的存储格和下方的 Output。",
+        "observed": "首格显示 65，句点高亮，Output 显示 A。输入 @ 的 ASCII 值为 64，加一后对应 A。"
+      }
+    ],
+    "evidence": "evidence/bf-output.png"
+  },
+  {
+    "tool": "迷宫解决器 v2",
+    "title": "从文本迷宫核对 BFS 方向序列",
+    "fixture": "files/mentor-maze.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "识别起点、终点及通路。",
+        "action": "将 mentor-maze.txt 的五行填入「迷宫输入」，看右侧画布和下方的「迷宫统计」。",
+        "observed": "大小为 5×7；C 在第二行，E 在第四行。默认算法显示 BFS，图中走廊沿右侧折回。",
+        "evidence": "evidence/maze-grid.png"
+      },
+      {
+        "purpose": "检查实际的行走顺序。",
+        "action": "保持默认控制键，点击「解决迷宫」，查看「解决方案」。",
+        "observed": "方向串为 ddddssaaaa。按页面的键位说明从 C 向右 4 格、向下 2 格、向左 4 格，恰好到达 E。"
+      }
+    ],
+    "evidence": "evidence/maze-route.png"
+  },
+  {
+    "tool": "StegSolve",
+    "title": "逐一切换位平面并核对棋盘图",
+    "fixture": "files/mentor-checker.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "建立原图对照。",
+        "action": "在 StegSolve 1.4 中点 File → Open，选择 mentor-checker.png。",
+        "observed": "Normal Image 显示八列四行蓝橙棋盘格。",
+        "evidence": "evidence/stegsolve-normal.png"
+      },
+      {
+        "purpose": "查看不透明图像的 Alpha 通道最高位。",
+        "action": "从 Normal Image 开始，每次点一下右箭头 > 并核对模式。经过 Colour Inversion (Xor) 后，第二次到达 Alpha plane 7。",
+        "observed": "模式显示 Alpha plane 7，整个图像区域为白色。",
+        "evidence": "evidence/stegsolve-alpha7.png"
+      },
+      {
+        "purpose": "对照红通道最高位在不同色块上的分布。",
+        "action": "继续逐次点击 >，经过 Alpha plane 6 到 Alpha plane 0，再点一次到达 Red plane 7。",
+        "observed": "Red plane 7 显示八列四行黑白棋盘格，左上角为黑色，右边一格为白色。"
+      }
+    ],
+    "evidence": "evidence/stegsolve-red7.png"
+  },
+  {
+    "tool": "ImHex",
+    "title": "核对 PNG 文件头与建议的解析模式",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "识别当前文件的字节签名。",
+        "action": "用 ImHex 打开 mentor.png，在左侧 Hex 编辑器读取地址 00000000 的前八个字节。",
+        "observed": "顶部显示 mentor.png。文件以 89 50 4E 47 0D 0A 1A 0A 开头，同一行右侧字符区还能读到 IHDR。",
+        "evidence": "evidence/imhex-png-header.png"
+      },
+      {
+        "purpose": "核对 ImHex 为这个样本列出的兼容模式。",
+        "action": "查看自动弹出的「接受模式」窗口，逐行读出候选名称。",
+        "observed": "列表显示 PNG image (png.hexpat) 和 PNG image (png2.hexpat)，第一项高亮。画面停在询问是否应用模式的位置。"
+      }
+    ],
+    "evidence": "evidence/imhex-png-patterns.png"
+  },
+  {
+    "tool": "LovelySpark",
+    "title": "从一个 UDP 包读出端口和九字节载荷",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "载入离线抓包，选择本次要看的协议。",
+        "action": "在 LovelySpark 0.4.9 首页点「选择文件」并打开 mentor.pcap。在「深度分析」点「一键取消全部」，在「基础网络与交换路由」勾选 UDP。",
+        "observed": "标签页显示 mentor.pcap，配置页显示 1/138 已选中。此时可以点「开始分析」。"
+      },
+      {
+        "purpose": "辨认这一帧的通信方向和长度。",
+        "action": "点「开始分析」，完成后在左侧点「数据包 1」，从左到右读唯一一行。",
+        "observed": "列表显示 1 / 1 packets。源是 192.0.2.10:40000，目的为 198.51.100.20:4242，协议是 UDP，Length 一栏为 60，Info 一栏为 40000 → 4242 Len=9。",
+        "evidence": "evidence/lovelyspark-packet.png"
+      },
+      {
+        "purpose": "用字节和文本核对 UDP 携带的内容。",
+        "action": "点中这一行，在左下 Packet Details 向下滚动到 Data，对照 Hex Preview、ASCII Preview 和右侧 Hex Dump。",
+        "observed": "Data 显示偏移 42、长度 9 字节。十六进制 4d 45 4e 54 4f 52 2d 4f 4b 对应 ASCII Preview 的 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/lovelyspark-payload.png"
   }
 ]

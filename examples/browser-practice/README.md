@@ -14,6 +14,8 @@
 | `node examples/browser-practice/replay.cjs image-lsb` | 用左箭头依次对照 Alpha、Blue、Green 的第 2 位，观察白色、黑色和黑白棋盘格 |
 | `node examples/browser-practice/replay.cjs xml-to-json` | 输入两项 XML 子元素，从转换结果中核对文字所在的 JSON 字段 |
 | `node examples/browser-practice/replay.cjs unicode-codepoints` | 输入「中文」，对照两个 Unicode 码点和六个 UTF-8 字节 |
+| `node examples/browser-practice/replay.cjs brainfuck-visualizer` | 单步执行[四条指令](../../web/practice/files/mentor-letter.bf)，观察存储格，输入 `@` 并读回输出 `A` |
+| `node examples/browser-practice/replay.cjs maze-solver` | 在[五行迷宫](../../web/practice/files/mentor-maze.txt)里核对起终点，从结果区读出方向键序列 |
 
 回放使用现有的 Chrome、Node.js 18+ 和 Playwright 1.48+。Playwright 可以来自项目可访问的 Node 模块目录或 Windows 用户的 npm 全局目录。本机独立版 CyberChef 10.18.8 需要先从桌面快捷方式启动，回放会依次检查 `127.0.0.1` 的 48175 至 48179 端口，找到带有该版启动器标记的服务。
 
