@@ -7,11 +7,13 @@ import json
 import os
 import re
 import socket
+import sys
+from datetime import date
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
 
@@ -88,7 +90,7 @@ def image_field(value):
     return value
 
 
-def messages_for(payload, instructions):
+def messages_for(payload, instructions, practices=()):
     if not isinstance(payload, dict):
         raise InputError("问答请求应为 JSON 对象。")
     screenshot = image_field(payload.get("image"))
@@ -107,6 +109,19 @@ def messages_for(payload, instructions):
     prompt = question or "请从我当前的截图指出一个适合手动学习的下一步。"
     if tool:
         prompt = f"我标注的工具：{tool}\n{prompt}"
+        examples = [record for record in practices if record["tool"] == tool]
+        if examples:
+            notes = []
+            for record in examples:
+                source = "历史截图复核" if record.get("provenance") == "历史截图复核" else "界面实测"
+                if "reviewed_on" in record:
+                    source += " · " + record["reviewed_on"]
+                notes.append(f'{record["title"]}（{source}）')
+                for step in record["steps"]:
+                    notes.extend((f'目的：{step["purpose"]}', f'操作：{step["action"]}',
+                                  f'练习读数：{step["observed"]}'))
+            messages[0]["content"] += ("\n\n以下是此工具在独立练习文件上的操作记录。"
+                                      "请以本轮截图判断是否适用，先看画面再给一步。\n" + "\n".join(notes))
     messages.append({"role": "user", "content": [
         {"type": "text", "text": prompt},
         {"type": "image_url", "image_url": {"url": screenshot}},
@@ -189,6 +204,29 @@ class MentorHandler(BaseHTTPRequestHandler):
             _, key, model = self.server.model_config
             self.json_response(HTTPStatus.OK, {"configured": bool(key and model), "model": model})
             return
+        if path == "/practice/verified.json":
+            if self.server.practices is None:
+                self.json_response(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "实测记录无法读取，请检查服务启动信息。"})
+                return
+            self.json_response(HTTPStatus.OK, self.server.practices)
+            return
+        if path.startswith("/practice/"):
+            # Only files referenced in shipped practice records are available here.
+            asset = self.server.practice_assets.get(unquote(path))
+            if asset:
+                file, content_type = asset
+                try:
+                    content = file.read_bytes()
+                except FileNotFoundError:
+                    pass
+                except OSError:
+                    self.json_response(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "暂时无法读取练习材料。"})
+                    return
+                else:
+                    self.respond(HTTPStatus.OK, content, content_type)
+                    return
+            self.json_response(HTTPStatus.NOT_FOUND, {"error": "练习材料不存在。"})
+            return
         name = "index.html" if path == "/" else path.removeprefix("/")
         if not re.fullmatch(r"[A-Za-z0-9_-]+\.[A-Za-z0-9]+", name):
             self.json_response(HTTPStatus.NOT_FOUND, {"error": "页面不存在。"})
@@ -219,7 +257,7 @@ class MentorHandler(BaseHTTPRequestHandler):
         try:
             self.connection.settimeout(90)
             payload = json.loads(self.rfile.read(size))
-            messages = messages_for(payload, self.server.instructions)
+            messages = messages_for(payload, self.server.instructions, self.server.practices or ())
         except InputError as exc:
             self.json_response(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
             return
@@ -238,6 +276,62 @@ class MentorHandler(BaseHTTPRequestHandler):
         self.json_response(HTTPStatus.OK, {"reply": reply})
 
 
+def load_practices(directory):
+    index = directory / "verified.json"
+    if not index.exists():
+        return [], {}
+    records = json.loads(index.read_text(encoding="utf-8-sig"))
+    if not isinstance(records, list):
+        raise ValueError("verified.json 需要包含练习数组。")
+    assets = {}
+
+    def add_asset(relative, folder):
+        if not isinstance(relative, str) or not re.fullmatch(rf"{folder}/[\w][\w .-]*", relative):
+            raise ValueError(f"练习材料路径无效：{relative}")
+        url = "/practice/" + relative
+        if url in assets:
+            return
+        file = (directory / relative).resolve()
+        if not file.is_relative_to(directory.resolve()) or not file.is_file():
+            raise ValueError(f"找不到练习材料：{relative}")
+        content_type = "application/octet-stream"
+        if folder == "evidence":
+            with file.open("rb") as image:
+                if file.suffix.lower() != ".png" or image.read(8) != b"\x89PNG\r\n\x1a\n":
+                    raise ValueError(f"实测截图需要 PNG 文件：{relative}")
+            content_type = "image/png"
+        assets[url] = (file, content_type)
+
+    for record in records:
+        if (not isinstance(record, dict) or not all(isinstance(record.get(k), str) and record[k].strip()
+                for k in ("tool", "title", "fixture", "evidence"))):
+            raise ValueError("实测记录缺少工具、标题、样本或截图。")
+        if record.get("provenance", "本轮界面实测") not in ("本轮界面实测", "历史截图复核"):
+            raise ValueError(f'{record["title"]} 的实测来源无效。')
+        if "reviewed_on" in record:
+            value = record["reviewed_on"]
+            try:
+                valid_date = date.fromisoformat(value).isoformat() == value
+            except (ValueError, TypeError):
+                valid_date = False
+            if not valid_date:
+                raise ValueError(f'{record["title"]} 的 reviewed_on 需要有效的 YYYY-MM-DD 日期。')
+        record["tool"] = record["tool"].strip()
+        if len(record["tool"]) > 100:
+            raise ValueError(f'{record["title"]} 的工具名称超过 100 个字符。')
+        steps = record.get("steps")
+        if (not isinstance(steps, list) or not steps or not all(isinstance(step, dict)
+                and all(isinstance(step.get(k), str) and step[k].strip() for k in ("purpose", "action", "observed"))
+                for step in steps)):
+            raise ValueError(f'{record["title"]} 缺少完整的实测步骤。')
+        add_asset(record["fixture"], "files")
+        add_asset(record["evidence"], "evidence")
+        for step in steps:
+            if "evidence" in step:
+                add_asset(step["evidence"], "evidence")
+    return records, assets
+
+
 def main():
     parser = argparse.ArgumentParser(description="启动 CTF 视觉导师本地页面")
     parser.add_argument("--port", type=int, default=8765, help="本地端口（默认 8765）")
@@ -248,10 +342,17 @@ def main():
         guide = ROOT / "references" / "tool-guide.md"
         if guide.is_file():
             instructions += "\n\n" + guide.read_text(encoding="utf-8-sig")
+        try:
+            practices, assets = load_practices(WEB / "practice")
+        except (OSError, ValueError) as exc:
+            print(f"实测记录未载入：{exc}", file=sys.stderr)
+            practices, assets = None, {}
         server = ThreadingHTTPServer((HOST, args.port), MentorHandler)
     except (OSError, ValueError, OverflowError) as exc:
         parser.exit(1, f"启动失败：{exc}\n")
     server.instructions = instructions
+    server.practices = practices
+    server.practice_assets = assets
     server.model_config = (api_url, os.environ.get("MENTOR_API_KEY", "").strip(),
                            os.environ.get("MENTOR_MODEL", "").strip())
     with server:

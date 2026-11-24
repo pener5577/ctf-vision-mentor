@@ -7,6 +7,7 @@
   <title>CTF 视觉导师</title>
   <link rel="stylesheet" href="/style.css">
   <script src="/wp.js" defer></script>
+  <script src="/practice.js" defer></script>
   <script src="/app.js" defer></script>
 </head>
 <body>
@@ -37,6 +38,10 @@
         </div>
         <div class="field"><label for="tool">当前工具</label>
           <select id="tool"><option value="">从截图判断</option><option>IDA</option><option>x64dbg</option><option>Stegsolve</option><option>010 Editor</option><option>WinHex</option><option>Yakit</option><option>FinalShell</option><option>Burp Suite</option><option>其他工具</option></select>
+          <details id="practice-library" class="practice-library">
+            <summary>查看实测操作</summary>
+            <div id="practice-records" aria-live="polite">正在读取练习记录…</div>
+          </details>
         </div>
         <div class="field"><label for="question">你卡在哪里？ <span>可选</span></label>
           <textarea id="question" maxlength="2400" rows="3" placeholder="写下题目目标、已试过的步骤，或你想看懂的界面细节。"></textarea>

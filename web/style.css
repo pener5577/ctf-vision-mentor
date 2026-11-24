@@ -56,6 +56,14 @@ h2 { font-size: 18px; font-weight: 650; letter-spacing: -.025em; }
 .text-button:enabled:hover { text-decoration: underline; }
 .text-button:disabled { color: #87938d; }
 .field { display: grid; gap: 8px; margin-top: 20px; }
+.practice-library { font-size: 14px; line-height: 1.6; }
+.practice-library summary { color: var(--accent); cursor: pointer; }
+#practice-records { margin-block: 8px; color: var(--muted); }
+#practice-records article { padding-block: 12px; border-top: 1px solid var(--line); }
+#practice-records h3 { font-size: 15px; color: var(--text); }
+#practice-records ol { padding-left: 22px; margin-block: 8px; }
+#practice-records li { margin-block: 7px; }
+#practice-records a { color: var(--accent); margin-right: 15px; }
 label { font-size: 14px; font-weight: 600; }
 label span { margin-left: 4px; color: var(--muted); font-size: 12px; font-weight: 400; }
 select, textarea { width: 100%; border: 1px solid #495452; background: var(--field); color: var(--text); border-radius: 7px; padding: 10px 12px; font-size: 14px; }

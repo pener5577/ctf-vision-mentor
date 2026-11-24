@@ -1,0 +1,19 @@
+# 浏览器工具逐步回放
+
+从项目根目录打开终端，选择下面的一条命令。它会打开一个独立的 Chrome 窗口。每一步先在终端说明操作和目的，按一次 Enter 执行该步，再读回界面结果。最后一屏会一直保留到再次按 Enter。Ctrl+C 可随时结束回放。
+
+| 命令 | 可以观察到什么 |
+| --- | --- |
+| `node examples/browser-practice/replay.cjs qrazybox` | 新建项目，导入二维码，核对版本，切换模式并读出 `MENTOR-OK` |
+| `node examples/browser-practice/replay.cjs pixeljihad` | 选择同一张二维码图片，看到文件名和预览，再核对图像尺寸为 290 × 290 |
+| `node examples/browser-practice/replay.cjs pixeljihad-read` | 选择带练习消息的 PNG，在自动出现的 Hidden message 区读到 `MENTOR-OK` |
+| `node examples/browser-practice/replay.cjs cyberchef` | 在 Input 输入 `MENTOR-OK`，搜索并双击 To Hex，核对九个输出字节 |
+| `node examples/browser-practice/replay.cjs caesar` | 在密码机器 v1.0 中将位移设为 1，核对密文 `NFOUPS-PL` 并解回原文 |
+| `node examples/browser-practice/replay.cjs emoji-aes` | 使用公开练习口令 `mentor-practice`，把 `MENTOR-OK` 转成表情密文，再解回原文 |
+| `node examples/browser-practice/replay.cjs zero-width` | 生成可见文字为 `Practice note` 的样本，解码时分别读到可见文字和 `MENTOR-OK` |
+
+回放使用现有的 Chrome、Node.js 18+ 和 Playwright 1.48+。Playwright 可以来自项目可访问的 Node 模块目录或 Windows 用户的 npm 全局目录。本机独立版 CyberChef 10.18.8 需要先从桌面快捷方式启动，回放会依次检查 `127.0.0.1` 的 48175 至 48179 端口，找到带有该版启动器标记的服务。
+
+其余工具取自本机的 `CTFtools_all/7z.dist/libdll`。若安装在其他位置，可将环境变量 `CTFTOOLS_ROOT` 设为该套件的根目录。QRazyBox 和 PixelJihad 的预览练习使用 [mentor-qr.png](../../web/practice/files/mentor-qr.png)，PixelJihad 读隐藏文字时使用 [mentor-pixel.png](../../web/practice/files/mentor-pixel.png)。
+
+终端里的“观察”可以直接引用到导师对话或 WP。已有[实测截图](../../web/practice/evidence/)随项目提供，回放只向终端输出本次读数。

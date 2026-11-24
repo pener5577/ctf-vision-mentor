@@ -215,6 +215,7 @@ reset.addEventListener('click', () => {
   history = [];
   question.value = '';
   tool.value = '';
+  tool.dispatchEvent(new Event('change'));
   removeImage();
   element('conversation').replaceChildren();
   element('conversation').hidden = true;

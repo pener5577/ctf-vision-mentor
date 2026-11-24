@@ -1,0 +1,162 @@
+[
+  {
+    "tool": "010 Editor",
+    "title": "从十六进制视图识别 PNG",
+    "fixture": "files/mentor.png",
+    "provenance": "历史截图复核",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "识别文件签名。",
+        "action": "打开 mentor.png，在偏移 0x00 处选中前八个字节。",
+        "observed": "旧图中选区为 89 50 4E 47 0D 0A 1A 0A。"
+      },
+      {
+        "purpose": "核对首个数据块及图像尺寸。",
+        "action": "在同一视图读偏移 0x0C 的四个字节，再按大端顺序读 0x10 和 0x14 的两个四字节整数。",
+        "observed": "字符区显示 IHDR，宽为 00 00 00 20（32），高为 00 00 00 10（16）。"
+      }
+    ],
+    "evidence": "evidence/010-signature.png"
+  },
+  {
+    "tool": "CyberChef",
+    "title": "用 To Hex 查看一段文本的字节",
+    "fixture": "files/mentor.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "建立可以逐字比对的输入。",
+        "action": "把 mentor.txt 第二行的 MENTOR-OK 输入 Input，跳过换行。在 Operations 搜索 To Hex。",
+        "observed": "Input 显示 MENTOR-OK，左侧出现 To Hex。",
+        "evidence": "evidence/cyberchef-search.png"
+      },
+      {
+        "purpose": "检查连字符的位置和编码。",
+        "action": "双击 To Hex，保持 Space 分隔、Auto Bake 选中，阅读 Output。",
+        "observed": "输出 4d 45 4e 54 4f 52 2d 4f 4b。第七个字节 2d 对应输入的连字符。"
+      }
+    ],
+    "evidence": "evidence/cyberchef-to-hex.png"
+  },
+  {
+    "tool": "QRazyBox",
+    "title": "从二维码图像导入模块并解码",
+    "fixture": "files/mentor-qr.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "让工具识别网格。",
+        "action": "点击「新项目」和「从图像导入」，选择 mentor-qr.png。",
+        "observed": "左侧版本为 21x21 (ver. 1)，中央出现模块网格，历史栏出现 Load from image。",
+        "evidence": "evidence/qrazybox-import.png"
+      },
+      {
+        "purpose": "读取二维码里的文字。",
+        "action": "点击「编辑器模式」切换到 Decode Mode，再点「解码」。",
+        "observed": "「QR译码器」的解码信息框里显示 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/qrazybox-decode.png"
+  },
+  {
+    "tool": "PixelJihad",
+    "title": "打开 PNG 并确认预览",
+    "fixture": "files/mentor-qr.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确定工具已读入选定的图像。",
+        "action": "在 Choose an image 区点击「选择文件」，选择 mentor-qr.png。",
+        "observed": "文件名旁出现黑白二维码缩略图，下方展开 What do you want to do? 区域。"
+      }
+    ],
+    "evidence": "evidence/pixeljihad-preview.png"
+  },
+  {
+    "tool": "密码机器 v1.0",
+    "title": "对照凯撒移位前后的原文",
+    "fixture": "files/mentor.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "观察位移一次会改变哪些字符。",
+        "action": "选择「凯撒密码」，保持位移数 1，在密文框输入 MENTOR-OK 并点「加密」。",
+        "observed": "框内变为 NFOUPS-PL，连字符的位置不变。",
+        "evidence": "evidence/caesar-offset-one.png"
+      },
+      {
+        "purpose": "检查逆向操作是否复原。",
+        "action": "保持位移数 1，点击「解密」。",
+        "observed": "密文框重新显示 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/caesar-decoded.png"
+  },
+  {
+    "tool": "emoji-aes",
+    "title": "用公开练习口令解回表情密文",
+    "fixture": "files/mentor.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "制备一段内容已知的表情密文。",
+        "action": "在加密区输入消息 MENTOR-OK，密钥填写公开的练习口令 mentor-practice，然后点击「加密」。",
+        "observed": "消息框变为一串表情。",
+        "evidence": "evidence/emoji-aes-encrypted.png"
+      },
+      {
+        "purpose": "核对解密结果。",
+        "action": "将刚得到的整串表情填入解密区，输入相同的练习口令并点击「解密」。",
+        "observed": "解密区的消息框显示 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/emoji-aes-roundtrip.png"
+  },
+  {
+    "tool": "零宽字符工具",
+    "title": "分别读出可见文字和隐藏文字",
+    "fixture": "files/mentor.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "制备一段带零宽字符的练习文本。",
+        "action": "在 Encode 的可见文本框输入 Practice note，在隐藏文本框输入 MENTOR-OK。",
+        "observed": "编码输出看起来只有 Practice note。",
+        "evidence": "evidence/zero-width-encoded.png"
+      },
+      {
+        "purpose": "保留不可见字符并检查解码。",
+        "action": "把完整编码输出复制到 Decode 输入框。",
+        "observed": "两个结果框分别显示 Practice note 和 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/zero-width-roundtrip.png"
+  },
+  {
+    "tool": "PixelJihad",
+    "title": "从已知样本中读取隐藏文字",
+    "fixture": "files/mentor-pixel.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "核对正在读取的图片。",
+        "action": "进入本机 PixelJihad，在 Choose an image 区选取练习文件 mentor-pixel.png。",
+        "observed": "文件名显示为 mentor-pixel.png，旁边出现二维码预览。"
+      },
+      {
+        "purpose": "确认空密码样本的读取结果。",
+        "action": "等待预览完成，向下看自动出现的 Hidden message 区域。",
+        "observed": "结果区显示 MENTOR-OK。"
+      }
+    ],
+    "evidence": "evidence/pixeljihad-read.png"
+  }
+]
