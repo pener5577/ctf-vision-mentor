@@ -3075,5 +3075,181 @@
       }
     ],
     "evidence": "evidence/direct-ghidra-decompile.png"
+  },
+  {
+    "tool": "capinfos",
+    "title": "查看离线抓包的容器、帧数和大小",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "查看抓包容器、帧数和记录的帧字节总数。",
+        "action": "在可见终端运行 capinfos -t -c -d mentor.pcap。",
+        "observed": "capinfos 读到 pcap 中有 1 个数据包，数据大小为 60 bytes。",
+        "evidence": "evidence/wsl-capinfos-1.png"
+      },
+      {
+        "purpose": "再查看链路封装和整个文件的大小。",
+        "action": "在可见终端运行 capinfos -E -s mentor.pcap。",
+        "observed": "封装类型是 Ethernet，文件大小为 100 bytes。",
+        "evidence": "evidence/wsl-capinfos-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-capinfos-2.png"
+  },
+  {
+    "tool": "editcap",
+    "title": "从离线抓包选出一帧并核对新容器",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "保留样本中的第 1 帧，另存到临时抓包。",
+        "action": "在可见终端运行 editcap -r mentor.pcap selected.pcapng 1。",
+        "observed": "editcap 按第 1 帧创建 selected.pcapng。",
+        "evidence": "evidence/wsl-editcap-1.png"
+      },
+      {
+        "purpose": "确认输出的容器和帧数。",
+        "action": "在可见终端运行 capinfos -t -c selected.pcapng。",
+        "observed": "新文件是 pcapng，且仍有 1 个数据包。",
+        "evidence": "evidence/wsl-editcap-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-editcap-2.png"
+  },
+  {
+    "tool": "mergecap",
+    "title": "合并离线抓包并核对帧数",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "将同一个一帧练习包作为两个输入。",
+        "action": "在可见终端运行 mergecap -w combined.pcapng mentor.pcap mentor.pcap。",
+        "observed": "mergecap 将同一帧包写入 combined.pcapng。",
+        "evidence": "evidence/wsl-mergecap-1.png"
+      },
+      {
+        "purpose": "对合并结果读帧数与帧数据总量。",
+        "action": "在可见终端运行 capinfos -c -d combined.pcapng。",
+        "observed": "合并结果含 2 个数据包，数据大小为 120 bytes。",
+        "evidence": "evidence/wsl-mergecap-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-mergecap-2.png"
+  },
+  {
+    "tool": "7-Zip",
+    "title": "读取 ZIP 目录并测试完整性",
+    "fixture": "files/mentor.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "列出归档中的文件和原始大小。",
+        "action": "在可见终端运行 7z l -ba mentor.zip。",
+        "observed": "目录只有 mentor.txt，原始大小为 43 bytes。",
+        "evidence": "evidence/wsl-7z-1.png"
+      },
+      {
+        "purpose": "在不解压到磁盘的情况下测试归档。",
+        "action": "在可见终端运行 7z t mentor.zip。",
+        "observed": "7z test 完成，归档完整。",
+        "evidence": "evidence/wsl-7z-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-7z-2.png"
+  },
+  {
+    "tool": "GNU readelf",
+    "title": "从目标文件符号表定位 pixel_count",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "把样本编译为可保留函数名的目标文件。",
+        "action": "在可见终端运行 gcc -O1 -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "先以保留函数名的方式生成 mentor-pixels.o。",
+        "evidence": "evidence/wsl-readelf-1.png"
+      },
+      {
+        "purpose": "查看 ELF 符号表并寻找 pixel_count。",
+        "action": "在可见终端运行 readelf --wide --symbols mentor-pixels.o。",
+        "observed": "符号表中 pixel_count 是 GLOBAL FUNC，大小为 6。",
+        "evidence": "evidence/wsl-readelf-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-readelf-2.png"
+  },
+  {
+    "tool": "GNU objdump",
+    "title": "读取自制函数的机器指令与返回常量",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "将像素数函数优化编译为目标文件。",
+        "action": "在可见终端运行 gcc -O1 -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "先生成用于阅读的 ELF64 目标文件。",
+        "evidence": "evidence/wsl-objdump-1.png"
+      },
+      {
+        "purpose": "仅阅读该函数的机器指令及立即数。",
+        "action": "在可见终端运行 objdump -d -M intel --disassemble=pixel_count mentor-pixels.o。",
+        "observed": "反汇编显示 mov eax,0x200，下一条是 ret。",
+        "evidence": "evidence/wsl-objdump-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-objdump-2.png"
+  },
+  {
+    "tool": "radare2",
+    "title": "在只读会话里按名称找出像素计数函数",
+    "fixture": "files/mentor-pixels.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "编译固定的 C 函数用于静态阅读。",
+        "action": "在可见终端运行 gcc -O1 -c mentor-pixels.c -o mentor-pixels.o。",
+        "observed": "先生成保留函数名的目标文件。",
+        "evidence": "evidence/wsl-radare2-1.png"
+      },
+      {
+        "purpose": "在只读会话内按函数名筛出对应符号。",
+        "action": "在可见终端运行 radare2 -q -c 'is~pixel_count' mentor-pixels.o。",
+        "observed": "is~pixel_count 找到 GLOBAL FUNC pixel_count，大小为 6。",
+        "evidence": "evidence/wsl-radare2-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-radare2-2.png"
+  },
+  {
+    "tool": "Foremost",
+    "title": "从自制 PNG 恢复同一图像并比较摘要",
+    "fixture": "files/mentor.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "在临时副本中按 PNG 文件特征恢复图像。",
+        "action": "在可见终端运行 foremost -Q -t png -i mentor.png -o recovered。",
+        "observed": "Foremost 按 PNG 特征在临时目录恢复图像。",
+        "evidence": "evidence/wsl-foremost-1.png"
+      },
+      {
+        "purpose": "计算源样本和恢复结果的 SHA-256。",
+        "action": "在可见终端运行 sha256sum mentor.png recovered/png/00000000.png。",
+        "observed": "源 PNG 与恢复 PNG 的 SHA-256 完全相同。",
+        "evidence": "evidence/wsl-foremost-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-foremost-2.png"
   }
 ]
