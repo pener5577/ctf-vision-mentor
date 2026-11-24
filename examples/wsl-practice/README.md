@@ -61,6 +61,9 @@ wsl -d kali-linux --exec python3 examples/wsl-practice/replay.py xxd
 | `patchelf` | 读取自制 ELF 的解释器路径和依赖库 |
 | `apktool` | 解开自制的 Android 资源包，从 strings.xml 读出应用标签 |
 | `pip3` | 预览并在临时目录离线安装自制 wheel，然后核对包名与版本 |
+| `display` | 在 Windows 桌面打开 WSLg 的 ImageMagick 图像窗口，用空格从蓝橙棋盘翻到二维码 |
+
+图像翻页使用 [mentor-checker.png](../../web/practice/files/mentor-checker.png) 和 [mentor-qr.png](../../web/practice/files/mentor-qr.png)。在 Windows 上运行这项练习需要可用的 WSLg 图形桌面。
 
 OpenSSL 练习使用 `mentor-comparison.zip` 中的两份文本。项目目录内已包含这两个文件，直接运行即可。TShark 练习读取本地的单包样本 `mentor.pcap`。
 

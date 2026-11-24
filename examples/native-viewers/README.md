@@ -39,3 +39,12 @@ VS Code 会在系统临时目录的 `ctf-vision-mentor-code-views` 中保存独�
 ## Exeinfo PE 静态读取入口与架构
 
 运行 `py examples/native-viewers/exeinfo.py`。打开[自制的像素计数 PE](../../web/practice/files/mentor-pixels.pe)，在[主窗](../../web/practice/evidence/direct-exeinfo-entry.png)读入口 RVA `0x1000`、文件偏移 `0x400` 和节名 `.text`。接着点右侧 **PE**，在[头信息页](../../web/practice/evidence/direct-exeinfo-header.png)的 **From header** 列读到 Magic `020B`（PE32+）和 Image Base `140000000`，下方 **Machine type** 显示 `0x8664 AMD x64`。其他安装位置可用 `--program` 指定。
+
+## Ghidra CodeBrowser 静态读取返回值
+
+运行 `py examples/native-viewers/ghidra.py`。本机实测使用 Kali 的 Ghidra 12.1.1 图形界面。回放输出新建工程的临时目录和[练习样本](../../web/practice/files/mentor-pixels.pe)的 Linux 路径。在 Windows 可用 `--distro` 指定已安装 Ghidra 的 WSL 发行版，在 Kali 中也可直接使用 `python3` 运行同一入口。
+
+1. 新建 **Non-Shared Project**，从 **File → Import File** 选取样本，观察[格式和语言](../../web/practice/evidence/direct-ghidra-import.png)。
+2. 双击[工程树中的样本](../../web/practice/evidence/direct-ghidra-project.png)，选择 **Yes → Analyze**。本机完成分析后提示未找到合适的 PDB，点 **OK** 即可继续读入口。
+3. 在 **Listing** 按 **G**，输入[入口地址 140001000](../../web/practice/evidence/direct-ghidra-goto.png)。该地址等于映像基址 `0x140000000` 加入口 RVA `0x1000`。
+4. 在[指令列表](../../web/practice/evidence/direct-ghidra-listing.png)读到 `MOV EAX,0x200` 和 `RET`，点击第一条指令。在[反编译窗口](../../web/practice/evidence/direct-ghidra-decompile.png)读到 `return 0x200;`，也就是 512。

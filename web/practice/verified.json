@@ -3019,5 +3019,61 @@
       }
     ],
     "evidence": "evidence/puzzle-frequency-table.png"
+  },
+  {
+    "tool": "ImageMagick Display",
+    "title": "在 WSLg 图像窗口用空格切换两张练习图",
+    "fixture": "files/mentor-display-pair.zip",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "观察第一张图的颜色与布局。",
+        "action": "解开图包，从 Kali WSL 的图像目录运行 display -title '%f | ImageMagick Display' mentor-checker.png mentor-qr.png。",
+        "observed": "Windows 桌面出现图像窗口，第一张图是四行八列蓝橙相间的棋盘。",
+        "evidence": "evidence/wslg-display-checker.png"
+      },
+      {
+        "purpose": "让查看器在原窗口显示下一张图。",
+        "action": "让图像窗口获得焦点，按一次空格。",
+        "observed": "标题切到 mentor-qr.png，黑白二维码取代棋盘。",
+        "evidence": "evidence/wslg-display-qr.png"
+      }
+    ],
+    "evidence": "evidence/wslg-display-qr.png"
+  },
+  {
+    "tool": "Ghidra",
+    "title": "在 CodeBrowser 中核对像素计数程序的入口返回值",
+    "fixture": "files/mentor-pixels.pe",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认二进制格式和指令集。",
+        "action": "在 Ghidra 项目管理器中新建 Non-Shared Project。选 File → Import File，打开 mentor-pixels.pe。",
+        "observed": "Format 显示 Portable Executable (PE)，Language 显示 x86:LE:64:default:windows。",
+        "evidence": "evidence/direct-ghidra-import.png"
+      },
+      {
+        "purpose": "在临时工程中分析程序。",
+        "action": "确认导入并关闭摘要。在工程树双击 mentor-pixels.pe，选择 Yes，再用默认选项点 Analyze。",
+        "observed": "PixelPractice 工程树中出现 mentor-pixels.pe。程序在 CodeBrowser 打开。本机分析摘要提示找不到合适的 PDB，点击 OK 后可以查看入口。",
+        "evidence": "evidence/direct-ghidra-project.png"
+      },
+      {
+        "purpose": "定位程序的入口地址。",
+        "action": "在 Listing 中按 G，输入映像基址 0x140000000 加入口 RVA 0x1000 得到的地址 140001000，再确认。",
+        "observed": "Go To 输入框显示 140001000；跳转后 Listing 定位在 entry。",
+        "evidence": "evidence/direct-ghidra-goto.png"
+      },
+      {
+        "purpose": "把机器指令与反编译结果对应起来。",
+        "action": "从入口读两条指令，点击 MOV 所在行，观察右侧的 Decompiler。",
+        "observed": "140001000 处是 MOV EAX,0x200，140001005 处是 RET。右侧 entry(void) 的函数体显示 return 0x200;，换算为十进制是 512。",
+        "evidence": "evidence/direct-ghidra-listing.png"
+      }
+    ],
+    "evidence": "evidence/direct-ghidra-decompile.png"
   }
 ]

@@ -292,6 +292,16 @@ def editor_practice(program):
     subprocess.run(command, cwd=SAMPLES, check=True)
 
 
+def display_practice():
+    if not shutil.which("display"):
+        raise SystemExit("此终端找不到 ImageMagick 的 display。")
+    print("第一张是四行八列的蓝橙棋盘。看到后，点击图像窗口的标题栏使它获得焦点。")
+    print("按空格移到下一张。核对蓝橙方格变成黑白二维码，标题的文件名也随之改变。")
+    input("按 Enter 在图形桌面打开这两张图 > ")
+    subprocess.run(["display", "-title", "%f | ImageMagick Display",
+                    "mentor-checker.png", "mentor-qr.png"], cwd=SAMPLES, check=True)
+
+
 def run_steps(tool, directory):
     for step, (purpose, command) in enumerate(LESSONS[tool], start=1):
         if not shutil.which(command[0]):
@@ -307,10 +317,13 @@ def run_steps(tool, directory):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("tool", choices=sorted(set(LESSONS) | set(EDITORS)))
+    parser.add_argument("tool", choices=sorted(set(LESSONS) | set(EDITORS) | {"display"}))
     args = parser.parse_args()
     if sys.platform != "linux":
         parser.exit(2, "请在已安装对应工具的 WSL 或 Linux 终端中运行。\n")
+    if args.tool == "display":
+        display_practice()
+        return
     if args.tool in EDITORS:
         editor_practice(EDITORS[args.tool])
         return
