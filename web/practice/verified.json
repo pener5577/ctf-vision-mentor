@@ -2849,5 +2849,175 @@
       }
     ],
     "evidence": "evidence/direct-exeinfo-header.png"
+  },
+  {
+    "tool": "Apktool",
+    "title": "解开 Android 资源表并读取应用标签",
+    "fixture": "files/mentor-resources.apk",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "解出自制 APK 的清单和资源表。",
+        "action": "在可见终端运行 apktool d -p framework -o decoded mentor-resources.apk。",
+        "observed": "Apktool 显示已读取资源表，正在解出清单与 values XML。",
+        "evidence": "evidence/wsl-apktool-1.png"
+      },
+      {
+        "purpose": "读取字符串资源，从 app_name 找到应用标签。",
+        "action": "在可见终端运行 cat decoded/res/values/strings.xml。",
+        "observed": "strings.xml 中 app_name 的文本为 MENTOR-OK。",
+        "evidence": "evidence/wsl-apktool-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-apktool-2.png"
+  },
+  {
+    "tool": "pip3",
+    "title": "在临时目录离线安装并核对自制 Python wheel",
+    "fixture": "files/mentor_marker-1.0-py3-none-any.whl",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "离线预览本地 wheel 的安装计划。",
+        "action": "在可见终端运行 pip3 --isolated --disable-pip-version-check install --no-index --no-deps --target stage --dry-run mentor_marker-1.0-py3-none-any.whl。",
+        "observed": "预览输出 Would install mentor-marker-1.0。",
+        "evidence": "evidence/wsl-pip3-1.png"
+      },
+      {
+        "purpose": "把这个固定练习包安装到临时目录。",
+        "action": "在可见终端运行 pip3 --isolated --disable-pip-version-check install --no-index --no-deps --no-compile --target stage mentor_marker-1.0-py3-none-any.whl。",
+        "observed": "终端显示 Successfully installed mentor-marker-1.0。",
+        "evidence": "evidence/wsl-pip3-2.png"
+      },
+      {
+        "purpose": "只列出临时目录内的包，检查名称与版本。",
+        "action": "在可见终端运行 pip3 --isolated --disable-pip-version-check list --path stage。",
+        "observed": "stage 内的清单显示包 mentor-marker，版本 1.0。",
+        "evidence": "evidence/wsl-pip3-3.png"
+      }
+    ],
+    "evidence": "evidence/wsl-pip3-3.png"
+  },
+  {
+    "tool": "CTF AES",
+    "title": "用 ECB 和 HEX 完成固定明文的 AES 往返",
+    "fixture": "files/mentor-block-ciphers.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认起始设置。",
+        "action": "打开 CTF_AES 加解密工具。",
+        "observed": "窗口默认选中 ECB 模式和 B64，密钥与偏移框为空。",
+        "evidence": "evidence/ctf-aes-open.png"
+      },
+      {
+        "purpose": "固定本次加解密使用的密钥。",
+        "action": "在「密钥(key)」输入 MENTOR-KEY-12345。",
+        "observed": "密钥框显示完整的 16 个 ASCII 字符，偏移框保持空白。",
+        "evidence": "evidence/ctf-aes-key.png"
+      },
+      {
+        "purpose": "用十六进制直接观察密文字节。",
+        "action": "在「格式」一行选择 HEX。",
+        "observed": "HEX 与 ECB 模式的圆点同时处于选中状态。",
+        "evidence": "evidence/ctf-aes-hex.png"
+      },
+      {
+        "purpose": "指定本次加密的九个字节。",
+        "action": "在上方「输入」区键入 MENTOR-OK。",
+        "observed": "输入区只显示 MENTOR-OK，下方输出仍为空。",
+        "evidence": "evidence/ctf-aes-input.png"
+      },
+      {
+        "purpose": "核对一个 AES 密文块。",
+        "action": "点击「加密」。",
+        "observed": "输出区显示 DCA918DDD31FB3D86A25848F0EC23747，共 32 个十六进制字符。",
+        "evidence": "evidence/ctf-aes-encrypted.png"
+      },
+      {
+        "purpose": "让解密使用刚生成的完整密文。",
+        "action": "点击「输出to输入」。",
+        "observed": "32 个十六进制字符进入上方输入区，下方输出区清空。",
+        "evidence": "evidence/ctf-aes-copied.png"
+      },
+      {
+        "purpose": "验证原文能恢复。",
+        "action": "点击「解密」。",
+        "observed": "下方输出重新显示 MENTOR-OK。",
+        "evidence": "evidence/ctf-aes-decrypted.png"
+      }
+    ],
+    "evidence": "evidence/ctf-aes-decrypted.png"
+  },
+  {
+    "tool": "国密 SM4",
+    "title": "用 SM4 的 ECB 模式完成固定明文往返",
+    "fixture": "files/mentor-block-ciphers.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认 SM4 的起始模式。",
+        "action": "打开国密SM4加解密工具。",
+        "observed": "工具默认选中 ECB，密钥、向量、输入和输出均为空。",
+        "evidence": "evidence/ctf-sm4-open.png"
+      },
+      {
+        "purpose": "为加密和解密使用同一把密钥。",
+        "action": "在「密钥(key)」框输入 MENTOR-KEY-12345。",
+        "observed": "密钥框显示 16 个 ASCII 字符，向量框保持空白。",
+        "evidence": "evidence/ctf-sm4-key.png"
+      },
+      {
+        "purpose": "给出待加密的九字节原文。",
+        "action": "在上方「输入」区键入 MENTOR-OK。",
+        "observed": "完整明文出现在输入区，输出区为空。",
+        "evidence": "evidence/ctf-sm4-input.png"
+      },
+      {
+        "purpose": "读取 SM4 工具显示的 Base64 密文。",
+        "action": "点击「加密」。",
+        "observed": "下方显示 j7Tgr9lWLS24NE9GWqn7mQ==，末尾有两个等号。",
+        "evidence": "evidence/ctf-sm4-encrypted.png"
+      },
+      {
+        "purpose": "保留密文的大小写与末尾等号。",
+        "action": "点击「输出复制输入」。",
+        "observed": "Base64 字符串进入上方输入区，下方输出清空。",
+        "evidence": "evidence/ctf-sm4-copied.png"
+      },
+      {
+        "purpose": "核对解密后的文本。",
+        "action": "点击「解密」。",
+        "observed": "下方再次显示 MENTOR-OK。",
+        "evidence": "evidence/ctf-sm4-decrypted.png"
+      }
+    ],
+    "evidence": "evidence/ctf-sm4-decrypted.png"
+  },
+  {
+    "tool": "Puzzle Solver",
+    "title": "在 FrequencyColor 中核对蓝橙棋盘的颜色与像素频次",
+    "fixture": "files/mentor-checker.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "从预览先判断棋盘中有几种颜色。",
+        "action": "在 PuzzleSolver-Pro 的“图像处理”中选择 FrequencyColor，点击“打开图片”，选中 mentor-checker.png。",
+        "observed": "左侧输入图片显示四行八列的蓝橙棋盘，右侧的统计表还只有列名。",
+        "evidence": "evidence/puzzle-frequency-input.png"
+      },
+      {
+        "purpose": "用像素数验证蓝色和橙色是否各占一半。",
+        "action": "保持默认统计设置与颜色模式，点击“颜色统计”。",
+        "observed": "右侧列出蓝色 (38, 156, 224) 和橙色 (242, 123, 51)，每行的频次均为 16384，频率均为 50.0%。",
+        "evidence": "evidence/puzzle-frequency-table.png"
+      }
+    ],
+    "evidence": "evidence/puzzle-frequency-table.png"
   }
 ]

@@ -59,6 +59,8 @@ wsl -d kali-linux --exec python3 examples/wsl-practice/replay.py xxd
 | `sqlite` | 查看表结构，按端口 4242 筛出文本记录 |
 | `zbar` | 识别二维码，比较带码制前缀与原始文本的输出 |
 | `patchelf` | 读取自制 ELF 的解释器路径和依赖库 |
+| `apktool` | 解开自制的 Android 资源包，从 strings.xml 读出应用标签 |
+| `pip3` | 预览并在临时目录离线安装自制 wheel，然后核对包名与版本 |
 
 OpenSSL 练习使用 `mentor-comparison.zip` 中的两份文本。项目目录内已包含这两个文件，直接运行即可。TShark 练习读取本地的单包样本 `mentor.pcap`。
 

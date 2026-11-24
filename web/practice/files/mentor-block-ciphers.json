@@ -1,0 +1,7 @@
+{
+  "plaintext_ascii": "MENTOR-OK",
+  "key_ascii": "MENTOR-KEY-12345",
+  "mode": "ECB",
+  "aes_ciphertext_hex": "DCA918DDD31FB3D86A25848F0EC23747",
+  "sm4_ciphertext_base64": "j7Tgr9lWLS24NE9GWqn7mQ=="
+}

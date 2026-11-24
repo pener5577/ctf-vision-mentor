@@ -12,6 +12,22 @@ import tempfile
 
 SAMPLES = Path(__file__).resolve().parents[2] / "web" / "practice" / "files"
 LESSONS = {
+    "apktool": (
+        ("解出自制 APK 的清单和资源表。",
+         ["apktool", "d", "-p", "framework", "-o", "decoded", "mentor-resources.apk"]),
+        ("读取字符串资源，从 app_name 找到应用标签。",
+         ["cat", "decoded/res/values/strings.xml"]),
+    ),
+    "pip3": (
+        ("离线预览本地 wheel 的安装计划。",
+         ["pip3", "--isolated", "--disable-pip-version-check", "install", "--no-index", "--no-deps",
+          "--target", "stage", "--dry-run", "mentor_marker-1.0-py3-none-any.whl"]),
+        ("把这个固定练习包安装到临时目录。",
+         ["pip3", "--isolated", "--disable-pip-version-check", "install", "--no-index", "--no-deps",
+          "--no-compile", "--target", "stage", "mentor_marker-1.0-py3-none-any.whl"]),
+        ("只列出临时目录内的包，检查名称与版本。",
+         ["pip3", "--isolated", "--disable-pip-version-check", "list", "--path", "stage"]),
+    ),
     "mmls": (
         ("从分区表读出 FAT12 的起始扇区和长度。",
          ["mmls", "mentor-fat12.img"]),
@@ -246,6 +262,8 @@ for lesson, (emulator, compiler) in EMULATORS.items():
     )
 
 BUILD_SAMPLES = {
+    "apktool": "mentor-resources.apk",
+    "pip3": "mentor_marker-1.0-py3-none-any.whl",
     "patchelf": "mentor-hello.c",
     **dict.fromkeys(("editcap", "mergecap"), "mentor.pcap"),
     **dict.fromkeys(("readelf", "objdump", "radare2"), "mentor-pixels.c"),
