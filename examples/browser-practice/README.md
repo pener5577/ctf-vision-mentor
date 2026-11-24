@@ -61,3 +61,16 @@
 Chrome 双视图使用[练习网页](../../web/practice/files/mentor-chrome-source.html)。回放临时在 127.0.0.1 提供该文件，关闭窗口后结束服务。编码对照、文字查询、C 函数及 Whitelips 的输入在[文字工具样本](../../web/practice/files/mentor-text-tools.json)中。手动复制 Whitespace 指令时，请使用 JSON 解码得到的空格、Tab 和换行。
 
 regex101 和 WebAssembly 文本水印页通过临时的 127.0.0.1 地址加载安装包内的页面与资源。两项共用[固定输入](../../web/practice/files/mentor-browser-inputs.json)。当前安装包带有 regex101 的 PCRE worker。
+
+### 浏览器查找与开发者工具
+
+以下四项使用 Windows 上的 Python 3.10+ 和独立的临时浏览器配置。在项目根目录运行其中一条，在终端按 Enter 显示一步指导，再切到浏览器完成该步。关闭练习窗口后，本次的本地服务会退出。四项共用[双标记练习网页](../../web/practice/files/mentor-browser-controls.html)。
+
+| 命令 | 屏幕上要核对的结果 |
+| --- | --- |
+| `py examples/browser-practice/native-views.py edge-find` | Edge 右上角从 `1/2` 变为 `2/2`，第二段成为当前匹配。 |
+| `py examples/browser-practice/native-views.py firefox-find` | 本机套件内的 Firefox 52.0.2 在底部显示两项匹配，查找序号从 1 变为 2。 |
+| `py examples/browser-practice/native-views.py chrome-elements` | Chrome 的 Elements 选中 `strong#practice-marker`，Styles 显示颜色 `#175a78` 和字重 `700`。 |
+| `py examples/browser-practice/native-views.py edge-elements` | 从 Edge DevTools 欢迎页进入“元素”，下方“样式”列出所选标记的颜色和字重。 |
+
+若浏览器装在其他目录，在命令末尾加 `--browser "浏览器可执行文件的完整路径"`。查找栏按 Enter 或点下一处箭头都可以继续查找。Chrome 或 Edge 的首次启动界面可能随版本或显示语言而异，可通过 Ctrl+Shift+C 进入元素选择模式。

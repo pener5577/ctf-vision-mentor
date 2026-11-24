@@ -2371,5 +2371,120 @@
       }
     ],
     "evidence": "evidence/yakit-codec-hex-decode.png"
+  },
+  {
+    "tool": "Rizin",
+    "title": "在 Windows 终端核对 PE 架构、位数和文件入口",
+    "fixture": "files/mentor-pixels.pe",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认程序面向的指令架构。",
+        "action": "在 Rizin 终端回放第一步，对自制 mentor-pixels.pe 查询 iI~arch。",
+        "observed": "架构字段为 x86。",
+        "evidence": "evidence/windows-rizin-1.png"
+      },
+      {
+        "purpose": "确定架构的位数。",
+        "action": "对同一样本查询 iI~bits。",
+        "observed": "bits 字段为 64。",
+        "evidence": "evidence/windows-rizin-2.png"
+      },
+      {
+        "purpose": "区分程序入口的虚拟地址和在文件中的位置。",
+        "action": "查询 ie，分别读 vaddr 与 paddr。",
+        "observed": "入口虚拟地址为 0x140001000，文件偏移为 0x00000400。"
+      }
+    ],
+    "evidence": "evidence/windows-rizin-3.png"
+  },
+  {
+    "tool": "Microsoft Edge",
+    "title": "用页面查找在两个相同标记之间移动",
+    "fixture": "files/mentor-browser-controls.html",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确定页面中相同标记的数量与第一处位置。",
+        "action": "在 Edge 打开练习页，按 Ctrl+F，输入 MENTOR-OK。",
+        "observed": "右上查找栏显示 1/2，第一段的粗体标记呈橙色，第二段标记呈黄色。",
+        "evidence": "evidence/edge-native-find-first.png"
+      },
+      {
+        "purpose": "验证下一处确实切换到第二段。",
+        "action": "在查找栏按 Enter。",
+        "observed": "计数变为 2/2，橙色高亮移到第二段，第一段变为黄色。",
+        "evidence": "evidence/edge-native-find-second.png"
+      }
+    ],
+    "evidence": "evidence/edge-native-find-second.png"
+  },
+  {
+    "tool": "Firefox",
+    "title": "在 Firefox 页面查找栏核对两个匹配项",
+    "fixture": "files/mentor-browser-controls.html",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "看清当前匹配的序号与总数。",
+        "action": "在套件的 Mozilla Firefox 52.0.2 中打开练习页，按 Ctrl+F，输入 MENTOR-OK。",
+        "observed": "底部的原生查找栏显示第 1 项，共找到 2 个匹配项。",
+        "evidence": "evidence/firefox-native-find-first.png"
+      },
+      {
+        "purpose": "用另一处高亮验证显示的序号。",
+        "action": "在查找栏按 Enter。",
+        "observed": "底部显示第 2 项，共找到 2 个匹配项，第二段的 MENTOR-OK 被选中。",
+        "evidence": "evidence/firefox-native-find-second.png"
+      }
+    ],
+    "evidence": "evidence/firefox-native-find-second.png"
+  },
+  {
+    "tool": "Chrome DevTools",
+    "title": "在 Elements 面板读取粗体标记的节点与样式",
+    "fixture": "files/mentor-browser-controls.html",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "先看整页的 DOM 树及当前选中的节点。",
+        "action": "在 Chrome 打开练习页，按 Ctrl+Shift+I 打开开发者工具。",
+        "observed": "右侧 Elements 面板显示 body 为当前节点，下方 Styles 中可见 body 的规则。",
+        "evidence": "evidence/chrome-elements-open.png"
+      },
+      {
+        "purpose": "把页面上第一处文字与书写其样式的 CSS 规则对应起来。",
+        "action": "按 Ctrl+Shift+C，点击第一段粗体的 MENTOR-OK。",
+        "observed": "Elements 选择了 id 为 practice-marker 的 strong 节点，Styles 里的 #practice-marker 规则显示 color 为 #175a78、font-weight 为 700。",
+        "evidence": "evidence/chrome-elements-selected.png"
+      }
+    ],
+    "evidence": "evidence/chrome-elements-selected.png"
+  },
+  {
+    "tool": "Edge DevTools",
+    "title": "从页面选中元素并在样式面板核对颜色和字重",
+    "fixture": "files/mentor-browser-controls.html",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "确认已打开 Edge 自带开发者工具，同时保留左侧的练习页。",
+        "action": "在 Edge 打开练习页，按 Ctrl+Shift+I。",
+        "observed": "右侧出现“欢迎使用 Microsoft Edge DevTools”，左侧仍显示两处标记。",
+        "evidence": "evidence/edge-elements-open.png"
+      },
+      {
+        "purpose": "核对真实选中的 HTML 元素和作者设置的样式。",
+        "action": "按 Ctrl+Shift+C，点击第一段粗体的 MENTOR-OK。",
+        "observed": "右侧切换到“元素”，选中 strong#practice-marker。下方“样式”显示 color 为 #175a78、font-weight 为 700。",
+        "evidence": "evidence/edge-elements-selected.png"
+      }
+    ],
+    "evidence": "evidence/edge-elements-selected.png"
   }
 ]

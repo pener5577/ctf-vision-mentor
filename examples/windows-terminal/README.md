@@ -4,6 +4,7 @@
 
 | 命令 | 实际操作 |
 | --- | --- |
+| `py -3 examples/windows-terminal/replay.py rizin` | 用 Rizin 读取自制 [mentor-pixels.pe](../../web/practice/files/mentor-pixels.pe) 的架构、位数及程序入口的两个地址。其他安装位置可用 `--program` 指定 `rizin.exe`。 |
 | `py -3 examples/windows-terminal/replay.py powershell` | 用 Windows PowerShell 查看 `mentor.png` 的长度，再读前八个字节。 |
 | `py -3 examples/windows-terminal/replay.py cmd` | 用命令提示符的 `findstr` 找标记的行号，再用 `fc` 对比两份文本。 |
 
