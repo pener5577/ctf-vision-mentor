@@ -2668,5 +2668,186 @@
       }
     ],
     "evidence": "evidence/finalshell-shortcut-help.png"
+  },
+  {
+    "tool": "Sleuth Kit mmls",
+    "title": "从分区表读出 FAT12 扇区范围及容量",
+    "fixture": "files/mentor-fat12.img",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "从分区表读出 FAT12 的起始扇区和长度。",
+        "action": "在可见终端运行 mmls mentor-fat12.img。",
+        "observed": "DOS 分区表中 FAT12 分区起于扇区 1，终点为 128，长度为 128 个扇区。",
+        "evidence": "evidence/wsl-mmls-1.png"
+      },
+      {
+        "purpose": "加上字节大小列，检查 128 个扇区对应的容量。",
+        "action": "在可见终端运行 mmls -B mentor-fat12.img。",
+        "observed": "每扇区 512 字节。Size 列显示 0064K，对应 65,536 字节。",
+        "evidence": "evidence/wsl-mmls-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-mmls-2.png"
+  },
+  {
+    "tool": "Sleuth Kit fls",
+    "title": "在 FAT12 根目录定位文件并核对元数据",
+    "fixture": "files/mentor-fat12.img",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "从第 1 扇区打开 FAT12 目录，记下文本文件名和编号。",
+        "action": "在可见终端运行 fls -o 1 mentor-fat12.img。",
+        "observed": "根目录列出 NOTE.TXT，左侧显示 r/r 和文件编号 3。",
+        "evidence": "evidence/wsl-fls-1.png"
+      },
+      {
+        "purpose": "切换到长列表，从 NOTE.TXT 一行读取大小和日期。",
+        "action": "在可见终端运行 fls -o 1 -l mentor-fat12.img。",
+        "observed": "NOTE.TXT 的长条目给出 2024-01-01 的修改日期和 10 字节长度。",
+        "evidence": "evidence/wsl-fls-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-fls-2.png"
+  },
+  {
+    "tool": "Sleuth Kit icat",
+    "title": "根据目录条目从离线镜像读取文件正文",
+    "fixture": "files/mentor-fat12.img",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "从 FAT12 根目录找到 NOTE.TXT 所用的元数据编号。",
+        "action": "在可见终端运行 fls -o 1 mentor-fat12.img。",
+        "observed": "NOTE.TXT 对应编号 3，分区偏移为 1 个扇区。",
+        "evidence": "evidence/wsl-icat-1.png"
+      },
+      {
+        "purpose": "在相同分区偏移，用编号读取文件的实际字节。",
+        "action": "在可见终端运行 icat -o 1 mentor-fat12.img 3。",
+        "observed": "终端单独显示 NOTE.TXT 的正文 MENTOR-OK。",
+        "evidence": "evidence/wsl-icat-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-icat-2.png"
+  },
+  {
+    "tool": "tcpdump",
+    "title": "在离线 UDP 包中读取端口及 ASCII 载荷",
+    "fixture": "files/mentor.pcap",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "从离线包读取 UDP 目的端口与载荷长度。",
+        "action": "在可见终端运行 tcpdump -nn -tt -r mentor.pcap。",
+        "observed": "源端口为 40000，目的端口为 4242，UDP 载荷长度为 9 字节。",
+        "evidence": "evidence/wsl-tcpdump-1.png"
+      },
+      {
+        "purpose": "保留端口 4242 的报文，在 ASCII 视图中找出文本。",
+        "action": "在可见终端运行 tcpdump -nn -tt -A -r mentor.pcap udp dst port 4242。",
+        "observed": "匹配报文的 ASCII 区域中出现连续的 MENTOR-OK。",
+        "evidence": "evidence/wsl-tcpdump-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-tcpdump-2.png"
+  },
+  {
+    "tool": "SQLite",
+    "title": "从表结构构造查询并读出指定端口的记录",
+    "fixture": "files/mentor-frames.sqlite",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "先查看 frames 表的列名和数据类型。",
+        "action": "在可见终端运行 sqlite3 -readonly mentor-frames.sqlite '.schema frames'。",
+        "observed": "frames 有三列，id 为整数主键，dst_port 为整数，payload 为文本。",
+        "evidence": "evidence/wsl-sqlite-1.png"
+      },
+      {
+        "purpose": "按目的端口筛选，再读取匹配行的编号及载荷。",
+        "action": "在可见终端运行 sqlite3 -readonly -header -column mentor-frames.sqlite 'SELECT id, payload FROM frames WHERE dst_port = 4242;'。",
+        "observed": "结果表中只有一行，id 为 2，payload 为 MENTOR-OK。",
+        "evidence": "evidence/wsl-sqlite-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-sqlite-2.png"
+  },
+  {
+    "tool": "ZBar",
+    "title": "在图像中识别 QR 码并核对解码原文",
+    "fixture": "files/mentor-qr.png",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "识别图中的码制并读取文本。",
+        "action": "在可见终端运行 zbarimg --nodbus --quiet mentor-qr.png。",
+        "observed": "输出 QR-Code:MENTOR-OK，冒号前标示码制。",
+        "evidence": "evidence/wsl-zbar-1.png"
+      },
+      {
+        "purpose": "切到原始输出，核对扫码文本的内容。",
+        "action": "在可见终端运行 zbarimg --nodbus --quiet --raw mentor-qr.png。",
+        "observed": "原始输出仅有 MENTOR-OK。",
+        "evidence": "evidence/wsl-zbar-2.png"
+      }
+    ],
+    "evidence": "evidence/wsl-zbar-2.png"
+  },
+  {
+    "tool": "patchelf",
+    "title": "从自制 ELF 读取解释器路径和共享库依赖",
+    "fixture": "files/mentor-hello.c",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "把项目的问候程序编译成动态链接的 ELF 样本。",
+        "action": "在可见终端运行 gcc mentor-hello.c -o mentor-hello。",
+        "observed": "编译结束，终端进入读取 mentor-hello 解释器的下一步。",
+        "evidence": "evidence/wsl-patchelf-1.png"
+      },
+      {
+        "purpose": "从 ELF 的解释器字段读出动态加载器路径。",
+        "action": "在可见终端运行 patchelf --print-interpreter mentor-hello。",
+        "observed": "解释器字段为 /lib64/ld-linux-x86-64.so.2。",
+        "evidence": "evidence/wsl-patchelf-2.png"
+      },
+      {
+        "purpose": "查看该程序声明的共享库依赖。",
+        "action": "在可见终端运行 patchelf --print-needed mentor-hello。",
+        "observed": "共享库列表显示 libc.so.6。",
+        "evidence": "evidence/wsl-patchelf-3.png"
+      }
+    ],
+    "evidence": "evidence/wsl-patchelf-3.png"
+  },
+  {
+    "tool": "Exeinfo PE",
+    "title": "读取像素计数 PE 的入口、文件偏移和架构",
+    "fixture": "files/mentor-pixels.pe",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "把入口的相对虚拟地址对应到文件位置。",
+        "action": "用 Exeinfo PE 打开 mentor-pixels.pe，在主窗读 Entry Point、File Offset 和 EP Section。",
+        "observed": "Entry Point 为 00001000，File Offset 为 00000400，EP Section 为 .text。",
+        "evidence": "evidence/direct-exeinfo-entry.png"
+      },
+      {
+        "purpose": "核对 PE 格式、装载基址和处理器类型。",
+        "action": "点击主窗右侧的 PE。在 Header info 的 From header 列读 Magic optional header 和 Image Base，再看下方 Machine type。",
+        "observed": "Magic 为 020B（PE32+），Image Base 为 140000000，Machine type 显示 0x8664 AMD x64。"
+      }
+    ],
+    "evidence": "evidence/direct-exeinfo-header.png"
   }
 ]

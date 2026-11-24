@@ -12,6 +12,51 @@ import tempfile
 
 SAMPLES = Path(__file__).resolve().parents[2] / "web" / "practice" / "files"
 LESSONS = {
+    "mmls": (
+        ("从分区表读出 FAT12 的起始扇区和长度。",
+         ["mmls", "mentor-fat12.img"]),
+        ("加上字节大小列，检查 128 个扇区对应的容量。",
+         ["mmls", "-B", "mentor-fat12.img"]),
+    ),
+    "fls": (
+        ("从第 1 扇区打开 FAT12 目录，记下文本文件名和编号。",
+         ["fls", "-o", "1", "mentor-fat12.img"]),
+        ("切换到长列表，从 NOTE.TXT 一行读取大小和日期。",
+         ["fls", "-o", "1", "-l", "mentor-fat12.img"]),
+    ),
+    "icat": (
+        ("从 FAT12 根目录找到 NOTE.TXT 所用的元数据编号。",
+         ["fls", "-o", "1", "mentor-fat12.img"]),
+        ("在相同分区偏移，用编号读取文件的实际字节。",
+         ["icat", "-o", "1", "mentor-fat12.img", "3"]),
+    ),
+    "tcpdump": (
+        ("从离线包读取 UDP 目的端口与载荷长度。",
+         ["tcpdump", "-nn", "-tt", "-r", "mentor.pcap"]),
+        ("保留端口 4242 的报文，在 ASCII 视图中找出文本。",
+         ["tcpdump", "-nn", "-tt", "-A", "-r", "mentor.pcap", "udp", "dst", "port", "4242"]),
+    ),
+    "sqlite": (
+        ("先查看 frames 表的列名和数据类型。",
+         ["sqlite3", "-readonly", "mentor-frames.sqlite", ".schema frames"]),
+        ("按目的端口筛选，再读取匹配行的编号及载荷。",
+         ["sqlite3", "-readonly", "-header", "-column", "mentor-frames.sqlite",
+          "SELECT id, payload FROM frames WHERE dst_port = 4242;"]),
+    ),
+    "zbar": (
+        ("识别图中的码制并读取文本。",
+         ["zbarimg", "--nodbus", "--quiet", "mentor-qr.png"]),
+        ("切到原始输出，核对扫码文本的内容。",
+         ["zbarimg", "--nodbus", "--quiet", "--raw", "mentor-qr.png"]),
+    ),
+    "patchelf": (
+        ("把项目的问候程序编译成动态链接的 ELF 样本。",
+         ["gcc", "mentor-hello.c", "-o", "mentor-hello"]),
+        ("从 ELF 的解释器字段读出动态加载器路径。",
+         ["patchelf", "--print-interpreter", "mentor-hello"]),
+        ("查看该程序声明的共享库依赖。",
+         ["patchelf", "--print-needed", "mentor-hello"]),
+    ),
     "capinfos": (
         ("查看抓包容器、帧数和记录的帧字节总数。",
          ["capinfos", "-t", "-c", "-d", "mentor.pcap"]),
@@ -201,6 +246,7 @@ for lesson, (emulator, compiler) in EMULATORS.items():
     )
 
 BUILD_SAMPLES = {
+    "patchelf": "mentor-hello.c",
     **dict.fromkeys(("editcap", "mergecap"), "mentor.pcap"),
     **dict.fromkeys(("readelf", "objdump", "radare2"), "mentor-pixels.c"),
     "foremost": "mentor.png",

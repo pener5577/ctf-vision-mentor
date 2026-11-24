@@ -35,3 +35,7 @@ VS Code 会在系统临时目录的 `ctf-vision-mentor-code-views` 中保存独�
 运行 `py examples/native-viewers/lovely.py`。在 LovelymemLuxe 2.5.0 选择“不加载内存直接进入”，依次点击“更多工具”与“答题板”，再用[文件夹图标](../../web/practice/evidence/direct-lovely-board-open.png)打开[两题练习模板](../../web/practice/files/mentor-answerboard.json)。第一格能读到 [UDP 目的端口 4242](../../web/practice/evidence/direct-lovely-board-port.png)。第二格列出 [4D 45 4E](../../web/practice/evidence/direct-lovely-board-ascii.png)，按 ASCII 表依次对应 M、E、N。
 
 模板的两个代码格都是空的。两张题干截图分别裁自原窗口的端口与十六进制字节区域。其他安装位置可用 `--program` 指定。
+
+## Exeinfo PE 静态读取入口与架构
+
+运行 `py examples/native-viewers/exeinfo.py`。打开[自制的像素计数 PE](../../web/practice/files/mentor-pixels.pe)，在[主窗](../../web/practice/evidence/direct-exeinfo-entry.png)读入口 RVA `0x1000`、文件偏移 `0x400` 和节名 `.text`。接着点右侧 **PE**，在[头信息页](../../web/practice/evidence/direct-exeinfo-header.png)的 **From header** 列读到 Magic `020B`（PE32+）和 Image Base `140000000`，下方 **Machine type** 显示 `0x8664 AMD x64`。其他安装位置可用 `--program` 指定。

@@ -52,6 +52,13 @@ wsl -d kali-linux --exec python3 examples/wsl-practice/replay.py xxd
 | `objdump` | 阅读自制函数的常量返回指令 |
 | `radare2` | 从自制 ELF 中定位像素常量函数 |
 | `foremost` | 从离线图像样本中恢复 PNG 并对比字节 |
+| `mmls` | 找出 FAT12 的起始扇区、扇区数和容量 |
+| `fls` | 在该分区列出 NOTE.TXT，读取其编号、日期和字节数 |
+| `icat` | 用文件编号 3 从同一分区读取 NOTE.TXT 的正文 |
+| `tcpdump` | 从固定抓包读取 UDP 端口，再从 ASCII 视图找出载荷 |
+| `sqlite` | 查看表结构，按端口 4242 筛出文本记录 |
+| `zbar` | 识别二维码，比较带码制前缀与原始文本的输出 |
+| `patchelf` | 读取自制 ELF 的解释器路径和依赖库 |
 
 OpenSSL 练习使用 `mentor-comparison.zip` 中的两份文本。项目目录内已包含这两个文件，直接运行即可。TShark 练习读取本地的单包样本 `mentor.pcap`。
 
