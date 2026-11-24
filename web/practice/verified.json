@@ -2547,5 +2547,99 @@
       }
     ],
     "evidence": "evidence/burp-pro-decoder-hex.png"
+  },
+  {
+    "tool": "EmEditor",
+    "title": "阅读赋值语句，再拖选计算字符串长度的代码",
+    "fixture": "files/mentor-length.py",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "看清 marker 保存的原始字符串。",
+        "action": "在 EmEditor 中打开 mentor-length.py，读取第一行和第二行。",
+        "observed": "标签名是 mentor-length.py。第一行将 MENTOR-OK 赋给 marker，第二行显示 print(len(marker))。",
+        "evidence": "evidence/emeditor-read.png"
+      },
+      {
+        "purpose": "标出实际计算并输出长度的那条语句。",
+        "action": "从第二行开头的 p 拖到末尾右括号。",
+        "observed": "蓝色选区覆盖整个 print(len(marker))，第一行的赋值保留原本的语法颜色。",
+        "evidence": "evidence/emeditor-line.png"
+      }
+    ],
+    "evidence": "evidence/emeditor-line.png"
+  },
+  {
+    "tool": "IDLE",
+    "title": "从 IDLE 编辑窗口运行模块并在 Shell 读结果",
+    "fixture": "files/mentor-length.py",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "运行前先确认字符串的内容和输出语句。",
+        "action": "在 Python 3.14 的 IDLE 编辑窗口打开 mentor-length.py。",
+        "observed": "编辑区显示 marker = \"MENTOR-OK\" 和 print(len(marker))，上方菜单有 Run。",
+        "evidence": "evidence/idle314-read.png"
+      },
+      {
+        "purpose": "让该模块实际执行，对照字符串的九个字符。",
+        "action": "在编辑窗口按 F5 运行模块，然后查看 IDLE Shell。",
+        "observed": "窗口标题是 IDLE Shell 3.14.8；RESTART 行后出现数字 9，再次显示交互提示符。",
+        "evidence": "evidence/idle314-shell.png"
+      }
+    ],
+    "evidence": "evidence/idle314-shell.png"
+  },
+  {
+    "tool": "PythonWin",
+    "title": "运行本地 Python 文件并在 Interactive Window 核对输出",
+    "fixture": "files/mentor-length.py",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "分清源文件子窗口与执行结果所在的窗口。",
+        "action": "在 PythonWin 中打开 mentor-length.py。",
+        "observed": "前一个子窗口显示两行代码，后方可见 Interactive Window 标题。",
+        "evidence": "evidence/pythonwin-read.png"
+      },
+      {
+        "purpose": "确认即将执行的文件。",
+        "action": "点击工具栏 Run，查看 Run Script 对话框。",
+        "observed": "Script File 的末尾显示 mentor-length.py，Arguments 为空，Debugging 显示 No debugging。",
+        "evidence": "evidence/pythonwin-run-script.png"
+      },
+      {
+        "purpose": "从交互窗口获取实际输出。",
+        "action": "点击 OK，激活 Interactive Window 子窗口。",
+        "observed": "PythonWin 3.12.4 的 Interactive Window 中显示数字 9。",
+        "evidence": "evidence/pythonwin-output.png"
+      }
+    ],
+    "evidence": "evidence/pythonwin-output.png"
+  },
+  {
+    "tool": "PowerShell ISE",
+    "title": "在脚本窗格读取 Length，并从控制台核对执行结果",
+    "fixture": "files/mentor-length.ps1",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "看清取长度的对象及其属性。",
+        "action": "在 Windows PowerShell ISE 打开 mentor-length.ps1，依次读取脚本窗格的两行。",
+        "observed": "第一行把 MENTOR-OK 赋给 $marker，第二行是 $marker.Length。",
+        "evidence": "evidence/powershell-ise-read.png"
+      },
+      {
+        "purpose": "用 ISE 自带控制台核对计算结果。",
+        "action": "点击工具栏的“运行脚本 (F5)”按钮。",
+        "observed": "脚本窗格保持打开，下方控制台输出 9，随后重新显示 PS 提示符。",
+        "evidence": "evidence/powershell-ise-output.png"
+      }
+    ],
+    "evidence": "evidence/powershell-ise-output.png"
   }
 ]
