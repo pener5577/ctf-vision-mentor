@@ -2641,5 +2641,32 @@
       }
     ],
     "evidence": "evidence/powershell-ise-output.png"
+  },
+  {
+    "tool": "FinalShell",
+    "title": "在离线帮助中按界面区域查找终端快捷键",
+    "fixture": "files/mentor-finalshell-shortcuts.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "定位指定主程序的帮助入口。",
+        "action": "打开 FinalShell 主窗口右上角的三横线菜单。",
+        "observed": "主菜单下方有「帮助」及子菜单箭头。",
+        "evidence": "evidence/finalshell-main-help.png"
+      },
+      {
+        "purpose": "识别内置的终端使用说明。",
+        "action": "将指针移至「帮助」。",
+        "observed": "子菜单列出「访问网站」「终端使用帮助」「常见问题解决」。",
+        "evidence": "evidence/finalshell-help-options.png"
+      },
+      {
+        "purpose": "区分三个界面区域对相同按键的解释。",
+        "action": "点击「终端使用帮助」，阅读终端、命令输入框及列表窗口三个小节。",
+        "observed": "终端中的 Alt 打开命令历史，Ctrl 切到命令输入框。输入框中的 Tab 补全，Ctrl 回到终端。列表中上下箭头选择行，Alt、Tab 或 Esc 关闭窗口。"
+      }
+    ],
+    "evidence": "evidence/finalshell-shortcut-help.png"
   }
 ]

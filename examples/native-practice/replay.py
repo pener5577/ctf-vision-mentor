@@ -154,6 +154,15 @@ LESSONS = {
         "点击交换箭头，将这 18 个十六进制字符送到左侧。",
         "在「解码」菜单选择「十六进制解码」，核对右栏再次显示 MENTOR-OK。",
     ),
+    "finalshell-help": (
+        "FINALSHELL_ROOT", "finalshell", "finalshell.exe", "mentor-finalshell-shortcuts.txt",
+        "点击 FinalShell 主窗口右上角的三横线菜单。",
+        "将指针移到「帮助」，查看弹出的子菜单。",
+        "点击「终端使用帮助」，核对新窗口的标题。",
+        "读「终端」一栏。Alt 用于打开命令历史，Ctrl 切换到命令输入框。",
+        "读「命令输入框」一栏。Tab 用于补全，Ctrl 切换回终端。",
+        "读「列表窗口」一栏。用上下箭头选择行，Alt、Tab 或 Esc 可关闭窗口。",
+    ),
 }
 
 
@@ -191,7 +200,7 @@ def practice(tool):
     sample = (FILES / filename).resolve(strict=True)
     arguments = [str(sample)]
     working_directory = program.parent
-    if tool in ("ctf-neta", "lovelyspark"):
+    if tool in ("ctf-neta", "lovelyspark", "finalshell-help"):
         arguments = []
     elif tool == "yakit":
         profile = Path(tempfile.gettempdir()) / "ctf-mentor-yakit-profile"
@@ -251,6 +260,8 @@ def practice(tool):
         input(f"第 1 步　按 Enter 在 TRAE CN 的独立练习窗口打开空白文件 {sample}。")
     elif tool == "yakit":
         input("第 1 步　按 Enter 打开 Yakit 练习窗口。")
+    elif tool == "finalshell-help":
+        input(f"第 1 步　练习题卡位于 {sample}。按 Enter 启动 FinalShell。")
     elif tool in ("ida", "x64dbg"):
         input(f"第 1 步　按 Enter 用 {name} 打开项目数学练习的临时副本 {sample}。")
     else:

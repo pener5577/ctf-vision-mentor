@@ -67,7 +67,7 @@ ffprobe,FFprobe,WSL（Kali）\FFprobe.lnk,examples/wsl-practice/README.md,,,发�
 Fiddler,,Web 与流量\Fiddler.lnk,,,,发现,,天狐工具箱/fiddler/Fiddler.exe
 FiddlerCap,,Web 与流量\FiddlerCap.lnk,,,,发现,,天狐工具箱/fiddler/FiddlerCap.exe
 file,,WSL（Kali）\file.lnk,examples/wsl-practice/README.md,,,发现,,
-FinalShell,,开发与辅助\FinalShell.lnk,D:\Program Files\finalshell\finalshell.exe,,用户点名,发现,使用用户指定的独立安装入口启动，已看到 FinalShell 主窗口。,天狐工具箱/finalshell/finalshell.exe；天狐工具箱/finalshell/finalshell.jar
+FinalShell,,开发与辅助\FinalShell.lnk,D:\Program Files\finalshell\finalshell.exe,,用户点名,发现,从用户指定的程序打开「终端使用帮助」，已核对终端和输入框的快捷键说明。本地终端执行命令仍待实测。,天狐工具箱/finalshell/finalshell.exe；天狐工具箱/finalshell/finalshell.jar
 Firefox,Firefox渗透定制版,Web 与流量\Firefox渗透定制版.lnk,,,,发现,,ctftools-all-in-one/up2/firefox.exe
 Foremost,,WSL（Kali）\Foremost.lnk,,,,发现,,
 Free File Camouflage,,图像与隐写\Free File Camouflage.lnk,,,,发现,,ctftools-all-in-one/up2/Free_File_Camouflage.exe
