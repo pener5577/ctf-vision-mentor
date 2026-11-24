@@ -47,7 +47,11 @@
     if (!response.ok) throw new Error('读取练习失败');
     const practices = await response.json();
     for (const name of new Set(practices.map(entry => entry.tool))) {
-      if (!Array.from(tool.options).some(option => option.value === name)) {
+      const existing = Array.from(tool.options).find(option => option.value.toLowerCase() === name.toLowerCase());
+      if (existing) {
+        existing.value = name;
+        existing.text = name;
+      } else {
         tool.add(new Option(name, name), tool.querySelector('option:last-child'));
       }
     }

@@ -17,6 +17,8 @@
 | `py -3 examples/native-practice/replay.py imhex` | 用 ImHex 打开 [mentor.png](../../web/practice/files/mentor.png)，核对文件签名及候选模式文件 `png.hexpat`、`png2.hexpat`。 |
 | `py -3 examples/native-practice/replay.py lovelyspark` | 用 LovelySpark 0.4.9 打开 [mentor.pcap](../../web/practice/files/mentor.pcap)，在「深度分析」只勾选 UDP，打开唯一的数据包，核对端点和 Hex Dump 中的 `MENTOR-OK`。 |
 
+LovelySpark 会在样本旁保存 `mentor.pcap.db.generations/` 和 `mentor.pcap.db.manifest.json`。再次打开同一练习包时，若已经进入结果页，可直接按「数据包 1」及之后的步骤复习，左下 Data → ASCII Preview 可一次读出 `MENTOR-OK`。若要重新配置，可在这个练习包的结果页点击「清除结果并返回分析配置页」。
+
 回放只需要 Python 3 和对应的已安装应用。会查找 Windows 的 Program Files 目录及本机 D 盘的 Program Files。安装在其他位置时，可用 `SEVENZIP_ROOT` 指定 7-Zip 安装目录，`WIRESHARK_ROOT` 指定 Wireshark 安装目录，或用 `CTFTOOLS_ROOT` 指定 TweakPNG、ReHex 和 010 Editor 所在的 CTFtools_all 套件根目录。
 
 CTF-NetA 可通过 `CTF_NETA_ROOT` 指定含 `CTF-NetA.exe` 的启动器目录。
