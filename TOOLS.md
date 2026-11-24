@@ -2,9 +2,33 @@
 
 **收录范围是所有能通过可见界面处理 CTF 题目、附件或分析结果的工具。** 桌面软件、浏览器页面及开发者工具、编辑器、WSL 图形窗口、可见终端都在范围内。使用频率只决定以后先验证哪一款。同一套件中的工具若有不同的操作界面，分别保留入口。
 
-清单更新于 2026-11-23。本机依据包括安装记录、指向现存文件的快捷方式、工具包里的程序与页面、WSL 应用菜单及命令入口。CTF-os 虚拟机按官方 Windows Beta 清单收录。下列状态说明工具从哪里找到；能否在某个版本执行具体视觉操作，留到该工具验收时记录。
+基础来源清点更新于 2026-11-24。本机依据包括安装记录、指向现存文件的快捷方式、工具包里的程序与页面、WSL 应用菜单及命令入口。CTF-os 虚拟机按官方 Windows Beta 清单收录。下列状态说明工具从哪里找到；能否在某个版本执行具体视觉操作，留到该工具验收时记录。
+
+## 查工具覆盖进度
+
+在项目根目录运行 `py inventory/coverage.py`，可看到工具与环境名称、已练习数量、练习条数、独立截图和附件数。macOS 或 Linux 把 `py` 换成 `python3`。统计直接读取[具名工具来源](inventory/tool-sources.csv)、[候选文件表](inventory/gui-candidates.csv)和[实测记录](web/practice/verified.json)。
+
+| 想核对的内容 | 命令 |
+| --- | --- |
+| 哪些工具已留下操作和界面读数 | `py inventory/coverage.py --status verified --list` |
+| 用户点名的工具还有哪些只有入口 | `py inventory/coverage.py --scope named --status found --list` |
+| CTF-os 官方分类表的覆盖 | `py inventory/coverage.py --scope official-tools --list` |
+| 哪些发行环境有本机或来宾依据 | `py inventory/coverage.py --scope official-env --list` |
+| 在本机 WSL 终端里实际演示过哪些工具 | `py inventory/coverage.py --scope wsl --status verified --list` |
+| 一个名称的各平台入口、来源和实测截图 | `py inventory/coverage.py --tool "JADX GUI"` |
+| 已确认受阻的条目 | `py inventory/coverage.py --status blocked --list` |
+| 仅有官方名称的条目 | `py inventory/coverage.py --status official --list` |
+| 工具包每条候选文件的归属 | `py inventory/coverage.py --candidates` |
+
+**已练习**需要在实测记录中找到实际操作、界面读数和可以打开的证据文件。同一工具可以有多条练习。**仅发现**表示已有工具文件、桌面快捷方式、可见终端命令、离线页面或具名清点记录。**受阻或宿主未配置**保留已知的许可证、文件或版本问题，具体原因可以用 `--tool` 查询。**仅有官方名称**表示缺少可以独立确认该名称的本机或来宾依据。例如发行表写的是 LovelyMem，本机发现的 LovelymemLuxe 和 lovelymem.v3 各自保留一个入口。
+
+桌面来源是 2026-11-24 对「CTF-OS 工具」目录内《工具索引.csv》的清点，台账保存了 226 个快捷方式的相对路径。《CTF-OS官方清单对照.csv》将发行表中的组合项展开成 73 行，Z3 同时出现在两个分类，按名称合为一项。Windows 开发环境与 WSL 发行环境另有 12 个来源行。全表包含图形应用、网页、可见终端命令、库和环境组合。工具包原始索引中的启动器、组件和身份待辨认文件可用 `--candidates` 查到。名称、版本或入口尚未对应的文件保留在候选表。[CTF-os Windows Beta 发行清单](https://github.com/ProbiusOfficial/CTF-OS/blob/main/README_OpenBeta.md)
+
+新增实测只需在实测记录里登记样本、步骤、读数和截图。新工具名称随实测自动进入统计；已有工具的另一种拼写可在来源表的「已核实别名」补充。WSL 终端实测截图沿用 `evidence/wsl-*.png` 命名。WSL 的统计只计算在该终端留下的练习。例如 JADX GUI 同时在 Windows 和 WSL 有入口，一次 Windows 演示计入工具总进度。查看 `--tool WSL` 可以单独读出在 WSL 里演示的各个命令。
 
 ## 逐项实测用的练习文件
+
+每个入口都可以在本机重做练习。选择[原生应用](examples/native-practice/README.md)、[浏览器工具](examples/browser-practice/README.md)或 [WSL 可见终端](examples/wsl-practice/README.md)，按对应说明逐步核对窗口里的读数。
 
 | 工具 | 本地样本 | 已核对的界面结果 |
 | --- | --- | --- |
@@ -48,7 +72,7 @@
 
 | 用途 | 已识别的界面、工具与独立入口 |
 | --- | --- |
-| 写代码、查看源码与对比结果 | Cursor 3.27.22、TRAE CN 3.4.17、IntelliJ IDEA、Android Studio、EmEditor、PowerShell ISE、PythonWin、Git GUI、gitk、WinMerge。Visual Studio Code 按需求保留，常用安装入口待确认 |
+| 写代码、查看源码与对比结果 | Cursor 3.27.22、TRAE CN 3.4.17、IntelliJ IDEA、Android Studio、EmEditor、PowerShell ISE、PythonWin、Git GUI、gitk、WinMerge。Visual Studio Code 已有便携版桌面入口 |
 | 浏览器与网页分析 | Google Chrome 和 DevTools、Microsoft Edge 和 DevTools、Firefox（含定制启动入口）、360 极速浏览器 |
 | HTTP、抓包与会话分析 | Burp Suite、Yakit、Wireshark、CTF-NetA、LovelySpark、Fiddler、FiddlerCap、Reqable、NETworkManager、NetAnalyzer、Stratoshark、TCPView |
 | 内存、磁盘、注册表及文件取证 | LovelymemLuxe、lovelymem.v3、WinHex、R-Studio 数据恢复与 R-Viewer、Registry Explorer、RegRipper 的 rr.exe、AlternateStreamView、NTFS Streams Editor、VeraCrypt、Process Explorer、VMMap、DebugView |

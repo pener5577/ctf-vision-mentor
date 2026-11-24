@@ -1,0 +1,310 @@
+﻿名称,已核实别名,桌面入口,其他本机来源,官方条目,点名,基础状态,说明,静态文件
+010 Editor,010 Editor Portable,十六进制与文件\010 Editor Portable.lnk,,文件 Hex/010 Editor,用户点名,发现,,ctftools-all-in-one/misc/010Editor.exe；ctftools-all-in-one/misc/010EditorPortable.exe
+360 极速浏览器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+7-Zip File Manager,,开发与辅助\7-Zip File Manager.lnk,,,,发现,,
+7z,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+aaEncode加密解密工具,,,工具包/libdll/newUP/wb/aaEncode加密解密工具.html,,,发现,,
+ADB,ADB 终端,Android 与 Java\ADB 终端.lnk；WSL（Kali）\ADB.lnk,,Android/ADB,,发现,,
+Adobe Audition,,音频与无线电\Adobe Audition.lnk,,,,发现,,ctftools-all-in-one/misc/Adobe Audition CC.exe
+AlternateStreamView,,内存与磁盘取证\AlternateStreamView.lnk,,,,发现,,ctftools-all-in-one/misc/AlternateStreamView.exe
+Android Killer,,Android 与 Java\Android Killer.lnk,,,,发现,,ctftools-all-in-one/newUP/AndroidKiller.exe
+Android Studio,,Android 与 Java\Android Studio.lnk,,,,发现,,
+angrop,,,官方对照/宿主 Python 发行包元数据,二进制/angrop,,发现,宿主曾核实 Python 库 9.2.11，属于库。,
+Anytxt Searcher,,开发与辅助\Anytxt Searcher.lnk,,,,发现,,
+Apache HTTP Server,,,PHPStudy/Extensions/Apache2.4.39/bin/httpd.exe,系统环境/Apache 2.4.39,,发现,,
+Apktool,,WSL（Kali）\Apktool.lnk,,,,发现,,
+Arch Linux（镜像）,,,来宾磁盘清点/WSL 发行版 ext4.vhdx,子系统信息/Arch Linux,,发现,既有只读清点打开了相应发行版的 ext4.vhdx。版本标签取自官方镜像表，宿主另有 Kali 与 docker-desktop。,
+ARM PWN,,,桌面/WSL（Kali）/GCC ARM *,PWN/ARM PWN,,发现,官方环境条目，宿主核对有 ARM 交叉编译工具入口。,
+Audacity,,音频与无线电\Audacity.lnk,,,,发现,,ctftools-all-in-one/misc/Audacity.exe
+Audio Repeater,,音频与无线电\Audio Repeater.lnk,,,,发现,,ctftools-all-in-one/misc/audiorepeater.exe
+Autopsy,Autopsy 4.23.1,内存与磁盘取证\Autopsy 4.23.1.lnk,,取证/Autopsy,,发现,已核实入口，空白启动时未取得主界面标题。,
+Base64 编码器和解码器,,,工具包/libdll/newUP/wb/Base64_dsdDD.html,,,发现,,
+Behinder,,Web 与流量\Behinder.lnk,,Web/Behinder,,发现,,ctftools-all-in-one/zen/Behinder.jar；天狐工具箱/Behinder/Behinder.jar；天狐工具箱/Behinder4/Behinder.jar
+Binwalk,,WSL（Kali）\Binwalk.lnk,examples/wsl-practice/README.md,,,发现,,
+BlueTeamTools,,内存与磁盘取证\BlueTeamTools.lnk,,取证/BlueTeamTools,,发现,,天狐工具箱/blue/BlueTeamTools.jar
+Brainfuck Visualizer,,,工具包/libdll/up2/bk/BrainfuckVisualizer.html,,,发现,,
+Burp Suite,Burp Suite Professional；Burpsuite英文版EN；BurpSuite；burp,Web 与流量\Burp Suite Professional.lnk；Web 与流量\Burpsuite英文版EN.lnk,,Web/BurpSuite,用户点名,发现,,ctftools-all-in-one/up2/burpsuite_pro_v2025.6.3.jar；天狐工具箱/burpsuite_pro/burpsuite_pro_v2023.5.1.jar
+capinfos,Capinfos,Web 与流量\capinfos.lnk；WSL（Kali）\Capinfos.lnk,,,,发现,,
+CFRS[],,,工具包/libdll/misc/cfrs-main/cfrs.html,,,发现,,
+Cheat Engine,Cheat Engine 7.6,逆向与调试\Cheat Engine 7.6.lnk,,二进制/Cheat Engine,,发现,,
+Chrome DevTools,Chrome 开发者工具,Web 与流量\Chrome 开发者工具.lnk,,,,发现,,
+Ciphey,Ciphey 5.14,密码与编码\Ciphey 5.14.lnk,,密码学/Ciphey,,发现,,
+Clash Verge,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,天狐工具箱/clash/clash-verge.exe
+Coagula Light,,音频与无线电\Coagula Light.lnk,,,,发现,,ctftools-all-in-one/upD/CoagulaLight.exe
+CSS 美化器,,,工具包/libdll/newUP/wb/CSS_butt.html,,,发现,,
+CTF AES,CTF AES 加解密工具,密码与编码\CTF AES 加解密工具.lnk,,密码学/CTF AES,,发现,,
+CTF-BTFly-A,,综合工具箱\CTF-BTFly-A.lnk,,,,发现,,
+CTF-BTFly-B,,综合工具箱\CTF-BTFly-B.lnk,,,,发现,,
+CTF-NetA,,Web 与流量\CTF-NetA.lnk,,,用户点名,发现,,
+CTFCrackTools,CTFCrackTools 4.0.7,密码与编码\CTFCrackTools 4.0.7.lnk,,MISC/CTFCrackTools,,发现,,
+ctftools-all-in-one,,综合工具箱\ctftools-all-in-one.lnk,,,,发现,,ctftools-all-in-one/主工具目录/ctftools-all-in-oneV8.8Beta.exe
+Cursor,,开发与辅助\Cursor.lnk,,,用户点名,发现,,
+Cutter,,逆向与调试\Cutter.lnk,,,,发现,,ctftools-all-in-one/zen/cutter.exe
+CyberChef,,密码与编码\CyberChef.lnk,,,用户点名,发现,,ctftools-all-in-one/CyberChef_v10.18.8/CyberChef_v10.18.8.html
+DebugView,,逆向与调试\DebugView.lnk,,,,发现,,ctftools-all-in-one/misc/dbgview.exe
+DeepSound,,音频与无线电\DeepSound.lnk,,,,发现,,ctftools-all-in-one/misc/DeepSound.exe
+Detect It Easy,,逆向与调试\Detect It Easy.lnk,,,,发现,,ctftools-all-in-one/upD/die.exe
+Dism++,Dism++ x64,开发与辅助\Dism++ x64.lnk,,系统工具/Dism++,,发现,,
+dnSpy,dnspy,逆向与调试\dnSpy.lnk,,二进制/dnspy,,发现,,ctftools-all-in-one/qemu/dnSpy.exe
+dnSpyEx,dnSpyEx 6.6.0；dnSpyEX / dnSpy,逆向与调试\dnSpyEx 6.6.0.lnk,,二进制/dnSpyEX / dnSpy,,发现,,
+Docker Desktop,,开发与辅助\Docker Desktop.lnk,,,,发现,,
+docker-desktop,,,TOOLS.md/本机 WSL,,,发现,,
+DocumentTools,,十六进制与文件\DocumentTools.lnk,,,,发现,,ctftools-all-in-one/zen/DocumentTools_x64.exe
+Easy Python Decompiler,,逆向与调试\Easy Python Decompiler.lnk,,,,发现,,ctftools-all-in-one/up4/EasyPythonDecompiler.exe
+ECCTool,ECCTOOL,密码与编码\ECCTOOL.lnk,,,,发现,,ctftools-all-in-one/ECCTOOL/ecctool.exe
+Edge DevTools,Edge 开发者工具,Web 与流量\Edge 开发者工具.lnk,,,,发现,,
+editcap,Editcap,Web 与流量\editcap.lnk；WSL（Kali）\Editcap.lnk,,,,发现,,
+EmEditor,,开发与辅助\EmEditor.lnk,,,,发现,,ctftools-all-in-one/Emed64/EmEditor.exe
+emoji-aes,,,工具包/libdll/zen/emoji-aes-master/index.html,,,发现,,
+Everything,,开发与辅助\Everything.lnk,,系统工具/Everything,,发现,,天狐工具箱/Cobalt_Strike_4.7/Everything.exe；天狐工具箱/everything/everything.exe
+Excel,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+Exeinfo PE,Exeinfo PE 1.0.0；exeinfope,逆向与调试\Exeinfo PE 1.0.0.lnk,,二进制/exeinfope,,发现,,
+ExifTool,,WSL（Kali）\ExifTool.lnk,examples/wsl-practice/README.md,,,发现,,
+FeatureLibEditor,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+FFmpeg,,WSL（Kali）\FFmpeg.lnk,examples/wsl-practice/README.md,,,发现,,
+ffmpeg-script,,音频与无线电\ffmpeg-script.lnk,,,,发现,,
+ffprobe,FFprobe,WSL（Kali）\FFprobe.lnk,examples/wsl-practice/README.md,,,发现,,
+Fiddler,,Web 与流量\Fiddler.lnk,,,,发现,,天狐工具箱/fiddler/Fiddler.exe
+FiddlerCap,,Web 与流量\FiddlerCap.lnk,,,,发现,,天狐工具箱/fiddler/FiddlerCap.exe
+file,,WSL（Kali）\file.lnk,examples/wsl-practice/README.md,,,发现,,
+FinalShell,,开发与辅助\FinalShell.lnk,,,用户点名,发现,,天狐工具箱/finalshell/finalshell.exe；天狐工具箱/finalshell/finalshell.jar
+Firefox,Firefox渗透定制版,Web 与流量\Firefox渗透定制版.lnk,,,,发现,,ctftools-all-in-one/up2/firefox.exe
+Foremost,,WSL（Kali）\Foremost.lnk,,,,发现,,
+Free File Camouflage,,图像与隐写\Free File Camouflage.lnk,,,,发现,,ctftools-all-in-one/up2/Free_File_Camouflage.exe
+Frpc-Desktop,,,gui-candidates.csv/同名程序文件,,,发现,,天狐工具箱/frp/Frpc-Desktop.exe
+GCC,,WSL（Kali）\GCC.lnk,,PWN/GCC；系统环境/gcc 13.2.0 @msys2,,发现,本机按工具名称或主版本登记，发行镜像的具体版本见官方条目。,
+GCC AArch64,,WSL（Kali）\GCC AArch64.lnk,,,,发现,,
+GCC ARM hard-float,,WSL（Kali）\GCC ARM hard-float.lnk,,,,发现,,
+GCC ARM soft-float,,WSL（Kali）\GCC ARM soft-float.lnk,,,,发现,,
+GCC MIPS,,WSL（Kali）\GCC MIPS.lnk,,,,发现,,
+GDA,GDA（Android 反编译器）,Android 与 Java\GDA（Android 反编译器）.lnk,,Android/GDA,,发现,,ctftools-all-in-one/ECCTOOL/GDAE.exe；天狐工具箱/gui_other/GDA4.10.exe
+GDB,,WSL（Kali）\GDB.lnk,,,,发现,,
+gdb 插件,,,官方对照/来宾目录与宿主 Kali 仓库及初始化文件,PWN/gdb 插件,,发现,整体环境记录，宿主有 pwndbg 文件。插件加载尚未实测。,
+gdb-multiarch,GDB Multiarch,WSL（Kali）\GDB Multiarch.lnk,,PWN/gdb-multiarch,,发现,,
+GEF,,,来宾磁盘清点/Ubuntu 的 GDB 插件目录,,,发现,仅有文件证据，GDB 中加载待实测。,
+Ghidra,Ghidra 12.1.2,WSL（Kali）\Ghidra.lnk；逆向与调试\Ghidra 12.1.2.lnk,,二进制/Ghidra,,发现,,
+GIMP,,图像与隐写\GIMP.lnk,,,,发现,便携版 3.0.4 的 file-png.exe 导入练习图时崩溃。,ctftools-all-in-one/up4/gimp-3.0.exe；ctftools-all-in-one/up4/gimp-3.exe；ctftools-all-in-one/up4/gimp.exe
+Git,,WSL（Kali）\Git.lnk,,PWN/Git,,发现,,
+Git Bash,,开发与辅助\Git Bash.lnk,,,,发现,,ctftools-all-in-one/zen/git-bash.exe
+Git GUI,,开发与辅助\Git GUI.lnk,,,,发现,,ctftools-all-in-one/zen/git-gui.exe
+gitk,,开发与辅助\gitk.lnk,,,,发现,,ctftools-all-in-one/zen/gitk.exe
+GNU objdump,,WSL（Kali）\GNU objdump.lnk,,,,发现,,
+GNU readelf,,WSL（Kali）\GNU readelf.lnk,,,,发现,,
+Godzilla,,Web 与流量\Godzilla.lnk,,Web/Godzilla,,发现,,ctftools-all-in-one/zen/Godzilla.jar；天狐工具箱/Godzilla/godzilla.jar
+Google Chrome,谷歌浏览器,Web 与流量\Google Chrome.lnk,,,用户点名,发现,,
+Honeyview,,图像与隐写\Honeyview.lnk,,,,发现,,ctftools-all-in-one/newUP/Honeyview.exe
+HTML 到 Markdown 转换器,,,工具包/libdll/newUP/wb/HTMLtomd.html,,,发现,,
+HTML 编码器和解码器,,,工具包/libdll/newUP/wb/HTML_biMM.html,,,发现,,
+HTML 美化器,,,工具包/libdll/newUP/wb/HTML_butt.html,,,发现,,
+htop,,WSL（Kali）\htop.lnk,,,,发现,,
+Iceweasel,,Web 与流量\Iceweasel.lnk,,,,发现,,
+IDA Pro,IDA Pro 9.4；IDA,逆向与调试\IDA Pro 9.4.lnk,,二进制/IDA Pro,用户点名,发现,,ctftools-all-in-one/ida8.3/ida.exe；ctftools-all-in-one/ida8.3/ida64.exe
+IDLE,IDLE（Python 3.14）,开发与辅助\IDLE（Python 3.14）.lnk,,,,发现,,
+ILSpy,,逆向与调试\ILSpy.lnk,,,,发现,,ctftools-all-in-one/winhex/ILSpy.exe
+imageIN,,图像与隐写\imageIN.lnk,,,,发现,,
+ImageMagick Display,,WSL（Kali）\ImageMagick Display.lnk,,,,发现,,
+ImageMagick identify,identify,,examples/wsl-practice/README.md,,,发现,,
+ImHex,,十六进制与文件\ImHex.lnk,,文件 Hex/ImHex,,发现,,ctftools-all-in-one/imhex-1.35.3-Windows-Portable-x86_64/imhex-gui.exe
+IntelliJ IDEA,IntelliJ IDEA 2026.2.1,Android 与 Java\IntelliJ IDEA 2026.2.1.lnk,,,,发现,,
+JADX GUI,jadx-gui；jadx,Android 与 Java\JADX GUI.lnk；WSL（Kali）\JADX GUI.lnk,,Android/jadx-gui,用户点名,发现,,ctftools-all-in-one/newUP/jadx-gui.exe；天狐工具箱/javaly/jadx-gui-1.4.7.exe
+jar-analyzer,Jar Analyzer 2.12,Android 与 Java\Jar Analyzer 2.12.lnk,,Web/jar-analyzer,,发现,,
+Java Mission Control,,Android 与 Java\Java Mission Control.lnk,,,,发现,,
+JavaScript 美化器,,,工具包/libdll/newUP/wb/JavaScript_B.html,,,发现,,
+JConsole,,Android 与 Java\JConsole.lnk,,,,发现,,天狐工具箱/burpsuite_pro/jconsole.exe；天狐工具箱/wy876/jconsole.exe
+JD-GUI,,Android 与 Java\JD-GUI.lnk,,,,发现,,ctftools-all-in-one/newUP/jd-gui.exe；天狐工具箱/gui_scan/jd-gui-1.6.6.jar
+JDK 8,,,工具包/libdll/jdk1.8.0_161/bin/javac.exe,系统环境/jdk-1.8,,发现,本机按工具名称或主版本登记，发行镜像的具体版本见官方条目。,
+Jmol,,,gui-candidates.csv/同名程序文件,,,发现,,ctftools-all-in-one/yafu/Jmol.jar
+JPHSwin,,图像与隐写\JPHSwin.lnk,,,,发现,,ctftools-all-in-one/upD/Jphswin.exe
+JSON 到 XML 转换器,,,工具包/libdll/newUP/wb/JSON2XML.html,,,发现,,
+JSpecView,,,gui-candidates.csv/同名程序文件,,,发现,,ctftools-all-in-one/yafu/JSpecView.jar
+Kali 终端,,WSL（Kali）\Kali 终端.lnk,,,,发现,,
+Kinovea,,音频与无线电\Kinovea.lnk,,,,发现,,ctftools-all-in-one/Kinovea-2024.1.1/Kinovea.exe
+Language subtag lookup app,,,工具包/libdll/zen/svg/Language.html,,,发现,,
+LibcSearcher,,,官方对照/宿主 Python 发行包元数据,PWN/LibcSearcher,,发现,宿主曾核实 Python 库 1.1.5，属于库。,
+LovelyMem,,,,取证/LovelyMem,,仅官方,官方名称未标版本。宿主独立列出 LovelymemLuxe 和 lovelymem.v3。,
+lovelymem.v3,,内存与磁盘取证\lovelymem.v3.lnk,,,用户点名,发现,,
+LovelymemLuxe,,内存与磁盘取证\LovelymemLuxe.lnk,,,用户点名,发现,,
+LovelySpark,,Web 与流量\LovelySpark.lnk,,,用户点名,发现,,
+LuaDec,LuaDec 2.2（Lua 5.1）,WSL（Kali）\LuaDec 2.2（Lua 5.1）.lnk,,二进制/LuaDec,,发现,,
+Markdown 到 Html 转换器,,,工具包/libdll/newUP/wb/mdtoHTML_butt.html,,,发现,,
+MemProcFS,MemProcFS 终端,内存与磁盘取证\MemProcFS 终端.lnk,,,,发现,,
+mergecap,Mergecap,Web 与流量\mergecap.lnk；WSL（Kali）\Mergecap.lnk,,,,发现,,
+Microsoft Edge,,Web 与流量\Microsoft Edge.lnk,,,,发现,,
+mintty,,,gui-candidates.csv/同名程序文件,,,发现,,ctftools-all-in-one/yafu/mintty.exe；ctftools-all-in-one/zen/mintty.exe
+MIPS PWN,,,桌面/WSL（Kali）/GCC MIPS,PWN/MIPS PWN,,发现,官方环境条目，宿主核对有 MIPS 交叉编译工具入口。,
+MMSSTV,,音频与无线电\MMSSTV.lnk,,,用户点名,发现,,
+MobaXterm,,开发与辅助\MobaXterm.lnk,,,,发现,,
+MSYS2,MSYS2 UCRT64,开发与辅助\MSYS2 UCRT64.lnk,,系统环境/Msys2-x86_64-20240113,,发现,本机按工具名称或主版本登记，发行镜像的具体版本见官方条目。,
+MySQL,,,PHPStudy/Extensions/MySQL5.7.26/bin/mysqld.exe,系统环境/MySQL 5.7.26,,发现,,
+Navicat Premium,Navicat Premium 17,开发与辅助\Navicat Premium 17.lnk,,,,发现,,
+Neovim,,WSL（Kali）\Neovim.lnk,,,,发现,,
+NetAnalyzer,,Web 与流量\NetAnalyzer.lnk,,,,发现,,ctftools-all-in-one/newUP/NetAnalyzer.exe
+NETworkManager,,Web 与流量\NETworkManager.lnk,,,,发现,,ctftools-all-in-one/NETworkManager/NETworkManager.exe
+Nginx,,,PHPStudy/Extensions/Nginx1.15.11/nginx.exe,系统环境/Nginx 1.15.11,,发现,,
+NTFS Streams Editor,,内存与磁盘取证\NTFS Streams Editor.lnk,,,,发现,,ctftools-all-in-one/misc/NtfsStreamsEditor2.exe
+OBS Studio,,开发与辅助\OBS Studio.lnk,,,,发现,,
+OllyDbg,OllyDbg 2.01,逆向与调试\OllyDbg 2.01.lnk,,二进制/OllyDbg,,发现,宿主为原作者英文版；官方镜像列吾爱破解专用版。,
+one_gadget,,WSL（Kali）\one_gadget.lnk,,PWN/one_gadget,,发现,,
+OneNote,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+OpenPuff,,图像与隐写\OpenPuff.lnk,,,,发现,,ctftools-all-in-one/OpenPuff/OpenPuff.exe
+OpenSSL,,WSL（Kali）\OpenSSL.lnk,examples/wsl-practice/README.md,,,发现,,
+OurSecret,,图像与隐写\OurSecret.lnk,,,,发现,,ctftools-all-in-one/zen/OurSecret.exe
+Pageant,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+Passware Kit Forensic,,,官方对照/来宾与宿主客户端核验,取证/Passware Kit Forensic,,受阻,已发现客户端，宿主证书链和许可待核验。,
+patchelf,,WSL（Kali）\patchelf.lnk,,PWN/patchelf,,发现,,
+PE Tools,,逆向与调试\PE Tools.lnk,,,,发现,,ctftools-all-in-one/misc/PETools.exe
+PEDA,,,来宾磁盘清点/Ubuntu 的 GDB 插件目录,,,发现,仅有文件证据，GDB 中加载待实测。,
+PEiD,,逆向与调试\PEiD.lnk,,,,发现,,ctftools-all-in-one/upD/PEID.EXE
+PEview,,逆向与调试\PEview.lnk,,,,发现,,ctftools-all-in-one/newUP/PEview.exe
+PHP,,,PHPStudy/Extensions/php/php7.3.4nts/php.exe,系统环境/PHP 7.3.4,,发现,,
+PHPStudy,,开发与辅助\PHPStudy.lnk,,系统工具/PHPStudy,,发现,,
+pip3,python3-pip,WSL（Kali）\pip3.lnk,,PWN/python3-pip,,发现,,
+PixelJihad,,图像与隐写\PixelJihad.lnk,,,,发现,,ctftools-all-in-one/PixelJihad-master/index.html
+PixPin,,开发与辅助\PixPin.lnk,,系统工具/PixPin,,发现,,
+PowerPoint,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+PowerShell ISE,Windows PowerShell ISE,开发与辅助\Windows PowerShell ISE.lnk,,,,发现,,
+Process Explorer,,内存与磁盘取证\Process Explorer.lnk,,,,发现,,ctftools-all-in-one/misc/ProceXPchs.exe
+Proxifier,,Web 与流量\Proxifier.lnk,,,,发现,,天狐工具箱/proxifire/Proxifier.exe
+PuTTY,,开发与辅助\PuTTY.lnk,,,,发现,,
+PuTTYgen,PuTTYgen (PuTTY Key Generator),开发与辅助\PuTTYgen (PuTTY Key Generator).lnk,,,,发现,,
+Puzzle Solver,,图像与隐写\Puzzle Solver.lnk,,MISC/Puzzle Solver,,发现,,ctftools-all-in-one/misc/PuzzleSolver.exe
+pwndbg,,,来宾磁盘清点/Ubuntu 的 GDB 插件目录；官方对照/宿主 Kali 仓库及初始化文件,,,发现,仅有文件证据，GDB 中加载待实测。,
+Pwngdb,,,来宾磁盘清点/Ubuntu 的 GDB 插件目录,,,发现,仅有文件证据，GDB 中加载待实测。,
+Pwntools,Pwntools pwn,WSL（Kali）\Pwntools pwn.lnk；WSL（Kali）\Pwntools.lnk,,PWN/Pwntools,,发现,,
+Python 3,,WSL（Kali）\Python 3.lnk,,系统环境/Python 3.8.2rc2,,发现,本机按工具名称或主版本登记，发行镜像的具体版本见官方条目。,
+PythonWin,,开发与辅助\PythonWin.lnk,,,,发现,,
+Qalculate!（GTK）,,密码与编码\Qalculate!（GTK）.lnk,,,,发现,,
+Qalculate!（Qt）,,密码与编码\Qalculate!（Qt）.lnk,,,,发现,,
+QEMU,,,桌面/WSL（Kali）/QEMU *,PWN/QEMU,,发现,按体系结构提供多个 QEMU 命令入口。,
+QEMU AArch64,,WSL（Kali）\QEMU AArch64.lnk,,,,发现,,
+QEMU ARM,,WSL（Kali）\QEMU ARM.lnk,,,,发现,,
+QEMU MIPS,,WSL（Kali）\QEMU MIPS.lnk,,,,发现,,
+QEMU MIPSel,,WSL（Kali）\QEMU MIPSel.lnk,,,,发现,,
+QEMU x86-64,,WSL（Kali）\QEMU x86-64.lnk,,,,发现,,
+QRazyBox,,图像与隐写\QRazyBox.lnk,,,,发现,,ctftools-all-in-one/qrazybox-master/index.html
+R-Studio,,内存与磁盘取证\R-Studio.lnk,,,,发现,,ctftools-all-in-one/R-Studio/RStudio.exe
+R-Viewer,,内存与磁盘取证\R-Viewer.lnk,,,,发现,,ctftools-all-in-one/R-Studio/R-Viewer.exe
+radare2,,WSL（Kali）\radare2.lnk,,,,发现,,
+RealVNC Viewer,,开发与辅助\RealVNC Viewer.lnk,,,,发现,,
+Registry Explorer,,内存与磁盘取证\Registry Explorer.lnk,,,,发现,,ctftools-all-in-one/up4/RegistryExplorer.exe
+RegRipper,,内存与磁盘取证\RegRipper.lnk,,,,发现,,ctftools-all-in-one/RegRipper4.0-main/rr.exe
+ReHex,,十六进制与文件\ReHex.lnk,,,,发现,,ctftools-all-in-one/newUP/rehex.exe
+Reqable,,Web 与流量\Reqable.lnk,,,,发现,,天狐工具箱/httpcanary/Reqable.exe
+Resource Hacker,,逆向与调试\Resource Hacker.lnk,,二进制/Resource Hacker,,发现,,天狐工具箱/foxbypass/ResourceHacker.exe；天狐工具箱/rqed/ResourceHacker.exe
+Rizin,Rizin 终端,逆向与调试\Rizin 终端.lnk,,,,发现,,
+ROPgadget,,WSL（Kali）\ROPgadget.lnk,,PWN/ROPgadget,,发现,,
+RouterPassView,,,gui-candidates.csv/同名程序文件,,,发现,,ctftools-all-in-one/newUP/RouterPassView.exe
+SageMath,SageMath 9.3（Windows）,WSL（Kali）\SageMath.lnk；密码与编码\SageMath 9.3（Windows）.lnk,,密码学/SageMath,,发现,,
+seccomp-tools,,WSL（Kali）\seccomp-tools.lnk,,PWN/seccomp-tools,,发现,,
+SerialTools,,Web 与流量\SerialTools.lnk,,,,发现,,ctftools-all-in-one/主工具目录/SerialTools.exe
+ShiroExploit-Deprecated,,,官方对照/来宾文件核验,漏洞利用/ShiroExploit-Deprecated,,受阻,来宾有同名 2.51 文件，宿主未配置。,
+SilentEye,,图像与隐写\SilentEye.lnk,,,,发现,,ctftools-all-in-one/misc/silenteye.exe
+Sleuth Kit fls,,WSL（Kali）\Sleuth Kit fls.lnk,,,,发现,,
+Sleuth Kit icat,,WSL（Kali）\Sleuth Kit icat.lnk,,,,发现,,
+Sleuth Kit mmls,,WSL（Kali）\Sleuth Kit mmls.lnk,,,,发现,,
+Sonic Visualiser,,音频与无线电\Sonic Visualiser.lnk,,,,发现,,ctftools-all-in-one/misc/SonicVisualiser.exe
+SQLite,,WSL（Kali）\SQLite.lnk,,,,发现,,
+SSCOM,,Web 与流量\SSCOM.lnk,,,,发现,,
+stegdetect,,,工具包/libdll/misc/stegdetect/stegdetect.exe,隐写/stegdetect,,发现,同目录另有 XSteg 图形前端，单列。,
+StegSolve,Stegsolve,图像与隐写\Stegsolve.lnk,,,用户点名,发现,,ctftools-all-in-one/misc/Stegsolve.jar；ctftools-all-in-one/ToolsFx/StegSolve-1.5-alpha1.jar；ctftools-all-in-one/主工具目录/stegsolve.exe；ctftools-all-in-one/主工具目录/StegSolve.jar
+Stratoshark,,Web 与流量\Stratoshark.lnk,,,,发现,,ctftools-all-in-one/ECCTOOL/Stratoshark.exe；ctftools-all-in-one/misc/Stratoshark.exe
+strings,,WSL（Kali）\strings.lnk,examples/wsl-practice/README.md,,,发现,,
+Struts2 GUI,Struts2,Web 与流量\Struts2 GUI.lnk,,漏洞利用/Struts2,,发现,,
+TCPCOM,,Web 与流量\TCPCOM.lnk,,,,发现,,ctftools-all-in-one/newUP/TCPCOM.exe
+tcpdump,,WSL（Kali）\tcpdump.lnk,,,,发现,,
+TCPView,,Web 与流量\TCPView.lnk,,,,发现,,ctftools-all-in-one/主工具目录/TCPView.exe
+ThinkPHP GUI,ThinkphpGUI,Web 与流量\ThinkPHP GUI.lnk,,漏洞利用/ThinkphpGUI,,发现,,天狐工具箱/thinkphp/ThinkphpGUI.jar
+ThinkPHP 综合利用工具 ShiroExploit,,,官方对照/来宾文件核验,漏洞利用/ThinkPHP 综合利用工具 ShiroExploit,,受阻,发行清单指定 2.4.2，来宾版本待核实，宿主未配置。,
+thinkphp_gui_tools,,,官方对照/来宾文件核验,漏洞利用/thinkphp_gui_tools,,受阻,有同类文件，具体发行包待核实。,
+ToolsFx,,密码与编码\ToolsFx.lnk,,,,发现,,ctftools-all-in-one/ToolsFx/ToolsFx.exe
+TRAE CN,Trae CN；TREA；TRAE,开发与辅助\Trae CN.lnk,,,用户点名,发现,,
+TShark,tshark,Web 与流量\tshark.lnk；WSL（Kali）\TShark.lnk,examples/wsl-practice/README.md,,,发现,,
+tSIP,,,gui-candidates.csv/同名程序文件,,,发现,,ctftools-all-in-one/zen/tSIP.exe
+TweakPNG,,图像与隐写\TweakPNG.lnk,,隐写/TweakPNG,,发现,,ctftools-all-in-one/upD/tweakpng.exe
+Typora,,开发与辅助\Typora.lnk,,,,发现,,
+UARTTest,,Web 与流量\UARTTest.lnk,,,,发现,,ctftools-all-in-one/zen/UartTest.exe
+Ubuntu 22.04.3（镜像）,,,来宾磁盘清点/WSL 发行版 ext4.vhdx,子系统信息/Ubuntu 22.04.3,,发现,既有只读清点打开了相应发行版的 ext4.vhdx。版本标签取自官方镜像表，宿主另有 Kali 与 docker-desktop。,
+Umi-OCR,,图像与隐写\Umi-OCR.lnk,,,,发现,,
+Unicode Base64 编码器和解码器,,,工具包/libdll/newUP/wb/UdB64.html,,,发现,,
+Unicode 代码转换器,,,工具包/libdll/zen/svg/Unicode代码转换器.html,,,发现,,
+unzip,,,examples/wsl-practice/README.md,,,发现,,
+Uuencode 编码器和解码器和 Xxencode,,,工具包/libdll/newUP/wb/Uuencode.html,,,发现,,
+v2rayN,,,gui-candidates.csv/同名程序文件,,,发现,,天狐工具箱/v2ray/v2rayN.exe
+VeraCrypt,,内存与磁盘取证\VeraCrypt.lnk,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+Vim,,WSL（Kali）\Vim.lnk,,PWN/Vim,,发现,,
+Visual Studio Code,Visual Studio Code（便携版）；VS Code,开发与辅助\Visual Studio Code（便携版）.lnk,,,用户点名,发现,,
+VisualVM,,Android 与 Java\VisualVM.lnk,,,,发现,,
+VMMap,,内存与磁盘取证\VMMap.lnk,,,,发现,,ctftools-all-in-one/misc/vmmap.exe
+VMware Workstation Player,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+VMware Workstation Pro,,开发与辅助\VMware Workstation Pro.lnk,,,,发现,,
+Volatility 2,,内存与磁盘取证\Volatility 2.lnk,,取证/Volatility 2,,发现,,
+Volatility 3,,WSL（Kali）\Volatility 3.lnk；内存与磁盘取证\Volatility 3.lnk,,取证/Volatility 3,,发现,,
+WaterMark,,图像与隐写\WaterMark.lnk,,隐写/WaterMark,,发现,,ctftools-all-in-one/upD/WaterMark.exe
+wbStego4 Open,,图像与隐写\wbStego4 Open.lnk,,,,发现,,
+WinDbg,WinDbg Classic x64,逆向与调试\WinDbg Classic x64.lnk,,二进制/WinDbg,,发现,,
+Windows Media Player,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+Windows PowerShell,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+Windows 截图工具,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+Windows 计算器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+WinHex,,十六进制与文件\WinHex.lnk,,取证/WinHex,用户点名,受阻,普通权限启动返回 WinError 740，Windows 要求提升权限。,ctftools-all-in-one/winhex/winhex.exe
+WinMerge,,十六进制与文件\WinMerge.lnk,,,,发现,,ctftools-all-in-one/WinMerge/WinMergeU.exe
+WinSCP,,开发与辅助\WinSCP.lnk,,,,发现,,ctftools-all-in-one/newUP/WinSCP.exe
+Wireshark,,Web 与流量\Wireshark.lnk,,取证/Wireshark,,发现,,ctftools-all-in-one/ECCTOOL/Wireshark.exe；ctftools-all-in-one/misc/Wireshark.exe
+Word,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+WPS Office,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+WSL 2,WSL,,TOOLS.md/本机 WSL,子系统信息/WSL 2,用户点名,发现,,
+WSL Settings,,开发与辅助\WSL Settings.lnk,,,,发现,,
+WSLg,,,TOOLS.md/本机 WSL,子系统信息/WSLg,,发现,,
+X-Ways Forensics,,,官方对照/来宾文件核验,取证/X-Ways Forensics,,受阻,来宾程序摘要异常，宿主 Forensics 许可证和完整发行包待核验。,
+x32dbg,,逆向与调试\x32dbg.lnk,,,,发现,,ctftools-all-in-one/snapshot_2024-07-21_20-36/x32dbg.exe
+x64dbg,,逆向与调试\x64dbg.lnk,,二进制/x64dbg,用户点名,发现,,ctftools-all-in-one/snapshot_2024-07-21_20-36/x64dbg.exe
+XML 到 JSON 转换器,,,工具包/libdll/newUP/wb/XML2JSON.html,,,发现,,
+XSteg,XSteg（Stegdetect 图形界面）,图像与隐写\XSteg（Stegdetect 图形界面）.lnk,,,,发现,,
+XTerminal,,开发与辅助\XTerminal.lnk,,,,发现,,ctftools-all-in-one/XTerminal/XTerminal.exe
+XVolkolak,,逆向与调试\XVolkolak.lnk,,,,发现,,ctftools-all-in-one/XVolkolak/xvlk.exe
+xxd,,WSL（Kali）\xxd.lnk,examples/wsl-practice/README.md,,,发现,,
+YAFU,,密码与编码\YAFU.lnk,,,,发现,,
+Yakit,,Web 与流量\Yakit.lnk,,Web/Yakit,用户点名,发现,,天狐工具箱/yakit/Yakit.exe
+Ysoserial,Ysoserial 终端,Web 与流量\Ysoserial 终端.lnk,,Web/Ysoserial,,发现,,天狐工具箱/yso/ysoserial.jar
+Z3,Z3（Windows）,WSL（Kali）\Z3.lnk；密码与编码\Z3（Windows）.lnk,,隐写/Z3；密码学/Z3,,发现,,
+ZBar,,WSL（Kali）\ZBar.lnk,,,,发现,,
+事件查看器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+二维码读取器,,图像与隐写\二维码读取器.lnk,,,,发现,,
+任务管理器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+分区助手,AOMEI 分区助手,开发与辅助\AOMEI 分区助手.lnk,,系统工具/分区助手,,发现,,
+分析字符串工具,,,工具包/libdll/zen/svg/分析字符串工具.html,,,发现,,
+列出字符工具,,,工具包/libdll/zen/svg/列出字符工具.html,,,发现,,
+命令提示符,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+国密 SM4,国密 SM4 加解密工具,密码与编码\国密 SM4 加解密工具.lnk,,密码学/国密 SM4,,发现,,
+图片LSB查看器,,,工具包/libdll/newUP/ImageLSBViewer/index.html,,,发现,,
+塔珀自指公式,,,工具包/libdll/zen/svg/图珀的公式工具.html,,,发现,,
+天狐工具箱,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+字符使用,,,工具包/libdll/zen/svg/字符使用.html,,,发现,,
+字素分割器,,,工具包/libdll/zen/svg/字素分割器.html,,,发现,,
+密码机器 v1.0,,,工具包/libdll/misc/liyou.html,,,发现,,
+录音机,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+性能监视器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+报文解析器,,Web 与流量\报文解析器.lnk,,,,发现,,ctftools-all-in-one/lib/报文解析器.exe
+文件资源管理器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+正则表达式工具,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+注册表编辑器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+火绒日志,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+照片,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+猫脸变换,猫脸变换2.0,图像与隐写\猫脸变换2.0.lnk,,,,发现,,ctftools-all-in-one/winhex/猫脸变换2.0.exe
+画图,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+画图 3D,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+编码转换器,,,工具包/libdll/zen/svg/编码转换器.html,,,发现,,
+规约查看器,,Web 与流量\规约查看器.lnk,,,,发现,,ctftools-all-in-one/lib/规约查看器.exe
+计数器样式转换器,,,工具包/libdll/zen/svg/计数器样式转换器.html,,,发现,,
+计算机管理,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+资源监视器,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+轩禹 CTF RSA,轩禹 CTF RSA 3.6,密码与编码\轩禹 CTF RSA 3.6.lnk,,密码学/轩禹 CTF RSA,,发现,,
+转换纬度/经度,,,工具包/libdll/zen/svg/转换纬度_经度.html,,,发现,,
+软媒魔方,软媒魔方 6.25；PCmast / 软媒魔方,开发与辅助\软媒魔方 6.25.lnk,,系统工具/PCmast / 软媒魔方,,发现,,
+远程桌面连接,,,TOOLS.md/Windows 本机与便携工具包,,,发现,,
+迷宫解决器 v2,,,工具包/libdll/misc/MazeSolver/index.html,,,发现,,
+随波逐流 224 种编码图,随波逐流 224 种编码图 V2.0,密码与编码\随波逐流 224 种编码图 V2.0.lnk,,MISC/随波逐流 224 种编码图,,发现,,
+随波逐流 CTF 编码工具,,密码与编码\随波逐流 CTF 编码工具.lnk,,MISC/随波逐流 CTF 编码工具,,发现,,
+随波逐流 OCR,随波逐流 OCR V2.0,图像与隐写\随波逐流 OCR V2.0.lnk,,MISC/随波逐流 OCR,,发现,,
+零宽字符工具,zero-width-web,密码与编码\零宽字符工具.lnk,,,,发现,,ctftools-all-in-one/zero-width-web/index.html
+雷电模拟器,雷电模拟器9,Android 与 Java\雷电模拟器9.lnk,,,,发现,,
