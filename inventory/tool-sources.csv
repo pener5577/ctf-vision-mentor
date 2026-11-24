@@ -23,7 +23,7 @@ Behinder,,Web 与流量\Behinder.lnk,,Web/Behinder,,发现,,ctftools-all-in-one/
 Binwalk,,WSL（Kali）\Binwalk.lnk,examples/wsl-practice/README.md,,,发现,,
 BlueTeamTools,,内存与磁盘取证\BlueTeamTools.lnk,,取证/BlueTeamTools,,发现,,天狐工具箱/blue/BlueTeamTools.jar
 Brainfuck Visualizer,,,工具包/libdll/up2/bk/BrainfuckVisualizer.html,,,发现,,
-Burp Suite,Burp Suite Professional；Burpsuite英文版EN；BurpSuite；burp,Web 与流量\Burp Suite Professional.lnk；Web 与流量\Burpsuite英文版EN.lnk,,Web/BurpSuite,用户点名,发现,,ctftools-all-in-one/up2/burpsuite_pro_v2025.6.3.jar；天狐工具箱/burpsuite_pro/burpsuite_pro_v2023.5.1.jar
+Burp Suite,Burp Suite Professional；Burpsuite英文版EN；BurpSuite；burp,Web 与流量\Burp Suite Professional.lnk；Web 与流量\Burpsuite英文版EN.lnk,,Web/BurpSuite,用户点名,受阻,已按指定的天狐 burpsuite_pro 目录直接打开官方 Pro 2023.5.1，默认配置停在 Enter license key。Decoder 待验收。,ctftools-all-in-one/up2/burpsuite_pro_v2025.6.3.jar；天狐工具箱/burpsuite_pro/burpsuite_pro_v2023.5.1.jar
 capinfos,Capinfos,Web 与流量\capinfos.lnk；WSL（Kali）\Capinfos.lnk,,,,发现,,
 CFRS[],,,工具包/libdll/misc/cfrs-main/cfrs.html,,,发现,,
 Cheat Engine,Cheat Engine 7.6,逆向与调试\Cheat Engine 7.6.lnk,,二进制/Cheat Engine,,发现,,
