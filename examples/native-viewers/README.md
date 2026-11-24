@@ -29,3 +29,9 @@ VS Code 会在系统临时目录的 `ctf-vision-mentor-code-views` 中保存独�
 运行 `py examples/native-viewers/sonic.py`。打开同一个[音频样本](../../web/practice/files/mentor-tone.wav)后，按 **F** 调整显示比例，按 **G** 添加频谱图。可对照[波形](../../web/practice/evidence/direct-sonic-waveform.png)中的 0.25–0.75 秒和[频谱图](../../web/practice/evidence/direct-sonic-spectrogram.png)中约 1 kHz 的水平亮线。
 
 本机实测使用工具包中的 Windows 版 5.0.1，在 WSL/Wine 的临时实例中运行。该实例只有回环接口，没有外网路由。Windows 上第一次启动时，应用会单独询问联网偏好，并按版本保存到当前用户的配置。回放传入的 `--no-audio` 和 `--no-osc` 分别关闭音频设备和 OSC 端口。其他位置可用 `--program` 指定可执行文件。[Sonic Visualiser 官方操作说明](https://www.sonicvisualiser.org/doc/reference/5.0.1/en/)
+
+## LovelymemLuxe 离线答题板
+
+运行 `py examples/native-viewers/lovely.py`。在 LovelymemLuxe 2.5.0 选择“不加载内存直接进入”，依次点击“更多工具”与“答题板”，再用[文件夹图标](../../web/practice/evidence/direct-lovely-board-open.png)打开[两题练习模板](../../web/practice/files/mentor-answerboard.json)。第一格能读到 [UDP 目的端口 4242](../../web/practice/evidence/direct-lovely-board-port.png)。第二格列出 [4D 45 4E](../../web/practice/evidence/direct-lovely-board-ascii.png)，按 ASCII 表依次对应 M、E、N。
+
+模板的两个代码格都是空的。两张题干截图分别裁自原窗口的端口与十六进制字节区域。其他安装位置可用 `--program` 指定。

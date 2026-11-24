@@ -23,7 +23,7 @@ Behinder,,Web 与流量\Behinder.lnk,,Web/Behinder,,发现,,ctftools-all-in-one/
 Binwalk,,WSL（Kali）\Binwalk.lnk,examples/wsl-practice/README.md,,,发现,,
 BlueTeamTools,,内存与磁盘取证\BlueTeamTools.lnk,,取证/BlueTeamTools,,发现,,天狐工具箱/blue/BlueTeamTools.jar
 Brainfuck Visualizer,,,工具包/libdll/up2/bk/BrainfuckVisualizer.html,,,发现,,
-Burp Suite,Burp Suite Professional；Burpsuite英文版EN；BurpSuite；burp,Web 与流量\Burp Suite Professional.lnk；Web 与流量\Burpsuite英文版EN.lnk,,Web/BurpSuite,用户点名,受阻,已按指定的天狐 burpsuite_pro 目录直接打开官方 Pro 2023.5.1，默认配置停在 Enter license key。Decoder 待验收。,ctftools-all-in-one/up2/burpsuite_pro_v2025.6.3.jar；天狐工具箱/burpsuite_pro/burpsuite_pro_v2023.5.1.jar
+Burp Suite,Burp Suite Professional；Burpsuite英文版EN；BurpSuite；burp,Web 与流量\Burp Suite Professional.lnk；Web 与流量\Burpsuite英文版EN.lnk,,Web/BurpSuite,用户点名,发现,在用户已打开的 Pro 2023.5.1 临时项目内验证了 Decoder 的 Base64 解码及 Hex 字节显示。,ctftools-all-in-one/up2/burpsuite_pro_v2025.6.3.jar；天狐工具箱/burpsuite_pro/burpsuite_pro_v2023.5.1.jar
 capinfos,Capinfos,Web 与流量\capinfos.lnk；WSL（Kali）\Capinfos.lnk,,,,发现,,
 CFRS[],,,工具包/libdll/misc/cfrs-main/cfrs.html,,,发现,,
 Cheat Engine,Cheat Engine 7.6,逆向与调试\Cheat Engine 7.6.lnk,,二进制/Cheat Engine,,发现,,
@@ -67,7 +67,7 @@ ffprobe,FFprobe,WSL（Kali）\FFprobe.lnk,examples/wsl-practice/README.md,,,发�
 Fiddler,,Web 与流量\Fiddler.lnk,,,,发现,,天狐工具箱/fiddler/Fiddler.exe
 FiddlerCap,,Web 与流量\FiddlerCap.lnk,,,,发现,,天狐工具箱/fiddler/FiddlerCap.exe
 file,,WSL（Kali）\file.lnk,examples/wsl-practice/README.md,,,发现,,
-FinalShell,,开发与辅助\FinalShell.lnk,,,用户点名,发现,,天狐工具箱/finalshell/finalshell.exe；天狐工具箱/finalshell/finalshell.jar
+FinalShell,,开发与辅助\FinalShell.lnk,D:\Program Files\finalshell\finalshell.exe,,用户点名,发现,使用用户指定的独立安装入口启动，已看到 FinalShell 主窗口。,天狐工具箱/finalshell/finalshell.exe；天狐工具箱/finalshell/finalshell.jar
 Firefox,Firefox渗透定制版,Web 与流量\Firefox渗透定制版.lnk,,,,发现,,ctftools-all-in-one/up2/firefox.exe
 Foremost,,WSL（Kali）\Foremost.lnk,,,,发现,,
 Free File Camouflage,,图像与隐写\Free File Camouflage.lnk,,,,发现,,ctftools-all-in-one/up2/Free_File_Camouflage.exe
@@ -122,7 +122,7 @@ Kinovea,,音频与无线电\Kinovea.lnk,,,,发现,,ctftools-all-in-one/Kinovea-2
 Language subtag lookup app,,,工具包/libdll/zen/svg/Language.html,,,发现,,
 LibcSearcher,,,官方对照/宿主 Python 发行包元数据,PWN/LibcSearcher,,发现,宿主曾核实 Python 库 1.1.5，属于库。,
 LovelyMem,,,,取证/LovelyMem,,仅官方,官方名称未标版本。宿主独立列出 LovelymemLuxe 和 lovelymem.v3。,
-lovelymem.v3,,内存与磁盘取证\lovelymem.v3.lnk,,,用户点名,发现,,
+lovelymem.v3,,内存与磁盘取证\lovelymem.v3.lnk,,,用户点名,受阻,本机 3.1.0 启动后停在“统一更新中心”。界面显示 3.2.2 重要更新，按钮为“重新检查”和“安装强制更新”。按 Esc 后仍在更新页，离线样本尚未打开。,
 LovelymemLuxe,,内存与磁盘取证\LovelymemLuxe.lnk,,,用户点名,发现,,
 LovelySpark,,Web 与流量\LovelySpark.lnk,,,用户点名,发现,,
 LuaDec,LuaDec 2.2（Lua 5.1）,WSL（Kali）\LuaDec 2.2（Lua 5.1）.lnk,,二进制/LuaDec,,发现,,

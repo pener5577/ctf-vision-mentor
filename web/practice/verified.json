@@ -2486,5 +2486,66 @@
       }
     ],
     "evidence": "evidence/edge-elements-selected.png"
+  },
+  {
+    "tool": "LovelymemLuxe",
+    "title": "在无镜像模式打开本地答题板并核对两条线索",
+    "fixture": "files/mentor-answerboard.json",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "进入本地答题板。",
+        "action": "启动 LovelymemLuxe 2.5.0，点击“不加载内存直接进入”。在左栏的“更多工具”选择“答题板”，找到工具栏第二个文件夹图标“打开”。",
+        "observed": "工具栏出现保存、打开、插入单元格和运行全部，空白单元格提示添加题目描述。",
+        "evidence": "evidence/direct-lovely-board-open.png"
+      },
+      {
+        "purpose": "从模板第一格读取端口。",
+        "action": "点击“打开”，在文件选择器中选择 mentor-answerboard.json。读第一格给出的 UDP 目的端口。",
+        "observed": "第一格题干写有“UDP 目的端口为 4242”。",
+        "evidence": "evidence/direct-lovely-board-port.png"
+      },
+      {
+        "purpose": "将第二格的字节读成文本。",
+        "action": "阅读第二格的三个十六进制字节，按顺序用 ASCII 表换成字符。",
+        "observed": "屏幕显示 4D 45 4E，对应的三个字符依次是 M、E、N。两张题干截图分别裁自原窗口的端口与十六进制字节区域。"
+      }
+    ],
+    "evidence": "evidence/direct-lovely-board-ascii.png"
+  },
+  {
+    "tool": "Burp Suite",
+    "title": "在 Decoder 解出 Base64 文本并逐字节核对",
+    "fixture": "files/mentor-burp-base64.txt",
+    "provenance": "本轮界面实测",
+    "reviewed_on": "2026-11-24",
+    "steps": [
+      {
+        "purpose": "把样本文本放入 Decoder，先确认每个字符都录入正确。",
+        "action": "在 Burp Suite Professional 2023.5.1 的临时项目点击 Decoder，选上栏 Text，输入样本第一行 TUVOVE9SLU9L。",
+        "observed": "上栏显示 12 个字符，其中有两个数字 9。下栏此时显示相同的字符串。",
+        "evidence": "evidence/burp-pro-decoder-input.png"
+      },
+      {
+        "purpose": "指定输入采用的编码。",
+        "action": "展开上栏右侧的 Decode as…，找到 Base64。",
+        "observed": "菜单中可以看到 Base64，位于 HTML 和 ASCII hex 之间。",
+        "evidence": "evidence/burp-pro-decoder-formats.png"
+      },
+      {
+        "purpose": "从下栏读取解码后的文本。",
+        "action": "点击 Base64，观察下栏的 Text 视图。",
+        "observed": "上栏保留编码文本，下栏显示 MENTOR-OK。",
+        "evidence": "evidence/burp-pro-decoder-base64.png"
+      },
+      {
+        "purpose": "用十六进制核对输出字节，确认中间的连字符。",
+        "action": "点击下栏右侧的 Hex，沿第 0 行从左向右读。",
+        "observed": "九个字节依次是 4D 45 4E 54 4F 52 2D 4F 4B，第七个字节 2D 对应连字符。",
+        "evidence": "evidence/burp-pro-decoder-hex.png"
+      }
+    ],
+    "evidence": "evidence/burp-pro-decoder-hex.png"
   }
 ]

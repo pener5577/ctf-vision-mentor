@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "created": "2026-11-24T00:00:00Z",
+  "cells": [
+    {
+      "id": "mentor-port",
+      "question": "读取样本说明。UDP 目的端口为 4242。",
+      "code": "",
+      "collapsed": false
+    },
+    {
+      "id": "mentor-hex",
+      "question": "将十六进制 4D 45 4E 读成三个 ASCII 字符。",
+      "code": "",
+      "collapsed": false
+    }
+  ]
+}
