@@ -90,6 +90,7 @@ textarea::placeholder { color: #9aa69f; }
 .send-note { margin-top: 9px; }
 .error { margin-top: 14px; font-size: 14px; color: #ffc4aa; }
 .feedback-panel { display: flex; flex-direction: column; }
+.wp-notice { padding: 10px clamp(17px, 2.3vw, 30px); border-bottom: 1px solid var(--line); color: var(--muted); font-size: 13px; line-height: 1.6; }
 .coach-empty { margin: auto; padding: 40px 22px; max-width: 310px; text-align: center; }
 .chat-mark { display: inline-block; border: 1px solid #58665d; border-radius: 12px 12px 12px 2px; padding: 0 12px 4px; color: var(--accent); font: 28px/1.1 Georgia, serif; }
 .coach-empty h3 { margin: 16px 0 8px; font-size: 17px; }

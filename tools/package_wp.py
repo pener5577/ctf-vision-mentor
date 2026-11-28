@@ -76,32 +76,49 @@ def linked_files(entry):
     return included
 
 
-def package(entry, output):
+def package_manifest(entry, output=None):
+    """Return (source, archive name) pairs in portable archive order, without writing."""
     entry = entry.resolve(strict=True)
-    if entry.suffix.lower() not in (".md", ".markdown") or output.suffix.lower() != ".zip":
-        raise ValueError("请输入 Markdown 入口和 .zip 输出文件名")
+    if entry.suffix.lower() not in (".md", ".markdown"):
+        raise ValueError("请输入 Markdown 入口")
     sources = linked_files(entry)
-    if output.resolve() in {source.resolve() for source in sources}:
-        raise ValueError("输出文件也是 WP 引用的附件，请换一个输出文件名")
+    if output is not None:
+        if output.suffix.lower() != ".zip":
+            raise ValueError("请输入 .zip 输出文件名")
+        if output.resolve() in sources:
+            raise ValueError("输出文件也是 WP 引用的附件，请换一个输出文件名")
+    entries = [(source, source.relative_to(entry.parent).as_posix()) for source in sources]
+    return sorted(entries, key=lambda item: item[1])
+
+
+def package(entry, output):
+    entries = package_manifest(entry, output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=output.parent, delete=False) as handle:
         temporary = Path(handle.name)
     try:
         with ZipFile(temporary, "w", compression=ZIP_DEFLATED) as archive:
-            for source in sorted(sources):
-                archive.write(source, source.relative_to(entry.parent).as_posix())
+            for source, name in entries:
+                archive.write(source, name)
         os.replace(temporary, output)
     finally:
         temporary.unlink(missing_ok=True)
-    return len(sources)
+    return len(entries)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--list", action="store_true", help="只列出将打包的相对路径，不写入 ZIP")
     parser.add_argument("markdown", type=Path, help="WP 入口，例如 题目/WP.md")
-    parser.add_argument("output", type=Path, help="输出 ZIP 路径")
+    parser.add_argument("output", nargs="?", type=Path, help="输出 ZIP 路径（--list 时可省略）")
     args = parser.parse_args()
+    if not args.list and args.output is None:
+        parser.error("请指定输出 ZIP 路径，或用 --list 预览")
     try:
+        if args.list:
+            for _, name in package_manifest(args.markdown, args.output):
+                print(name)
+            return
         count = package(args.markdown, args.output)
     except (OSError, ValueError) as error:
         parser.exit(1, f"WP 打包失败：{error}\n")

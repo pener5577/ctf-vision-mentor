@@ -71,6 +71,10 @@
     </form>
     <section class="panel feedback-panel" aria-labelledby="feedback-title">
       <div class="panel-heading"><h2 id="feedback-title">导师反馈</h2><button class="text-button" id="export-wp" type="button" title="下载本次练习的截图、Markdown 和可打印网页" disabled>导出 WP</button><button class="text-button" id="reset" type="button" disabled>新建练习</button></div>
+      <div id="wp-notice" class="wp-notice" hidden>
+        <span id="wp-status" role="status"></span>
+        <button class="text-button" id="confirm-wp-saved" type="button" hidden>我已确认 ZIP 已保存</button>
+      </div>
       <div id="coach-empty" class="coach-empty">
         <span class="chat-mark" aria-hidden="true">···</span>
         <h3>等待第一轮指导</h3>

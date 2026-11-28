@@ -15,6 +15,10 @@ const submit = element('submit');
 const reset = element('reset');
 const exportWp = element('export-wp');
 const wpRounds = [];
+const confirmSaved = element('confirm-wp-saved');
+// A download request cannot tell us whether the user actually saved the ZIP.
+let offeredRounds = 0;
+let savedRounds = 0;
 const errorBox = element('error');
 const acceptedTypes = new Set(['image/png', 'image/jpeg', 'image/webp']);
 const maxImageBytes = 6 * 1024 * 1024;
@@ -41,6 +45,25 @@ function liveFrameReady() {
 function displayError(message = '') {
   errorBox.textContent = message;
   errorBox.hidden = !message;
+}
+
+function warnBeforeUnload(event) {
+  event.preventDefault();
+  event.returnValue = true;
+}
+
+function updateWpStatus() {
+  const total = wpRounds.length;
+  const pending = total - savedRounds;
+  const awaitingCheck = pending > 0 && offeredRounds === total;
+  element('wp-notice').hidden = !total;
+  confirmSaved.hidden = !awaitingCheck;
+  element('wp-status').textContent = !total ? '' : awaitingCheck
+    ? `已请求下载含 ${total} 轮记录的 ZIP。请在下载目录中确认文件已保存。`
+    : pending ? `有 ${pending} 轮记录尚未确认保存。离开前请导出 WP。`
+    : `你已确认保存全部 ${total} 轮记录。`;
+  if (pending) window.addEventListener('beforeunload', warnBeforeUnload);
+  else window.removeEventListener('beforeunload', warnBeforeUnload);
 }
 
 function updateControls() {
@@ -245,6 +268,7 @@ dropzone.addEventListener('drop', (event) => {
 
 function appendTurn(context, reply, image) {
   wpRounds.push({ context, reply, image });
+  updateWpStatus();
   turns += 1;
   const entry = document.createElement('article');
   entry.className = 'turn';
@@ -329,10 +353,17 @@ form.addEventListener('submit', async (event) => {
   }
 });
 
-function newExercise() {
+function newExercise(target = autoMode) {
   if (sending) return;
+  const pending = wpRounds.length - savedRounds;
+  const switchingMode = target !== autoMode;
+  const action = switchingMode ? '切换模式' : '新建练习';
+  if (pending && !window.confirm(`还有 ${pending} 轮记录尚未确认保存。${action}将清空当前练习。仍要继续吗？\n选择“取消”可返回导出 WP 或核对下载文件。`)) return;
+  autoMode = target;
   turns = 0;
   wpRounds.length = 0;
+  offeredRounds = savedRounds = 0;
+  updateWpStatus();
   history = [];
   question.value = '';
   tool.value = '';
@@ -341,26 +372,34 @@ function newExercise() {
   element('conversation').replaceChildren();
   element('conversation').hidden = true;
   element('coach-empty').hidden = false;
+  element('coach-empty').querySelector('p').textContent = autoMode
+    ? '选择练习图片后点击「下一步」，导师会在这里解释本次视图变化。'
+    : '导师会指出一个画面线索和一个手动步骤。操作完成后，点击「下一步」继续。';
   element('announcement').textContent = '新练习已开始。';
   (canShare && !autoMode ? chooseWindow : element('choose-image')).focus();
 }
 
 exportWp.addEventListener('click', () => {
+  if (sending || !wpRounds.length) return;
   try {
     downloadWriteUp(wpRounds);
+    offeredRounds = wpRounds.length;
+    updateWpStatus();
   } catch (error) {
     displayError(error.message);
   }
 });
-reset.addEventListener('click', newExercise);
+confirmSaved.addEventListener('click', () => {
+  if (!wpRounds.length || offeredRounds !== wpRounds.length) return;
+  savedRounds = offeredRounds;
+  updateWpStatus();
+  exportWp.focus();
+});
+reset.addEventListener('click', () => newExercise());
 for (const [button, target] of [[modeManual, false], [modeAuto, true]]) {
   button.addEventListener('click', () => {
     if (sending || autoMode === target) return;
-    autoMode = target;
-    newExercise();
-    element('coach-empty').querySelector('p').textContent = target
-      ? '选择练习图片后点击「下一步」，导师会在这里解释本次视图变化。'
-      : '导师会指出一个画面线索和一个手动步骤。操作完成后，点击「下一步」继续。';
+    newExercise(target);
   });
 }
 

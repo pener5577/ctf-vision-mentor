@@ -2,6 +2,7 @@
 
 (() => {
   const tool = document.getElementById('tool');
+  const library = document.getElementById('practice-library');
   const records = document.getElementById('practice-records');
 
   function textElement(tag, value) {
@@ -55,14 +56,19 @@
         tool.add(new Option(name, name), tool.querySelector('option:last-child'));
       }
     }
+    let renderedTool = null;
     function render() {
-      const matches = practices.filter(entry => !tool.value || entry.tool === tool.value);
+      const selected = tool.value;
+      if (!library.open || selected === renderedTool) return;
+      const matches = practices.filter(entry => !selected || entry.tool === selected);
       records.replaceChildren(...matches.map(card));
       if (!matches.length) {
-        records.textContent = tool.value ? '这个工具还没有实测记录。' : '目前还没有实测记录。';
+        records.textContent = selected ? '这个工具还没有实测记录。' : '目前还没有实测记录。';
       }
+      renderedTool = selected;
     }
     tool.addEventListener('change', render);
+    library.addEventListener('toggle', render);
     render();
   }
   load().catch(() => { records.textContent = '无法读取实测记录，请检查本地服务后重试。'; });
