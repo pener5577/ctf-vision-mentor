@@ -3,6 +3,7 @@
 const vscode = require('vscode');
 const { randomBytes } = require('crypto');
 const fs = require('fs/promises');
+const { panelHtml } = require('./lesson-panel');
 
 const fixture = Buffer.from('89504e470d0a1a0a0000000d4948445200000020000000100802000000', 'hex');
 const signature = Buffer.from('89504e470d0a1a0a', 'hex');
@@ -88,42 +89,6 @@ async function readPngHeader(uri) {
   return bytes;
 }
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
-
-function panelHtml(nonce) {
-  return `<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'nonce-${nonce}'; script-src 'nonce-${nonce}'">
-<style nonce="${nonce}">
-body{font:var(--vscode-font-size)/1.65 var(--vscode-font-family);color:var(--vscode-foreground);padding:14px 18px;max-width:670px;margin:auto}h1{font-size:1.4rem}h2{font-size:1.12rem;margin:.6em 0}p{margin:8px 0 14px}fieldset{margin:12px 0;padding:12px;border:1px solid var(--vscode-panel-border)}legend,small{color:var(--vscode-descriptionForeground)}pre{font-family:var(--vscode-editor-font-family);line-height:1.8;margin:0;white-space:pre-wrap}mark{background:var(--vscode-editor-findMatchHighlightBackground);color:var(--vscode-editor-foreground);outline:1px solid var(--vscode-focusBorder)}button{border:0;background:var(--vscode-button-background);color:var(--vscode-button-foreground);padding:6px 18px;cursor:pointer;font:inherit}button:disabled{opacity:.55;cursor:default}label{display:block;margin:12px 0}button:focus-visible,input:focus-visible{outline:2px solid var(--vscode-focusBorder)}#status{color:var(--vscode-descriptionForeground)}
-#conversation{max-height:42vh;overflow:auto;padding:0 10px;border-left:2px solid var(--vscode-panel-border)}#conversation p{margin:3px 0 12px}#conversation strong{font-size:.9em}
-</style></head><body>
-<h1>读取 PNG 文件头</h1><p>左侧是本次练习的 Python 文档。点一次「下一步」，看一处证据，写一行代码。</p>
-<fieldset><legend>样本前 29 字节 · 十六进制偏移</legend><pre id="bytes"></pre></fieldset>
-<small id="progress"></small><h2 id="title"></h2>
-<label><input id="ai" type="checkbox"> 使用编辑器 AI 讲解本步</label>
-<button id="next" disabled>下一步</button><p id="status" role="status" aria-live="polite"></p>
-<div id="conversation" role="log" aria-label="导师会话" aria-live="polite" tabindex="0"></div>
-<script nonce="${nonce}">
-const api=acquireVsCodeApi(), byId=id=>document.getElementById(id);
-byId('next').onclick=()=>{byId('next').disabled=true;api.postMessage({type:'next'});};
-byId('ai').onchange=()=>api.postMessage({type:'ai',value:byId('ai').checked});
-window.addEventListener('message',event=>{
- const s=event.data;
- for(const field of ['progress','title','status'])byId(field).textContent=s[field];
- const log=byId('conversation');
- const following=log.scrollHeight-log.scrollTop-log.clientHeight<12;
- for(const message of s.messages.slice(log.childElementCount)){
-   const entry=document.createElement('div'),label=document.createElement('strong'),text=document.createElement('p');
-   label.textContent=message.label;text.textContent=message.text;
-   entry.append(label,text);log.append(entry);
- }
- if(following)log.scrollTop=log.scrollHeight;
- byId('next').disabled=s.locked;byId('ai').checked=s.ai;byId('ai').disabled=s.busy||!s.aiAvailable;
- const pane=byId('bytes');pane.replaceChildren();
- s.bytes.forEach((b,i)=>{if(i%8===0)pane.append(document.createTextNode((i?String.fromCharCode(10):'')+i.toString(16).padStart(2,'0').toUpperCase()+'  '));
- const node=document.createElement(i>=s.range[0]&&i<s.range[1]?'mark':'span');node.textContent=b;pane.append(node,document.createTextNode(' '));});
-});api.postMessage({type:'ready'});
-</script></body></html>`;
-}
 
 function activate(context) {
   let current;

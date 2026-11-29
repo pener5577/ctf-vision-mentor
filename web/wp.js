@@ -62,8 +62,27 @@ function downloadWriteUp(rounds) {
   const encoding = html.createElement('meta');
   encoding.setAttribute('charset', 'utf-8');
   html.head.prepend(encoding);
+  const viewport = html.createElement('meta');
+  viewport.name = 'viewport';
+  viewport.content = 'width=device-width, initial-scale=1';
+  const policy = html.createElement('meta');
+  policy.httpEquiv = 'Content-Security-Policy';
+  policy.content = "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' file:; base-uri 'none'; form-action 'none'";
+  html.head.append(viewport, policy);
   const style = html.createElement('style');
-  style.textContent = 'body{max-width:880px;margin:2em auto;padding:0 1em;color:#183638;font:16px/1.65 system-ui,sans-serif}article{border-top:1px solid #baccc8;margin-top:1.5em}p{white-space:pre-wrap;overflow-wrap:anywhere}img{max-width:100%;height:auto}h2,h3{break-after:avoid}figure{margin:1em 0;break-inside:avoid}@media print{body{margin:0}img{max-height:65vh}button{display:none}}';
+  // Standalone: opening the extracted report needs no server, fonts, scripts or external CSS.
+  style.textContent = [
+    ':root{color-scheme:dark;--canvas:#10191f;--surface:#18262d;--well:#111d24;--edge:#34454e;--text:#eff4f1;--muted:#afc0c3;--aqua:#94ddcf}',
+    '*{box-sizing:border-box}body{margin:0;background:var(--canvas);color:var(--text);font:16px/1.65 system-ui,"Segoe UI","Microsoft YaHei UI",sans-serif}',
+    'main{max-width:58rem;margin:auto;padding:clamp(20px,4vw,56px) clamp(14px,3vw,32px)}',
+    'header{border-bottom:1px solid var(--edge);padding-bottom:1.1rem}.eyebrow,figcaption{font:600 .78rem/1.6 ui-monospace,Consolas,monospace;color:var(--aqua)}',
+    'h1,h2,h3,p,figure{margin:0}h1{font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.25;margin:.3rem 0 .55rem}h2{font-size:1.25rem}h3{font-size:1rem;color:var(--aqua);margin-top:1.2rem}',
+    'header>p:last-child,figcaption{color:var(--muted)}article{margin-top:1rem;border:1px solid var(--edge);border-radius:12px;background:var(--surface);padding:clamp(14px,2.6vw,28px)}',
+    'article>p{margin:.45rem 0;white-space:pre-wrap;overflow-wrap:anywhere}article>p:last-child{border-left:2px solid var(--aqua);padding-left:.75rem}',
+    'figure{margin-top:1rem;background:var(--well);border:1px solid var(--edge);border-radius:8px;padding:.65rem}img{display:block;max-width:100%;height:auto;margin:auto}figcaption{margin-top:.45rem}',
+    '@page{margin:16mm}@media print{:root{color-scheme:light;--canvas:#fff;--surface:#fff;--well:#fff;--edge:#b8c4c4;--text:#172326;--muted:#3d5355;--aqua:#205650}',
+    'main{max-width:none;padding:0}body{font-size:11pt}article{border:0;border-top:1px solid var(--edge);border-radius:0;padding:1rem 0 0}h1,h2,h3{break-after:avoid}figure{break-inside:avoid}img{max-height:60vh;object-fit:contain}p{orphans:3;widows:3}}'
+  ].join('\n');
   html.head.append(style);
   function add(parent, tag, text) {
     const item = html.createElement(tag);
@@ -76,8 +95,12 @@ function downloadWriteUp(rounds) {
       .replace(/\\/g, '\\\\').replace(/\[/g, '\\[').replace(/\]/g, '\\]');
     return safe.split(/\r?\n/).map(line => '> ' + line).join('\n');
   }
-  add(html.body, 'h1', 'CTF 解题 WP');
-  add(html.body, 'p', markdown[1]);
+  const main = add(html.body, 'main', '');
+  const header = add(main, 'header', '');
+  const eyebrow = add(header, 'p', 'CTF 视觉导师 · 练习记录 / ' + rounds.length + ' 轮');
+  eyebrow.className = 'eyebrow';
+  add(header, 'h1', 'CTF 解题 WP');
+  add(header, 'p', markdown[1]);
   for (const [index, round] of rounds.entries()) {
     let path = images.get(round.image);
     if (!path) {
@@ -89,13 +112,15 @@ function downloadWriteUp(rounds) {
       files.set(path, Uint8Array.from(atob(round.image.slice(match[0].length)), char => char.charCodeAt(0)));
     }
     const title = '第 ' + (index + 1) + ' 轮';
-    const article = add(html.body, 'article', '');
+    const article = add(main, 'article', '');
     add(article, 'h2', title);
     add(article, 'p', round.context);
     const img = html.createElement('img');
     img.src = path;
     img.alt = title + '送交导师的画面';
-    article.append(img);
+    const figure = add(article, 'figure', '');
+    figure.append(img);
+    add(figure, 'figcaption', title + ' · 本轮实际发送的截图');
     add(article, 'h3', '导师会话');
     add(article, 'p', round.reply);
     markdown.push('## ' + title, quote(round.context), '![' + img.alt + '](' + path + ')',

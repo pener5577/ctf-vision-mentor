@@ -4,7 +4,7 @@
 
 在已安装本技能的 Codex 对话里，说 **「手搓解题」** 或 **「指导解题」** 并附上题目、文件路径或截图。导师会先查本机工具入口和已有实测步骤，再说明这道题第一步用哪个工具、看哪里。[技能说明](SKILL.md) · [工具清单](TOOLS.md)
 
-**有题目，还是已有 WP？** 网页工作台的 **题目解题** 和 **WP 复现** 都可以从一段文字开始。即使 WP 只写了“从文件头读出宽高”，没有写用什么软件，工作台也可以把它转换成工具操作卡。转换在本机完成，不消耗模型 token。
+**有题目，还是已有 WP？** 工作台的 **题目解题** 和 **WP 复现** 都可以从一段文字开始。即使 WP 只写了“从文件头读出宽高”，没有写用什么软件，工作台也可以把它转换成工具操作卡。转换在本机完成，不消耗模型 token。
 
 ## 快速开始
 
@@ -12,16 +12,16 @@
 
 | 想怎么用 | 下载与启动 |
 | --- | --- |
-| **安装到电脑**（推荐） | 下载 [Windows 安装包（Setup.exe）](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.5.2/ctf-vision-mentor-v0.5.2-windows-x64-setup.exe)，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装，不需要管理员权限；可在 Windows 的「已安装的应用」中卸载。 |
-| **免安装或放到 U 盘** | 下载 [Windows 便携 ZIP](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.5.2/ctf-vision-mentor-v0.5.2-windows-x64-portable.zip)，先**全部解压**，再双击里面的 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
+| **安装到电脑**（推荐） | 从[发布页](https://github.com/pener5577/ctf-vision-mentor/releases)选择 **v0.7.0 或更新桌面版**的 Windows x64 Setup.exe，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装。 |
+| **免安装或放到 U 盘** | 在同一版本下载 Windows x64 portable.zip，先**全部解压**，再双击 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
 
-启动器会打开默认浏览器，只监听本机。浏览器没打开时，点启动器里的「打开工作台」，或复制它显示的地址。关闭浏览器不会停止服务；先在网页导出需要保留的笔记，再点启动器里的 **停止服务并退出**。若默认端口 8765 被占用，启动器会显示新的端口。
+双击 EXE 直接进入 **CTF 视觉导师 · 桌面工作台**，不打开默认浏览器。Windows 窗口内嵌 WebView2，只连接本次启动的回环服务；关闭窗口即停止服务。若系统缺少 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)，请安装微软的 Evergreen Runtime 后重试。旧版 v0.5.2 的 EXE 是浏览器启动器，不包含这个桌面窗口。
 
-第一次使用，点启动器里的 **打开示例文件夹**。在网页的「WP 复现」导入其中的 `reference.md`，再在第一张工具卡选同目录的 `mentor.png` 演示读取尺寸。**离线学习不用密钥、不耗模型 token**；主动发送截图给模型可能消耗较多 token，请按需使用。
+第一次使用，点 **工作区 → 打开示例文件夹**。在「WP 复现」导入其中的 `reference.md`，再在第一张卡选择同目录的 `mentor.png` 演示读取尺寸。**离线学习不用密钥、不耗模型 token**。菜单里的 **我的路径设置** 可登记个人目录；导出记录时使用系统保存对话框。
 
-![Windows 启动器：本机地址、打开工作台、停止服务并退出](docs/screenshots/windows-launcher.png)
+![Windows 便携版实际窗口，顶部是原生「工作区」菜单](docs/screenshots/windows-desktop-workbench.png)
 
-这个版本的启动器和安装程序**未做代码签名**。请从[官方发布页](https://github.com/pener5577/ctf-vision-mentor/releases/tag/v0.5.2)下载，使用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath '下载的文件名'` 与同页 `SHA256SUMS.txt` 比对；不需要关闭系统防护。
+安装程序**未做代码签名**。用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath '下载的文件名'` 与同一发行版的 `SHA256SUMS.txt` 比对。需要从源码构建 EXE 时见[Windows 构建说明](packaging/windows/README.md)。
 
 ### macOS、Linux 或从源码运行
 

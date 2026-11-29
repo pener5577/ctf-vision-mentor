@@ -24,6 +24,7 @@ import zipfile
 
 
 APP = "CTFVisionMentor.exe"
+DESKTOP_TITLE = "CTF 视觉导师 · 桌面工作台"
 REGKEY = (r"Software\Microsoft\Windows\CurrentVersion\Uninstall"
           r"\{28DBA33C-FA08-4449-ACFD-117D15EB5A50}_is1")
 SILENT = ["/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"]
@@ -64,7 +65,7 @@ def listeners(pid):
     raise RuntimeError("TCP listener table changed repeatedly")
 
 
-def tk_window(pid):
+def tk_window(pid, any_title=False):
     """Find only our PID's Tk top-level window; never send input to another app."""
     ui = ctypes.windll.user32
     found = []
@@ -79,12 +80,62 @@ def tk_window(pid):
             ui.GetClassNameW(handle, name, len(name))
             title = ctypes.create_unicode_buffer(128)
             ui.GetWindowTextW(handle, title, len(title))
-            if name.value == "TkTopLevel" and title.value == "CTF 视觉导师 · 启动器":
+            if name.value == "TkTopLevel" and (any_title or title.value == "CTF 视觉导师 · 启动器"):
                 found.append(handle)
         return True
 
     ui.EnumWindows(visit, 0)
     return found[0] if found else None
+
+
+def window_process(hwnd):
+    pid = wintypes.DWORD()
+    ctypes.windll.user32.GetWindowThreadProcessId(hwnd, ctypes.byref(pid))
+    return pid.value
+
+
+def process_image(pid):
+    """Query only a candidate window's owner; never match just a PID or title."""
+    kernel = ctypes.WinDLL("kernel32", use_last_error=True)
+    kernel.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
+    kernel.OpenProcess.restype = wintypes.HANDLE
+    kernel.QueryFullProcessImageNameW.argtypes = (wintypes.HANDLE, wintypes.DWORD,
+                                                  wintypes.LPWSTR, ctypes.POINTER(wintypes.DWORD))
+    kernel.CloseHandle.argtypes = (wintypes.HANDLE,)
+    handle = kernel.OpenProcess(0x1000, False, pid)  # PROCESS_QUERY_LIMITED_INFORMATION
+    if not handle:
+        return None
+    try:
+        buf = ctypes.create_unicode_buffer(32768)
+        n = wintypes.DWORD(len(buf))
+        if kernel.QueryFullProcessImageNameW(handle, 0, buf, ctypes.byref(n)):
+            return Path(buf.value).resolve()
+    finally:
+        kernel.CloseHandle(handle)
+    return None
+
+
+def desktop_window(host):
+    """Only accept a visible, ready WinForms window from this unique test bundle.
+
+    The desktop host switches from the loading title to DESKTOP_TITLE after
+    successful NavigationCompleted; a process/window alone is not readiness.
+    """
+    ui = ctypes.WinDLL("user32", use_last_error=True)
+    find = ui.FindWindowExW
+    find.argtypes = (wintypes.HWND, wintypes.HWND, wintypes.LPCWSTR, wintypes.LPCWSTR)
+    find.restype = wintypes.HWND
+    hwnd = None
+    while True:
+        value = find(None, hwnd, None, DESKTOP_TITLE)
+        if not value:
+            return None
+        hwnd = wintypes.HWND(value)
+        name = ctypes.create_unicode_buffer(256)
+        ui.GetClassNameW(hwnd, name, len(name))
+        if (ui.IsWindowVisible(hwnd) and name.value.startswith("WindowsForms")
+                and process_image(window_process(hwnd)) == host):
+            return hwnd
 
 
 def request(port, route, payload=None):
@@ -100,7 +151,7 @@ def request(port, route, payload=None):
         conn.close()
 
 
-def save_client_png(pid, hwnd, dest):
+def save_client_png(pid, hwnd, dest, desktop_host=None):
     # Optional maintainer-only dependencies. PrintWindow asks the owned window
     # to render to a memory DC; never copy pixels from the desktop or its region.
     from PIL import Image
@@ -113,7 +164,8 @@ def save_client_png(pid, hwnd, dest):
         return f
     owner = wintypes.DWORD()
     ui.GetWindowThreadProcessId(hwnd, ctypes.byref(owner))
-    check(owner.value == pid and tk_window(pid).value == hwnd.value, "Not this launcher's Tk window")
+    expected = desktop_window(desktop_host) if desktop_host else tk_window(pid)
+    check(owner.value == pid and expected and expected.value == hwnd.value, "Not this test's window")
     rect = wintypes.RECT()
     check(ui.GetClientRect(hwnd, ctypes.byref(rect)), "Cannot read window client area")
     width, height = rect.right, rect.bottom
@@ -140,9 +192,15 @@ def save_client_png(pid, hwnd, dest):
                    ctypes.c_void_p, ctypes.c_void_p, wintypes.UINT)
         check(read(dc, bmp, 0, height, pixels, header, 0) == height, "Incomplete client bitmap")
         frame = Image.frombytes("RGB", (width, height), pixels.raw, "raw", "BGRX", 0, 1)
-        check(any(hi - lo > 96 for lo, hi in frame.getextrema()), "Blank client area")
+        # A painted menu above a blank accelerated renderer is not a desktop screenshot.
+        contents = frame.crop((0, height // 5, width, height)) if desktop_host else frame
+        if not any(hi - lo > 96 for lo, hi in contents.getextrema()):
+            if desktop_host:
+                return False  # Asynchronous WebView2 first paint; allow bounded retries.
+            raise RuntimeError("Blank client area")
         frame.save(dest, format="PNG")
-        print(f"Own Tk client area: {width} x {height} -> {dest}")
+        print(f"Own client area: {width} x {height} -> {dest}")
+        return True
     finally:
         if bmp:
             api(gdi, "DeleteObject", wintypes.BOOL, handle)(bmp)
@@ -151,13 +209,15 @@ def save_client_png(pid, hwnd, dest):
         api(ui, "ReleaseDC", ctypes.c_int, handle, handle)(hwnd, dc)
 
 
-def launch(exe, cwd, screenshot=None):
+def launch(exe, cwd, screenshot=None, *, desktop=False):
     # The actual app gets neither dev-tool PATH/PYTHONPATH nor any real model keys.
     system = Path(os.environ["SystemRoot"])
     env = {k: os.environ[k] for k in ("SystemRoot", "WINDIR", "TEMP", "TMP", "USERPROFILE",
            "LOCALAPPDATA", "APPDATA", "USERDOMAIN", "USERNAME", "COMSPEC") if k in os.environ}
     env["PATH"] = str(system / "System32")
-    proc = subprocess.Popen([str(exe), "--no-browser", "--port", "0"], cwd=cwd, env=env)
+    host = (exe.parent / "_internal" / "desktop" / "MentorWindow.exe").resolve(strict=True) if desktop else None
+    proc = subprocess.Popen([str(exe), *([] if desktop else ["--no-browser"]), "--port", "0"], cwd=cwd, env=env)
+    hwnd = None
     try:
         def endpoint():
             check(proc.poll() is None, f"Launcher exited early: {proc.returncode}")
@@ -168,7 +228,14 @@ def launch(exe, cwd, screenshot=None):
                 return endpoints[0][1]
 
         port = wait_for(endpoint, "Launcher did not bind an ephemeral port")
-        hwnd = wait_for(lambda: tk_window(proc.pid), "Tk launcher window not found")
+        def window():
+            check(proc.poll() is None, f"Launcher exited early: {proc.returncode}")
+            if desktop:
+                check(not tk_window(proc.pid, any_title=True), "Default mode displayed a Tk launcher")
+                return desktop_window(host)
+            return tk_window(proc.pid)
+
+        hwnd = wait_for(window, "Expected application window did not become ready", timeout=50)
         check(b'plan-build' in request(port, "/"), "Workbench HTML missing")
         check(json.loads(request(port, "/api/status"))["configured"] is False,
               "Unexpected preconfigured API credentials")
@@ -179,14 +246,31 @@ def launch(exe, cwd, screenshot=None):
         plan = json.loads(request(port, "/api/plan", {"mode": "challenge", "text": "读取 PNG 宽度"}))
         check(plan["steps"][0]["demo"] == "png_dimensions", "Local planner not working")
         if screenshot:
-            save_client_png(proc.pid, hwnd, screenshot)
+            wait_for(lambda: save_client_png(window_process(hwnd), hwnd, screenshot, host),
+                     "Blank client area after waiting for completed paint", timeout=8)
+        current = window()
+        check(current and current.value == hwnd.value, "Application window changed during test")
         check(ctypes.windll.user32.PostMessageW(hwnd, 0x10, 0, 0), "Cannot send WM_CLOSE")
         check(proc.wait(timeout=10) == 0, "Window close failed")
         with socket.socket() as probe:
             probe.settimeout(2)
             check(probe.connect_ex(("127.0.0.1", port)) != 0, "Listener still reachable")
-        print(f"{exe.name}: localhost:{port}, HTTP/UI/assets/planner OK, WM_CLOSE released port.")
+        mode = "WinForms desktop (default)" if desktop else "Tk service panel (--no-browser)"
+        if desktop:
+            check(not desktop_window(host), "The desktop window survived the launcher")
+        print(f"{exe.name}: {mode}, localhost:{port}, HTTP/UI/assets/planner OK, WM_CLOSE released port.")
     finally:
+        if proc.poll() is None:
+            # A failed check may leave the separate native host alive. Only tell
+            # this run's verified window to close; never match a generic title.
+            if desktop:
+                owned = desktop_window(host)
+                if owned:
+                    ctypes.windll.user32.PostMessageW(owned, 0x10, 0, 0)
+                    try:
+                        proc.wait(timeout=5)
+                    except subprocess.TimeoutExpired:
+                        pass
         if proc.poll() is None:
             proc.kill()  # Only this test's launcher, and only after a failed check.
             proc.wait(timeout=10)
@@ -249,6 +333,7 @@ def install(setup, parent):
         check((menu / "CTF Vision Mentor.lnk").is_file(), "Start menu shortcut missing")
         with note.open("xb") as out:
             out.write(note_bytes)
+        launch(target / APP, parent, desktop=True)
         launch(target / APP, parent)
     finally:
         # Never read an executable path from the registry or uninstall another copy.
@@ -270,12 +355,16 @@ def main():
     parser.add_argument("--installer", type=Path)
     parser.add_argument("--screenshot", type=Path, metavar="PNG",
                         help="Save only the portable launcher's Tk client (optional Pillow required)")
+    parser.add_argument("--desktop-screenshot", type=Path, metavar="PNG",
+                        help="Save only the portable WinForms/WebView2 client (optional Pillow required)")
     parser.add_argument("--require-standard-user", action="store_true")
     args = parser.parse_args()
     if os.name != "nt" or not (args.portable or args.installer):
         parser.error("Supply a trusted --portable ZIP and/or --installer EXE on Windows")
     if args.screenshot and (not args.portable or args.screenshot.suffix.lower() != ".png"):
         parser.error("--screenshot requires --portable and a PNG output path")
+    if args.desktop_screenshot and (not args.portable or args.desktop_screenshot.suffix.lower() != ".png"):
+        parser.error("--desktop-screenshot requires --portable and a PNG output path")
     if ctypes.windll.shell32.IsUserAnAdmin():
         if args.require_standard_user:
             parser.error("Not a standard-user session")
@@ -286,7 +375,9 @@ def main():
     work = Path(tempfile.mkdtemp(prefix="ctf-vision-smoke-", dir=temp)).resolve()
     try:
         if args.portable:
-            launch(unpack_portable(args.portable.resolve(strict=True), work), work,
+            exe = unpack_portable(args.portable.resolve(strict=True), work)
+            launch(exe, work, args.desktop_screenshot.resolve() if args.desktop_screenshot else None, desktop=True)
+            launch(exe, work,
                    args.screenshot.resolve() if args.screenshot else None)
         if args.installer:
             install(args.installer.resolve(strict=True), work)

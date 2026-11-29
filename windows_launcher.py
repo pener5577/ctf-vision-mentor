@@ -6,7 +6,9 @@ from http.client import HTTPConnection
 import json
 import os
 from pathlib import Path
+from queue import Empty, Queue
 import socket
+import subprocess
 import sys
 import threading
 
@@ -14,6 +16,7 @@ import mentor
 
 
 TITLE = "CTF 视觉导师 · 启动器"
+DESKTOP_TITLE = "CTF 视觉导师 · 桌面工作台"
 DEFAULT_PORT = 8765
 
 
@@ -108,24 +111,27 @@ def open_examples():
 
 def launcher_view(root, server, port):
     from tkinter import StringVar, ttk
+    from path_settings_gui import PathSettingsDialog, open_practice_folder
+    from tools.mentor_tk_theme import apply_theme
 
     url = f"http://{mentor.HOST}:{server.server_port}/"
     root.title(TITLE)
+    apply_theme(root)
     root.resizable(True, False)
     panel = ttk.Frame(root, padding=(24, 18))
-    panel.pack(fill="both", expand=True)
-    ttk.Label(panel, text="CTF 视觉导师", font=("Microsoft YaHei UI", 17, "bold")).pack(anchor="w")
+    panel.pack(fill="both", expand=True, padx=10, pady=10)
+    ttk.Label(panel, text="CTF 视觉导师", style="Brand.TLabel", font=("Microsoft YaHei UI", 17, "bold")).pack(anchor="w")
     ttk.Label(panel, text="本机工作台已启动。请在浏览器内学习，并保留此启动器窗口。").pack(anchor="w", pady=(8, 2))
     if port and server.server_port != port:
-        ttk.Label(panel, text=f"端口 {port} 不可用，已改用下面的本机地址。").pack(anchor="w")
+        ttk.Label(panel, text=f"端口 {port} 不可用，已改用下面的本机地址。", style="Notice.TLabel").pack(anchor="w")
     address = ttk.Entry(panel, width=46, state="readonly")
     # Keep the variable alive; Tcl does not own the Python wrapper.
     address.variable = StringVar(root, url)
     address.configure(textvariable=address.variable)
     address.pack(fill="x", pady=(6, 8))
-    ttk.Label(panel, text="初次使用？打开示例文件夹，再到网页选择题面或 WP。").pack(anchor="w", pady=(0, 4))
+    ttk.Label(panel, text="初次使用？打开示例文件夹，再到网页选择题面或 WP。", style="Hint.TLabel").pack(anchor="w", pady=(0, 4))
     status = StringVar(root, "退出会停止服务。请先在网页中导出需要保留的记录。")
-    ttk.Label(panel, textvariable=status, wraplength=420).pack(anchor="w")
+    ttk.Label(panel, textvariable=status, style="Hint.TLabel", wraplength=420).pack(anchor="w")
     actions = ttk.Frame(panel)
     actions.pack(fill="x", pady=(14, 0))
 
@@ -135,11 +141,91 @@ def launcher_view(root, server, port):
         except OSError:
             status.set("未能打开默认浏览器；请复制上面的地址，在浏览器中打开。")
 
-    ttk.Button(actions, text="打开工作台", command=open_browser).pack(side="left")
+    ttk.Button(actions, text="打开工作台", style="Primary.TButton", command=open_browser).pack(side="left")
     ttk.Button(actions, text="打开示例文件夹", command=lambda: status.set(open_examples())).pack(side="left", padx=(6, 12))
     ttk.Button(actions, text="停止服务并退出", command=root.quit).pack(side="right")
+    personal = ttk.Frame(panel)
+    personal.pack(fill="x", pady=(8, 0))
+    ttk.Button(personal, text="我的路径设置", command=lambda: PathSettingsDialog(root, status.set)).pack(side="left")
+    ttk.Button(personal, text="打开个人练习目录", command=lambda: status.set(open_practice_folder())).pack(side="left", padx=6)
     root.protocol("WM_DELETE_WINDOW", root.quit)
     return open_browser
+
+
+def desktop_host():
+    # Never resolve a GUI executable from PATH or the user's current directory.
+    if getattr(sys, "frozen", False):
+        base = Path(sys.executable).resolve().parent / "_internal" / "desktop"
+    else:
+        base = Path(__file__).resolve().parent / "build" / "desktop-host"
+    host = base / "MentorWindow.exe"
+    if not host.is_file():
+        raise FileNotFoundError("桌面窗口组件缺失。源码版请先构建 desktop_host_build.py。")
+    return host
+
+
+def desktop_view(root, server, self_test=False):
+    from path_settings_gui import PathSettingsDialog, open_practice_folder
+    from tkinter import messagebox
+
+    args = [str(desktop_host()), f"http://{mentor.HOST}:{server.server_port}/"]
+    # Only the Python backend needs model service credentials; don't pass them to the renderer.
+    keep = ("SYSTEMROOT", "WINDIR", "COMSPEC", "TEMP", "TMP", "APPDATA", "LOCALAPPDATA",
+            "USERPROFILE", "PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMW6432", "SYSTEMDRIVE",
+            "USERNAME", "USERDOMAIN", "HOMEDRIVE", "HOMEPATH", "PROCESSOR_ARCHITECTURE")
+    env = {k: v for k, v in os.environ.items() if k.upper() in keep}
+    env["PATH"] = str(Path(os.environ["SystemRoot"]) / "System32")
+    options = dict(cwd=Path(args[0]).parent, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                   stderr=subprocess.DEVNULL, creationflags=subprocess.CREATE_NO_WINDOW)
+    if self_test:
+        result = subprocess.run([*args, "--self-test"], timeout=50, **options)
+        if result.returncode or b"WEBVIEW2_OK" not in result.stdout.splitlines():
+            raise RuntimeError("桌面渲染自检失败。")
+        return
+
+    # Only fixed menu events cross this pipe. The page has no Python/OS/JS bridge.
+    events = Queue()
+    dialog = None
+    with subprocess.Popen(args, **options) as child:
+        def read_menu():
+            for line in child.stdout:
+                item = line.strip()
+                if item in (b"SETTINGS", b"EXAMPLES", b"PRACTICE"):
+                    events.put(item)
+
+        def pump():
+            nonlocal dialog
+            if child.poll() is not None:
+                root.quit()
+                return
+            try:
+                while True:
+                    item = events.get_nowait()
+                    if item == b"EXAMPLES":
+                        result = open_examples()
+                        if result.startswith("未能"):
+                            messagebox.showerror(DESKTOP_TITLE, result, parent=root)
+                    elif item == b"PRACTICE":
+                        result = open_practice_folder()
+                        if not result.startswith("已打开"):
+                            messagebox.showinfo(DESKTOP_TITLE, result, parent=root)
+                    elif dialog is None or not dialog.win.winfo_exists():
+                        dialog = PathSettingsDialog(root)
+                    else:
+                        dialog.win.lift()
+            except Empty:
+                pass
+            root.after(100, pump)
+        threading.Thread(target=read_menu, name="mentor-window-menu", daemon=True).start()
+        root.after(0, pump)
+        try:
+            root.mainloop()
+        finally:
+            if child.poll() is None:
+                child.terminate()
+                child.wait(timeout=10)
+        if child.returncode:
+            raise RuntimeError("WebView2 桌面窗口未能正常启动或已异常退出。")
 
 
 def main(argv=None):
@@ -150,7 +236,7 @@ def main(argv=None):
             setattr(sys, stream, open(os.devnull, "w", encoding="utf-8"))
     parser = argparse.ArgumentParser(description=TITLE)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT, help="本机首选端口（0 表示系统分配）")
-    parser.add_argument("--no-browser", action="store_true", help="启动后不自动打开浏览器")
+    parser.add_argument("--no-browser", action="store_true", help="兼容模式：只显示旧版服务控制面板")
     parser.add_argument("--self-test", action="store_true", help="运行离线自检并退出")
     args = parser.parse_args(argv)
     root = None
@@ -161,21 +247,22 @@ def main(argv=None):
         if not 0 <= args.port <= 65535:
             raise ValueError("端口必须在 0 到 65535 之间。")
         with running_service(0 if args.self_test else args.port) as server:
-            open_browser = launcher_view(root, server, args.port)
             if args.self_test:
-                root.update_idletasks()  # Exercises Tk/ttk resources in the distribution.
                 example_folder()  # Verify distribution layout without displaying a file manager.
                 check_workbench(server.server_port)
-            else:
+                desktop_view(root, server, self_test=True)
+            elif args.no_browser:
+                launcher_view(root, server, args.port)
                 root.deiconify()
-                if not args.no_browser:
-                    root.after_idle(open_browser)
                 root.mainloop()
+            else:
+                desktop_view(root, server)
         return 0
     except Exception as exc:
         # Do not show environment values or user data in a failure dialog.
-        message = ("工作台未能启动。请确认已完整解压或重新安装，"
-                   "并检查模型环境变量与本机监听权限。")
+        message = ("桌面工作台未能启动。请确认已完整解压或重新安装，"
+                   "并已安装 Microsoft Edge WebView2 Runtime。源码运行请先构建桌面窗口组件。"
+                   "如仍失败，请检查模型环境变量与本机监听权限。不会自动打开浏览器。")
         if args.self_test:
             print(f"{message} ({type(exc).__name__})", file=sys.stderr)
         elif root is not None:

@@ -31,7 +31,7 @@ def compiler(path):
     for candidate in candidates:
         if candidate and Path(candidate).is_file():
             return Path(candidate).resolve()
-    raise SystemExit("Inno Setup 6.3+ not found. Specify -IsccPath with the ISCC.exe path.")
+    raise SystemExit("Inno Setup 6.7.4+ not found. Specify -IsccPath with the ISCC.exe path.")
 
 
 def add(source, dest):
@@ -51,7 +51,7 @@ def stage_data(bundle, iscc):
     if not records or not assets:
         raise RuntimeError("Empty practice catalog")
     appdata = bundle / "_internal"
-    files = ["SKILL.md", "web/index.html", "web/style.css", "web/app.js", "web/inspector.js",
+    files = ["SKILL.md", "web/index.html", "web/style.css", "web/mentor-mark.png", "web/app.js", "web/inspector.js",
              "web/plan-demo.js", "web/plan.js", "web/practice.js", "web/wp.js",
              "web/practice/verified.json", "pi-bridge/bridge.mjs", "pi-bridge/package.json",
              "pi-bridge/package-lock.json"]
@@ -87,7 +87,7 @@ def stage_data(bundle, iscc):
 
 def version_resource(version):
     tup = (*map(int, version.split(".")), 0)
-    fields = {"FileDescription": "CTF Vision Mentor launcher", "FileVersion": version,
+    fields = {"FileDescription": "CTF Vision Mentor desktop workbench", "FileVersion": version,
               "InternalName": APP, "OriginalFilename": APP + ".exe",
               "ProductName": "CTF Vision Mentor", "ProductVersion": version}
     entries = ",".join(f"StringStruct({k!r},{v!r})" for k, v in fields.items())
@@ -140,7 +140,7 @@ def build(opts):
         env = os.environ.copy()
         env["PYINSTALLER_CONFIG_DIR"] = str(stage / "pyi-cache")
         subprocess.run([sys.executable, "-m", "PyInstaller", "--onedir", "--windowed",
-                        "--noupx", "--name", APP, "--version-file", str(info),
+                        "--noupx", "--name", APP, "--version-file", str(info), "--icon", str(HERE / "art/mentor.ico"),
                         "--workpath", str(stage / "work"), "--distpath", str(stage / "dist"),
                         "--specpath", str(stage), str(ROOT / "windows_launcher.py")],
                        cwd=ROOT, env=env, check=True)
@@ -148,6 +148,8 @@ def build(opts):
         launcher = bundle / f"{APP}.exe"
         check_gui_x64(launcher)
         stage_data(bundle, iscc)
+        from desktop_host_build import build_host
+        build_host(bundle / "_internal" / "desktop")
         # A random cwd exercises resource discovery independent of shortcuts. No model call.
         probe_env = {k: v for k, v in os.environ.items() if not k.upper().startswith("MENTOR_")}
         subprocess.run([str(launcher), "--self-test"], cwd=stage, env=probe_env,

@@ -2,9 +2,10 @@ CTF 视觉导师 · Windows x64
 
 1. 便携版请先完全解压 ZIP，保留整个 CTFVisionMentor 文件夹。双击 CTFVisionMentor.exe。
    安装版也可以从开始菜单打开。两者都无需预装 Python。
-2. 启动器会在默认浏览器打开本机工作台；退出启动器可停止本机服务。
-   如有笔记或练习截图，请先在网页导出记录。
-3. 初次练习：在启动器点「打开示例文件夹」。在网页的「WP 复现」选其中的 reference.md
+2. EXE 直接显示桌面工作台，无需打开浏览器或复制地址。工作台使用 Microsoft Edge
+   WebView2 Runtime；若系统缺少它，请从微软官网安装后重试。关窗即停止本机服务。
+   如有笔记或练习截图，请先导出记录。
+3. 初次练习：在窗口菜单「工作区 → 打开示例文件夹」。在「WP 复现」选其中的 reference.md
    生成步骤，PNG 演示使用同目录的 mentor.png；也可以在「题目解题」选择 challenge.txt。
 4. 想下次继续？离开前点「备份本入口笔记（JSON）」并确认文件已下载。下次选同一入口，
    在「从备份继续」选 JSON 后点「恢复此入口的笔记」。Markdown 报告用于阅读，不用于恢复。
@@ -22,4 +23,4 @@ OpenAI 兼容 API 无需其他软件；如需原生 Pi profile，需另备 Node.
 安装器只卸载安装时写入的文件，不会删除你导出的记录或后来下载的可选依赖。
 
 项目说明：https://github.com/pener5577/ctf-vision-mentor
-第三方运行时许可见 licenses 文件夹。
+第三方运行时许可见 licenses 及 _internal/desktop/licenses 文件夹。

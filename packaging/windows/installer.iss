@@ -1,4 +1,4 @@
-; Inno Setup 6.3+ / Windows x64. Built by build.ps1; no runtime downloads.
+; Inno Setup 6.7.4+ / Windows x64. Built by build.ps1; no runtime downloads.
 #ifndef AppVersion
   #error Supply AppVersion with build.ps1.
 #endif
@@ -21,13 +21,20 @@ AppSupportURL=https://github.com/pener5577/ctf-vision-mentor/issues
 VersionInfoVersion={#AppVersion}.0
 VersionInfoDescription=CTF Vision Mentor Setup
 DefaultDirName={localappdata}\Programs\CTF Vision Mentor
+DisableDirPage=no
+UsePreviousAppDir=yes
 DefaultGroupName={#AppName}
 AllowNoIcons=yes
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
-WizardStyle=modern
+WizardStyle=modern dynamic
+SetupIconFile=art\mentor.ico
+WizardSmallImageFile=art\wizard-small.png
+WizardSmallImageFileDynamicDark=art\wizard-small.png
+WizardImageFile=art\wizard.png
+WizardImageFileDynamicDark=art\wizard.png
 OutputDir={#ArtifactsDir}
 OutputBaseFilename=ctf-vision-mentor-v{#AppVersion}-windows-x64-setup
 Compression=lzma2
