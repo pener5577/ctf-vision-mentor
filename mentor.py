@@ -205,7 +205,8 @@ def profile_issue(profile):
     if not profile["model"].strip():
         return "未配置该 profile 的模型。"
     if profile["transport"] == "pi" and not pi_ready():
-        return "Pi 依赖未安装；请运行 npm ci --prefix pi-bridge --ignore-scripts。"
+        prefix = r".\_internal\pi-bridge" if getattr(sys, "frozen", False) else "pi-bridge"
+        return f"Pi 需要 Node.js 22.19.0+；请在程序目录运行 npm ci --prefix {prefix} --ignore-scripts。"
     try:
         if profile["transport"] == "compatible":
             endpoint_url(profile["base_url"])
@@ -411,7 +412,8 @@ def coach_pi(messages, config, actions=None):
     try:
         proc = subprocess.Popen(["node", str(bridge)], stdin=subprocess.PIPE,
                                 stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
-                                cwd=str(ROOT), env=child_env, shell=False)
+                                cwd=str(ROOT), env=child_env, shell=False,
+                                creationflags=(subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0))
         raw, _ = proc.communicate(json.dumps(payload).encode("utf-8"), timeout=80)
     except (OSError, subprocess.TimeoutExpired) as exc:
         if proc is not None:
@@ -665,29 +667,28 @@ def load_practices(directory):
     return records, assets
 
 
-def main():
-    parser = argparse.ArgumentParser(description="启动 CTF 视觉导师本地页面")
-    parser.add_argument("--port", type=int, default=8765, help="本地端口（默认 8765）")
-    args = parser.parse_args()
+def create_server(port, *, server_factory=ThreadingHTTPServer, require_assets=False):
+    """Configure and bind the same loopback service for CLI and desktop callers."""
+    raw_profiles = os.environ.get("MENTOR_PROFILES", "").strip()
+    api_url = endpoint_url() if not raw_profiles else ""
+    profiles = parse_profiles(raw_profiles or None)
+    default_profile = os.environ.get("MENTOR_DEFAULT_PROFILE", "").strip()
+    if default_profile and default_profile not in profiles:
+        raise ValueError("MENTOR_DEFAULT_PROFILE 不在 MENTOR_PROFILES 中。")
+    instructions = (ROOT / "SKILL.md").read_text(encoding="utf-8-sig")
+    guide = ROOT / "references" / "tool-guide.md"
+    if guide.is_file():
+        instructions += "\n\n" + guide.read_text(encoding="utf-8-sig")
     try:
-        raw_profiles = os.environ.get("MENTOR_PROFILES", "").strip()
-        api_url = endpoint_url() if not raw_profiles else ""
-        profiles = parse_profiles(raw_profiles or None)
-        default_profile = os.environ.get("MENTOR_DEFAULT_PROFILE", "").strip()
-        if default_profile and default_profile not in profiles:
-            raise ValueError("MENTOR_DEFAULT_PROFILE 不在 MENTOR_PROFILES 中。")
-        instructions = (ROOT / "SKILL.md").read_text(encoding="utf-8-sig")
-        guide = ROOT / "references" / "tool-guide.md"
-        if guide.is_file():
-            instructions += "\n\n" + guide.read_text(encoding="utf-8-sig")
-        try:
-            practices, assets = load_practices(WEB / "practice")
-        except (OSError, ValueError) as exc:
-            print(f"实测记录未载入：{exc}", file=sys.stderr)
-            practices, assets = None, {}
-        server = ThreadingHTTPServer((HOST, args.port), MentorHandler)
-    except (OSError, ValueError, OverflowError) as exc:
-        parser.exit(1, f"启动失败：{exc}\n")
+        practices, assets = load_practices(WEB / "practice")
+        if require_assets and (not practices or not (WEB / "index.html").is_file()):
+            raise ValueError("工作台页面或练习库不完整，请重新解压或安装。")
+    except (OSError, ValueError) as exc:
+        if require_assets:
+            raise
+        print(f"实测记录未载入：{exc}", file=sys.stderr)
+        practices, assets = None, {}
+    server = server_factory((HOST, port), MentorHandler)
     server.instructions = instructions
     server.practices = practices
     server.practice_assets = assets
@@ -695,6 +696,17 @@ def main():
     server.default_profile = default_profile
     server.model_config = (api_url, os.environ.get("MENTOR_API_KEY", "").strip(),
                            os.environ.get("MENTOR_MODEL", "").strip())
+    return server
+
+
+def main():
+    parser = argparse.ArgumentParser(description="启动 CTF 视觉导师本地页面")
+    parser.add_argument("--port", type=int, default=8765, help="本地端口（默认 8765）")
+    args = parser.parse_args()
+    try:
+        server = create_server(args.port)
+    except (OSError, ValueError, OverflowError) as exc:
+        parser.exit(1, f"启动失败：{exc}\n")
     with server:
         print(f"CTF 视觉导师已启动：http://{HOST}:{server.server_port}  （Ctrl+C 结束）", flush=True)
         try:

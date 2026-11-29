@@ -8,7 +8,24 @@
 
 ## 快速开始
 
-在 [最新发布页](https://github.com/pener5577/ctf-vision-mentor/releases/latest) 下载 `ctf-vision-mentor-v*.zip` 并解压，或用 Git 克隆本仓库。进入能看到 `mentor.py` 的目录，在终端使用 Python 3.9 或更高版本启动网页。浏览练习只需 Python 标准库，不用安装 Node.js 或配置模型。
+### Windows 10/11 x64：不用安装 Python
+
+| 想怎么用 | 下载与启动 |
+| --- | --- |
+| **安装到电脑**（推荐） | 下载 [Windows 安装包（Setup.exe）](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.5.1/ctf-vision-mentor-v0.5.1-windows-x64-setup.exe)，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装，不需要管理员权限；可在 Windows 的「已安装的应用」中卸载。 |
+| **免安装或放到 U 盘** | 下载 [Windows 便携 ZIP](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.5.1/ctf-vision-mentor-v0.5.1-windows-x64-portable.zip)，先**全部解压**，再双击里面的 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
+
+启动器会打开默认浏览器，只监听本机。浏览器没打开时，点启动器里的「打开工作台」，或复制它显示的地址。关闭浏览器不会停止服务；先在网页导出需要保留的笔记，再点启动器里的 **停止服务并退出**。若默认端口 8765 被占用，启动器会显示新的端口。
+
+第一次使用可以打开程序目录中的 `examples`：在「WP 复现」导入 `reference.md`，再在第一张工具卡选 `mentor.png` 演示读取尺寸。**离线学习不用密钥、不耗模型 token**；主动发送截图给模型可能消耗较多 token，请按需使用。
+
+![Windows 启动器：本机地址、打开工作台、停止服务并退出](docs/screenshots/windows-launcher.png)
+
+这个版本的启动器和安装程序**未做代码签名**。请从[官方发布页](https://github.com/pener5577/ctf-vision-mentor/releases/tag/v0.5.1)下载，使用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath '下载的文件名'` 与同页 `SHA256SUMS.txt` 比对；不需要关闭系统防护。
+
+### macOS、Linux 或从源码运行
+
+在[最新发布页](https://github.com/pener5577/ctf-vision-mentor/releases/latest)下载源码包（不是 Windows 便携 ZIP）并解压，或用 Git 克隆本仓库。进入能看到 `mentor.py` 的目录，在终端使用 Python 3.9 或更高版本启动网页。浏览练习只需 Python 标准库，不用安装 Node.js 或配置模型。
 
 ```powershell
 py -3 mentor.py
@@ -55,6 +72,8 @@ py -3 mentor.py
 ```
 
 需要 Node.js **22.19.0 或更高版本**。示例模型仅代表 Pi 目录中支持图像的模型，不代表你的账号拥有权限或额度；未配置依赖的 profile 会显示为不可用，不会自动改投另一个服务商。Pi 桥只完成一次视觉问答，不注册工具、不运行 Pi Agent、不保存会话，也不跟随 API 重定向。
+
+使用 Windows EXE 时，OpenAI 兼容接口仍无需 Node；只有选择原生 Pi 接口，才要在启动器所在目录运行 `npm ci --prefix .\_internal\pi-bridge --ignore-scripts`。在已配置模型环境变量的 PowerShell 中运行 `.\CTFVisionMentor.exe`，启动器才会继承本次会话的配置。
 
 本工作台借鉴了 [ZeroA](https://github.com/huihuilikaile/ZeroA) 的分区式工作台和模型设置思路；没有复制其 GPL-3.0 源码。实际模型抽象使用 MIT 许可的 [Pi AI](https://github.com/earendil-works/pi/tree/main/packages/ai) 包。
 
@@ -145,4 +164,4 @@ node --test tests/practice.test.js tests/wp-session.test.cjs tests/wp-reproducti
 npm test --prefix pi-bridge
 ```
 
-[版本记录](CHANGELOG.md) · [GitHub Releases](https://github.com/pener5577/ctf-vision-mentor/releases)
+[Windows 构建与验收](packaging/windows/README.md) · [版本记录](CHANGELOG.md) · [GitHub Releases](https://github.com/pener5577/ctf-vision-mentor/releases)
