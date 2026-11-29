@@ -18,6 +18,8 @@ py -3 mentor.py
 
 要获得针对自己截图的回复，需要支持图像输入和 Chat Completions 的模型服务。在 PowerShell 中按 Ctrl+C 停止网页，配置后重新启动。默认模型服务根地址是 `https://api.openai.com/v1`。其他兼容服务可通过 `MENTOR_BASE_URL` 指定，例如 `http://127.0.0.1:8000/v1`。服务端会追加 `/chat/completions`。
 
+> **Token 与费用提示**：这是视觉模型方案。每次点击「下一步」都会发送当前图片、系统说明、问题和最多 12 条近期文字消息；图片通常比纯文字消耗更多 token，自动看图还可能需要多轮。请按需上传、按需开启模型，并自行关注所选 API 的 token 额度、计费和上下文上限。浏览练习、搜索索引和调整本地图片视图不会调用模型。
+
 ```powershell
 $env:MENTOR_MODEL = Read-Host '视觉模型名称'
 $mentorSecret = Read-Host '模型 API 密钥' -AsSecureString
