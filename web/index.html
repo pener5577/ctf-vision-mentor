@@ -58,7 +58,13 @@
           <select id="tool"><option value="">从截图判断</option><option>IDA</option><option>x64dbg</option><option>Stegsolve</option><option>010 Editor</option><option>WinHex</option><option>Yakit</option><option>FinalShell</option><option>Burp Suite</option><option>其他工具</option></select>
           <details id="practice-library" class="practice-library">
             <summary>查看实测操作</summary>
-            <div id="practice-records" aria-live="polite">正在读取练习记录…</div>
+            <div class="practice-search">
+              <label for="practice-search">搜索实测记录</label>
+              <input type="search" id="practice-search" aria-controls="practice-records" aria-describedby="practice-search-hint" autocomplete="off">
+              <span id="practice-search-hint" class="hint">在当前工具范围内搜索工具名、标题和步骤。多个关键词用空格隔开。</span>
+            </div>
+            <p id="practice-status" role="status" aria-atomic="true">正在读取练习记录…</p>
+            <div id="practice-records"></div>
           </details>
         </div>
         <div class="field"><label for="question">你卡在哪里？ <span>可选</span></label>

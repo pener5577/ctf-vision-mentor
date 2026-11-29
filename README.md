@@ -6,13 +6,15 @@
 
 ## 快速开始
 
-在项目根目录打开终端，使用 Python 3.9 或更高版本启动网页。网页服务使用 Python 标准库。
+在 [最新发布页](https://github.com/pener5577/ctf-vision-mentor/releases/latest) 下载 `ctf-vision-mentor-v*.zip` 并解压，或用 Git 克隆本仓库。进入能看到 `mentor.py` 的目录，在终端使用 Python 3.9 或更高版本启动网页。浏览练习只需 Python 标准库，不用安装 Node.js 或配置模型。
 
 ```powershell
 py -3 mentor.py
 ```
 
 打开 [本机导师](http://127.0.0.1:8765)。在「当前工具」选 **Burp Suite**，展开 **查看实测操作**，就能看到在 Decoder 输入 Base64、选解码格式、读原文和核对十六进制的实测截图。浏览这些练习无需模型密钥。在 macOS 或 Linux 中使用 `python3 mentor.py`。
+
+不知道该选哪款工具时，保留默认的「从截图判断」，展开 **查看实测操作**，在 **搜索实测记录** 中输入 `PNG 宽度`。页面会在工具名、标题和步骤中查找同时包含这两个词的记录。也可以先选工具再搜；关键词只用于本页筛选，不会发送给模型。
 
 要获得针对自己截图的回复，需要支持图像输入和 Chat Completions 的模型服务。在 PowerShell 中按 Ctrl+C 停止网页，配置后重新启动。默认模型服务根地址是 `https://api.openai.com/v1`。其他兼容服务可通过 `MENTOR_BASE_URL` 指定，例如 `http://127.0.0.1:8000/v1`。服务端会追加 `/chat/completions`。
 
