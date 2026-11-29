@@ -25,6 +25,35 @@ $env:MENTOR_API_KEY = [System.Net.NetworkCredential]::new('', $mentorSecret).Pas
 py -3 mentor.py
 ```
 
+### 连接多个 AI API（可选 Pi AI）
+
+如果希望在同一个本地工作台切换多个视觉模型，可用 `MENTOR_PROFILES` 配置服务端 profile。API 密钥只通过 `secret.api_key_env` 指定环境变量名，不写入 JSON、网页或 Git。页面只显示标签、模型和目标主机；切换已有练习时会先要求新建练习，旧截图和对话不会转发给新模型。
+
+兼容 OpenAI Chat Completions 的网关不需要 Node。下面的配置同时提供一个自定义兼容网关和四种 Pi AI 原生服务商中的一个：
+
+```powershell
+$env:LOCAL_VISION_KEY = Read-Host '兼容网关 API 密钥'
+$env:OPENAI_API_KEY = Read-Host 'OpenAI API 密钥'
+$env:MENTOR_DEFAULT_PROFILE = 'openai-pi'
+$env:MENTOR_PROFILES = @'
+[
+  {"id":"local-gateway","label":"本地兼容网关","provider":"openai-compatible","model":"vision-local","transport":"compatible","base_url":"http://127.0.0.1:8000/v1","secret":{"api_key_env":"LOCAL_VISION_KEY"}},
+  {"id":"openai-pi","label":"OpenAI · Pi AI","provider":"openai","model":"gpt-4o-mini","transport":"pi","secret":{"api_key_env":"OPENAI_API_KEY"}}
+]
+'@
+```
+
+Pi AI 桥支持 `openai`、`anthropic`、`google` 和 `openrouter` 的内置视觉模型目录。安装可选依赖后启动：
+
+```powershell
+npm ci --prefix pi-bridge --ignore-scripts
+py -3 mentor.py
+```
+
+需要 Node.js **22.19.0 或更高版本**。示例模型仅代表 Pi 目录中支持图像的模型，不代表你的账号拥有权限或额度；未配置依赖的 profile 会显示为不可用，不会自动改投另一个服务商。Pi 桥只完成一次视觉问答，不注册工具、不运行 Pi Agent、不保存会话，也不跟随 API 重定向。
+
+本工作台借鉴了 [ZeroA](https://github.com/huihuilikaile/ZeroA) 的分区式工作台和模型设置思路；没有复制其 GPL-3.0 源码。实际模型抽象使用 MIT 许可的 [Pi AI](https://github.com/earendil-works/pi/tree/main/packages/ai) 包。
+
 ## 边操作边看图
 
 - **手动操作**。在工具中打开练习样本，在导师页点「选择工具窗口」并允许浏览器共享该窗口。点「下一步」才会发送当前一帧。按导师提示在工具里操作，再点「下一步」发送新画面。也可上传、粘贴或拖入 PNG、JPEG、WebP 截图，单张最多 6 MiB。
@@ -83,11 +112,12 @@ py -3 tools/package_wp.py "解题记录/WP.md" "解题记录.zip"
 
 ## 维护与验证
 
-在仓库根目录，用 Python 3.9+ 和 Node.js 22+ 运行离线测试。无需模型密钥、第三方测试库或桌面工具。
+在仓库根目录，用 Python 3.9+ 和 Node.js 22+ 运行网页/后端离线测试；安装可选 Pi 依赖后，再用 Node.js 22.19.0+ 运行桥接测试。无需模型密钥或桌面工具。
 
 ```powershell
 py -3 -m unittest discover -s tests -v
 node --test tests/practice.test.js tests/wp-session.test.cjs
+npm test --prefix pi-bridge
 ```
 
 [版本记录](CHANGELOG.md) · [GitHub Releases](https://github.com/pener5577/ctf-vision-mentor/releases)

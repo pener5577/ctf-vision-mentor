@@ -12,15 +12,38 @@
   <script src="/app.js" defer></script>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <h1><span class="brand-mark" aria-hidden="true"><i></i></span>CTF 视觉导师</h1>
-      <span id="status" class="status" role="status"><i aria-hidden="true"></i><span>正在检查模型配置</span></span>
-    </div>
-  </header>
-  <main>
+  <a class="skip" href="#workspace">跳至工作台</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="ic-grid" viewBox="0 0 24 24"><path d="M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z"/></symbol>
+    <symbol id="ic-book" viewBox="0 0 24 24"><path d="M4 4h6a3 3 0 0 1 2 1 3 3 0 0 1 2-1h6v14h-6a3 3 0 0 0-2 1 3 3 0 0 0-2-1H4zM12 5v14"/></symbol>
+    <symbol id="ic-notes" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5zM15 20v-5h4M8 8h8M8 12h5"/></symbol>
+    <symbol id="ic-network" viewBox="0 0 24 24"><circle cx="6" cy="12" r="3"/><circle cx="17.5" cy="5" r="2.5"/><circle cx="17.5" cy="19" r="2.5"/><path d="m9 10.5 6.5-4M9 13.5l6.5 4"/></symbol>
+    <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></symbol>
+  </svg>
+  <div class="shell">
+    <aside class="rail" aria-label="工作台导航">
+      <a class="brand" href="#workspace"><span class="brand-mark" aria-hidden="true"><i></i></span><span><b>CTF 视觉导师</b><small>VISION MENTOR</small></span></a>
+      <nav aria-label="工作台分区">
+        <span class="rail-label">工作空间</span>
+        <a href="#workspace"><svg class="icon"><use href="#ic-grid"/></svg>工作台</a>
+        <a href="#practice-library" id="nav-library"><svg class="icon"><use href="#ic-book"/></svg>练习索引</a>
+        <a href="#feedback"><svg class="icon"><use href="#ic-notes"/></svg>导师反馈</a>
+        <a href="#connection"><svg class="icon"><use href="#ic-network"/></svg>模型连接</a>
+      </nav>
+      <div class="rail-foot"><svg class="icon"><use href="#ic-lock"/></svg><span>本地工作空间<small>仅主动发送单帧画面</small></span></div>
+    </aside>
+    <main id="workspace" tabindex="-1">
+      <header class="masthead">
+        <div class="masthead-title"><p class="eyebrow"><i></i> VISION LAB <span>/</span> WORKSPACE</p><h1>视觉练习工作台</h1><p class="lede">选取画面，逐步观察，把证据留在自己的练习记录里。</p></div>
+        <section id="connection" class="connection" aria-label="模型连接">
+          <div class="connection-top"><label for="profile"><svg class="icon"><use href="#ic-network"/></svg>模型连接</label><span id="status" class="status" role="status"><i aria-hidden="true"></i><span>正在读取</span></span></div>
+          <select id="profile" disabled aria-describedby="profile-detail"><option>读取本地配置…</option></select>
+          <p id="profile-detail">可在不接入模型时浏览本地练习。</p>
+        </section>
+      </header>
+      <div class="panels">
     <form class="panel input-panel" id="coach-form">
-      <div class="panel-heading"><h2>画面工作区</h2><span id="image-info" class="metadata"></span></div>
+      <div class="panel-heading"><div class="heading-group"><span class="section-id" aria-hidden="true">01</span><h2>画面工作区</h2></div><span id="image-info" class="metadata"></span></div>
       <div class="input-content">
         <div class="mode-switch" role="group" aria-label="指导模式">
           <button id="mode-manual" type="button" aria-pressed="true">手动操作</button>
@@ -56,39 +79,52 @@
         </div>
         <div class="field"><label for="tool">当前工具</label>
           <select id="tool"><option value="">从截图判断</option><option>IDA</option><option>x64dbg</option><option>Stegsolve</option><option>010 Editor</option><option>WinHex</option><option>Yakit</option><option>FinalShell</option><option>Burp Suite</option><option>其他工具</option></select>
-          <details id="practice-library" class="practice-library">
-            <summary>查看实测操作</summary>
-            <div class="practice-search">
-              <label for="practice-search">搜索实测记录</label>
-              <input type="search" id="practice-search" aria-controls="practice-records" aria-describedby="practice-search-hint" autocomplete="off">
-              <span id="practice-search-hint" class="hint">在当前工具范围内搜索工具名、标题和步骤。多个关键词用空格隔开。</span>
-            </div>
-            <p id="practice-status" role="status" aria-atomic="true">正在读取练习记录…</p>
-            <div id="practice-records"></div>
-          </details>
         </div>
         <div class="field"><label for="question">你卡在哪里？ <span>可选</span></label>
           <textarea id="question" maxlength="2400" rows="3" placeholder="写下题目目标、已试过的步骤，或你想看懂的界面细节。"></textarea>
         </div>
         <p class="error" id="error" role="alert" hidden></p>
         <button class="primary" id="submit" type="submit" disabled><span id="submit-label">下一步</span><span class="arrow" aria-hidden="true">↗</span></button>
-        <p class="send-note">点击后，本轮画面、问题和近期对话将发送至已配置的模型。</p>
+        <p class="send-note" id="send-note">未选择可用模型时，不会发送画面。</p>
       </div>
     </form>
-    <section class="panel feedback-panel" aria-labelledby="feedback-title">
-      <div class="panel-heading"><h2 id="feedback-title">导师反馈</h2><button class="text-button" id="export-wp" type="button" title="下载本次练习的截图、Markdown 和可打印网页" disabled>导出 WP</button><button class="text-button" id="reset" type="button" disabled>新建练习</button></div>
+    <div class="review-column">
+    <section class="panel feedback-panel" id="feedback" aria-labelledby="feedback-title">
+      <div class="panel-heading"><div class="heading-group"><span class="section-id" aria-hidden="true">02</span><h2 id="feedback-title">导师反馈</h2></div><span id="round-count" class="counter">0 轮</span></div>
+      <div class="notes-actions"><span class="subheading">本次记录</span><button class="text-button" id="export-wp" type="button" title="下载本次练习的截图、Markdown 和可打印网页" disabled>导出 WP</button><button class="text-button" id="reset" type="button" disabled>新建练习</button></div>
       <div id="wp-notice" class="wp-notice" hidden>
         <span id="wp-status" role="status"></span>
         <button class="text-button" id="confirm-wp-saved" type="button" hidden>我已确认 ZIP 已保存</button>
       </div>
       <div id="coach-empty" class="coach-empty">
-        <span class="chat-mark" aria-hidden="true">···</span>
+        <svg class="note-art" viewBox="0 0 130 80" fill="none" aria-hidden="true"><path d="m12 48 48-20 53 18-48 23z" fill="#1d3539" stroke="#38565a"/><path d="m16 39 44-19 50 17-45 21z" fill="#203f43" stroke="#53807f"/><path d="m20 30 40-17 46 15-41 19z" fill="#2c5554" stroke="#8bcfc4"/><path d="m37 29 17-7m-10 9 11-5m8 7 14-6" stroke="#a4d9c9" stroke-linecap="round"/><circle cx="103" cy="15" r="2" fill="#eab776"/><path d="M108 14h7m-4-4v8" stroke="#c69963"/></svg>
         <h3>等待第一轮指导</h3>
         <p>导师会指出一个画面线索和一个手动步骤。操作完成后，点击「下一步」继续。</p>
       </div>
       <div id="conversation" class="conversation" aria-label="本次练习记录" hidden></div>
       <p class="sr-only" id="announcement" aria-live="polite" aria-atomic="true"></p>
     </section>
-  </main>
+    <section class="panel library-panel" aria-labelledby="library-title">
+      <div class="panel-heading"><div class="heading-group"><span class="section-id" aria-hidden="true">03</span><h2 id="library-title">练习索引</h2></div><span class="counter">离线</span></div>
+      <div class="library-body">
+        <p class="hint">不确定从哪里开始？用样本、操作步骤和截图对照练习，无需连接模型。</p>
+        <div class="suggestions"><span>试一试</span><button type="button" data-search="PNG 宽度">PNG 宽度</button><button type="button" data-search="Unicode">Unicode</button></div>
+        <details id="practice-library" class="practice-library">
+          <summary>查看实测操作</summary>
+          <div class="practice-search">
+            <label for="practice-search">搜索实测记录</label>
+            <input type="search" id="practice-search" aria-controls="practice-records" aria-describedby="practice-search-hint" autocomplete="off">
+            <span id="practice-search-hint" class="hint">在当前工具范围内搜索工具名、标题和步骤。多个关键词用空格隔开。</span>
+          </div>
+          <p id="practice-status" role="status" aria-atomic="true">正在读取练习记录…</p>
+          <div id="practice-records"></div>
+        </details>
+      </div>
+    </section>
+    </div>
+      </div>
+      <footer class="work-footer"><span>VISION MENTOR</span><span>观察 <i>/</i> 记录 <i>/</i> 复核</span></footer>
+    </main>
+  </div>
 </body>
 </html>

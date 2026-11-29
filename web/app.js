@@ -34,6 +34,9 @@ let version = 0;
 let reading = false;
 let sending = false;
 let configured = null;
+const profileSelect = element('profile');
+let profiles = [];
+let activeProfile = null;
 let stream = null;
 let selectingWindow = false;
 
@@ -69,7 +72,8 @@ function updateWpStatus() {
 function updateControls() {
   exportWp.disabled = sending || !wpRounds.length;
   const ready = autoMode ? Boolean(inspector.image) : Boolean(screenshot || liveFrameReady());
-  submit.disabled = !ready || sending || reading || selectingWindow || configured === false;
+  submit.disabled = !ready || sending || reading || selectingWindow || configured !== true;
+  profileSelect.disabled = sending || !profiles.some(p => p.configured && p.id !== activeProfile?.id);
   reset.disabled = sending || (!turns && !screenshot && !stream && !selectingWindow && !reading && !question.value && !tool.value);
   for (const control of [tool, question, picker, element('choose-image'), element('remove-image')]) {
     control.disabled = sending;
@@ -89,21 +93,86 @@ function updateControls() {
   element('submit-label').textContent = sending ? '导师正在看图…' : '下一步';
 }
 
-async function checkStatus() {
+function targetName(profile) {
+  if (!profile) return '';
+  return [profile.label, profile.model !== profile.label ? profile.model : '', profile.destination].filter(Boolean).join(' · ');
+}
+
+function showProfile(profile) {
+  activeProfile = profile;
+  configured = profile?.configured === true;
+  profileSelect.value = profile?.id || '';
   const status = element('status');
+  status.classList.toggle('ready', configured);
+  status.lastElementChild.textContent = configured ? '已配置' : '离线可用';
+  const protocol = profile?.transport === 'pi' ? 'Pi AI' : '兼容 API';
+  const provider = profile?.provider && profile.provider !== 'openai-compatible' ? profile.provider : '';
+  element('profile-detail').textContent = configured
+    ? [protocol, provider, profile.destination, '仅点击「下一步」时请求'].filter(Boolean).join(' · ')
+    : profile?.issue || '未配置可用的视觉模型；仍可浏览和搜索练习。';
+  element('send-note').textContent = configured
+    ? `发送至：${targetName(profile)}。点击「下一步」才会发送本帧、问题和近期文字对话。`
+    : '离线浏览不会发送图片。请先在服务端配置模型，再进行截图问答。';
+  updateControls();
+}
+
+function loadProfiles(data) {
+  if (typeof data?.configured !== 'boolean') throw new Error();
+  // An older server only exposes configured/model and expects no profile ID.
+  profiles = Array.isArray(data.profiles)
+    ? data.profiles.filter(p => p && typeof p.id === 'string' && p.id && typeof p.label === 'string' && typeof p.configured === 'boolean')
+    : [{ id: '', label: '默认模型', model: data.model, configured: data.configured, transport: 'compatible' }];
+  const initial = profiles.find(p => p.id === data.default_profile) || profiles.find(p => p.configured) || profiles[0] || null;
+  const options = profiles.map(p => {
+    const option = document.createElement('option');
+    option.value = p.id;
+    option.disabled = !p.configured;
+    option.textContent = [p.label, p.model !== p.label ? p.model : '', !p.configured ? '不可用' : ''].filter(Boolean).join(' · ');
+    return option;
+  });
+  if (!options.length) {
+    const placeholder = document.createElement('option');
+    placeholder.value = '';
+    placeholder.textContent = '暂无模型配置';
+    options.push(placeholder);
+  }
+  profileSelect.replaceChildren(...options);
+  showProfile(initial);
+}
+
+async function checkStatus() {
   try {
     const res = await fetch('/api/status');
     if (!res.ok) throw new Error();
-    const data = await res.json();
-    if (typeof data.configured !== 'boolean') throw new Error();
-    configured = data.configured;
-    status.classList.toggle('ready', configured);
-    status.lastElementChild.textContent = configured ? `模型已配置${data.model ? ' · ' + data.model : ''}` : '模型待配置 · 请查看 README';
+    loadProfiles(await res.json());
   } catch {
-    status.lastElementChild.textContent = '模型配置状态未知';
+    loadProfiles({configured: false, profiles: []});
+    element('status').lastElementChild.textContent = '状态未知';
+    element('profile-detail').textContent = '无法读取本机服务状态；请检查进程并刷新页面。';
   }
   updateControls();
 }
+
+profileSelect.addEventListener('change', () => {
+  const next = profiles.find(p => p.configured && p.id === profileSelect.value);
+  if (sending || !next || next.id === activeProfile?.id) {
+    profileSelect.value = activeProfile?.id || '';
+    return;
+  }
+  const hasWork = turns || history.length || screenshot || stream || selectingWindow || reading || question.value || tool.value;
+  if (hasWork) {
+    const pending = wpRounds.length - savedRounds;
+    const warning = pending ? `还有 ${pending} 轮记录尚未确认保存；请先导出 WP。\n` : '';
+    if (!window.confirm(`${warning}切换至「${targetName(next)}」将新建练习并清空当前截图、问题和对话，不会向新模型转发旧内容。继续吗？`)) {
+      profileSelect.value = activeProfile?.id || '';
+      return;
+    }
+    clearExercise(autoMode);
+  }
+  showProfile(next);
+  profileSelect.focus();
+  element('announcement').textContent = `本轮连接已切换为 ${targetName(next)}。`;
+});
 
 function readImage(file) {
   return new Promise((resolve, reject) => {
@@ -270,6 +339,7 @@ function appendTurn(context, reply, image) {
   wpRounds.push({ context, reply, image });
   updateWpStatus();
   turns += 1;
+  element('round-count').textContent = `${turns} 轮`;
   const entry = document.createElement('article');
   entry.className = 'turn';
   const heading = document.createElement('h3');
@@ -317,7 +387,7 @@ function captureWindow() {
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
-  if (submit.disabled || sending) return;
+  if (submit.disabled || sending || configured !== true) return;
   displayError();
   const currentQuestion = question.value.trim();
   const currentTool = autoMode ? '内置图片查看器' : tool.value;
@@ -328,6 +398,7 @@ form.addEventListener('submit', async (event) => {
     const image = autoMode ? encodeCanvas(inspector.canvas) : stream ? captureWindow() : screenshot;
     if (!image) throw new Error('请先选择工具窗口或截图。');
     const payload = { image, question: currentQuestion, tool: currentTool, history };
+    if (activeProfile?.id) payload.profile = activeProfile.id;
     if (autoMode) {
       payload.view = inspector.view;
       payload.allowed_actions = inspector.allowedActions();
@@ -359,8 +430,13 @@ function newExercise(target = autoMode) {
   const switchingMode = target !== autoMode;
   const action = switchingMode ? '切换模式' : '新建练习';
   if (pending && !window.confirm(`还有 ${pending} 轮记录尚未确认保存。${action}将清空当前练习。仍要继续吗？\n选择“取消”可返回导出 WP 或核对下载文件。`)) return;
+  clearExercise(target);
+}
+
+function clearExercise(target) {
   autoMode = target;
   turns = 0;
+  element('round-count').textContent = '0 轮';
   wpRounds.length = 0;
   offeredRounds = savedRounds = 0;
   updateWpStatus();
@@ -402,6 +478,28 @@ for (const [button, target] of [[modeManual, false], [modeAuto, true]]) {
     newExercise(target);
   });
 }
+
+const navLinks = Array.from(document.querySelectorAll('.rail nav a'));
+function highlightSection() {
+  const anchor = window.location?.hash || '#workspace';
+  for (const link of navLinks) {
+    if (link.hash === anchor) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  }
+  if (anchor === '#practice-library') element('practice-library').open = true;
+}
+element('nav-library').addEventListener('click', () => { element('practice-library').open = true; });
+for (const sample of document.querySelectorAll('[data-search]')) {
+  sample.addEventListener('click', () => {
+    element('practice-library').open = true;
+    const search = element('practice-search');
+    search.value = sample.dataset.search;
+    search.dispatchEvent(new Event('input'));
+    search.focus();
+  });
+}
+window.addEventListener('hashchange', highlightSection);
+highlightSection();
 
 removeImage();
 checkStatus();

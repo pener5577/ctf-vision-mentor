@@ -6,7 +6,9 @@ import binascii
 import json
 import os
 import re
+import shutil
 import socket
+import subprocess
 import sys
 from datetime import date
 from http import HTTPStatus
@@ -59,8 +61,9 @@ class NoRedirect(HTTPRedirectHandler):
         return None
 
 
-def endpoint_url():
-    base = os.environ.get("MENTOR_BASE_URL", "https://api.openai.com/v1").strip()
+def endpoint_url(base=None):
+    base = (os.environ.get("MENTOR_BASE_URL", "https://api.openai.com/v1")
+            if base is None else base).strip()
     try:
         parts = urlsplit(base)
         parts.port  # 触发端口格式检查
@@ -70,7 +73,160 @@ def endpoint_url():
     if (not parts.hostname or parts.username is not None or parts.password is not None
             or parts.query or parts.fragment or (parts.scheme != "https" and not local_http)):
         raise ValueError("MENTOR_BASE_URL 需要是 HTTPS 地址，或本机 HTTP 地址，例如 http://127.0.0.1:8000/v1。")
-    return base.rstrip("/") + "/chat/completions"
+    normalized = base.rstrip("/")
+    return normalized if normalized.endswith("/chat/completions") else normalized + "/chat/completions"
+
+
+# Profiles are deliberately a small, declarative allow-list.  Secrets are looked up
+# by environment variable name; a profile can never carry a literal key.
+PROFILE_FIELDS = {"id", "label", "provider", "model", "transport", "base_url", "secret"}
+PROFILE_TRANSPORTS = {"compatible", "pi"}
+PI_ORIGINS = {
+    "openai": "https://api.openai.com",
+    "anthropic": "https://api.anthropic.com",
+    "google": "https://generativelanguage.googleapis.com",
+    "openrouter": "https://openrouter.ai",
+}
+
+
+def parse_profiles(raw=None, environ=None):
+    """Parse MENTOR_PROFILES and return an id -> profile mapping.
+
+    Both a list of profile objects and an object keyed by id are accepted.  The
+    object form is convenient for deployment files while the list is the public
+    documented shape.  Invalid entries fail closed at startup.
+    """
+    env = os.environ if environ is None else environ
+    if raw is None:
+        raw = env.get("MENTOR_PROFILES", "").strip()
+    if not raw:
+        # Preserve the original three environment variables exactly.
+        base = env.get("MENTOR_BASE_URL", "https://api.openai.com/v1").strip()
+        model = env.get("MENTOR_MODEL", "").strip()
+        return {"default": {"id": "default", "label": "默认模型", "provider": "openai-compatible",
+                             "model": model, "transport": "compatible", "base_url": base,
+                             "secret": {"api_key_env": "MENTOR_API_KEY"}}}
+    try:
+        value = json.loads(raw) if isinstance(raw, str) else raw
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise ValueError("MENTOR_PROFILES 必须是有效的 JSON。") from exc
+    if isinstance(value, dict):
+        # Permit {"profiles": [...]} as well as {"id": {...}}.
+        value = value.get("profiles", value)
+        if isinstance(value, dict):
+            value = [dict(item, id=key) if isinstance(item, dict) and "id" not in item else item
+                     for key, item in value.items()]
+    if not isinstance(value, list) or not value:
+        raise ValueError("MENTOR_PROFILES 必须是非空 profile 数组。")
+    result = {}
+    for item in value:
+        if not isinstance(item, dict):
+            raise ValueError("MENTOR_PROFILES 中的 profile 必须是对象。")
+        unknown = set(item) - PROFILE_FIELDS
+        if unknown:
+            raise ValueError("profile 含有不支持的字段。")
+        required = ("id", "label", "provider", "model", "transport", "secret")
+        if any(not isinstance(item.get(k), str) or not item[k].strip() for k in required[:-1]):
+            raise ValueError("profile 缺少有效的 id、label、provider、model 或 transport。")
+        pid = item["id"].strip()
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,63}", pid):
+            raise ValueError("profile id 格式无效。")
+        if pid in result:
+            raise ValueError("profile id 不能重复。")
+        transport = item["transport"].strip().lower()
+        if transport not in PROFILE_TRANSPORTS:
+            raise ValueError("profile transport 只能是 compatible 或 pi。")
+        if len(item["label"].strip()) > 100 or len(item["model"].strip()) > 256:
+            raise ValueError("profile 的 label 或 model 过长。")
+        base_url = item.get("base_url", "")
+        if transport == "compatible" and (not isinstance(base_url, str) or not base_url.strip()):
+            raise ValueError("compatible profile 必须提供 base_url。")
+        if transport == "pi":
+            provider = item["provider"].strip().lower()
+            if provider not in PI_ORIGINS:
+                raise ValueError("Pi profile 的 provider 不在允许的服务商列表中。")
+            base_url = PI_ORIGINS[provider]
+        elif not isinstance(base_url, str) or not base_url.strip():
+            raise ValueError("profile 缺少有效的 base_url。")
+        else:
+            # Validate compatible gateways at startup, before a screenshot is sent.
+            endpoint_url(base_url.strip())
+        secret = item.get("secret")
+        if not isinstance(secret, dict) or set(secret) != {"api_key_env"}:
+            raise ValueError("profile secret 只允许 api_key_env。")
+        key_env = secret.get("api_key_env")
+        if not isinstance(key_env, str) or not re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*", key_env):
+            raise ValueError("profile api_key_env 名称无效。")
+        # Keep only normalized, non-sensitive values in the in-memory definition.
+        result[pid] = {"id": pid, "label": item["label"].strip(),
+                       "provider": item["provider"].strip().lower(), "model": item["model"].strip(),
+                       "transport": transport, "base_url": base_url.strip(),
+                       "secret": {"api_key_env": key_env}}
+    return result
+
+
+def select_profile(profiles, profile_id=None):
+    """Select only an allow-listed profile id supplied by the client."""
+    if profile_id is None or profile_id == "":
+        profile_id = "default" if "default" in profiles else next(iter(profiles), None)
+    if not isinstance(profile_id, str) or profile_id not in profiles:
+        raise InputError("未知的模型 profile。")
+    return profiles[profile_id]
+
+
+def profile_config(profile):
+    """Resolve a server-side profile to a transport config (never client data)."""
+    try:
+        base = profile["base_url"]
+        api_url = endpoint_url(base) if profile["transport"] == "compatible" else ""
+    except (KeyError, ValueError) as exc:
+        raise ProviderError("模型 profile 的地址无效。") from exc
+    key_env = profile["secret"]["api_key_env"]
+    key = os.environ.get(key_env, "").strip()
+    return {"id": profile["id"], "label": profile["label"], "provider": profile["provider"],
+            "model": profile["model"], "transport": profile["transport"],
+            "base_url": profile["base_url"], "api_url": api_url, "api_key": key}
+
+
+def pi_ready():
+    """Return whether the optional bridge can be started, without making a request."""
+    bridge = ROOT / "pi-bridge" / "bridge.mjs"
+    sdk = ROOT / "pi-bridge" / "node_modules" / "@earendil-works" / "pi-ai" / "package.json"
+    return bridge.is_file() and sdk.is_file() and shutil.which("node") is not None
+
+
+def profile_issue(profile):
+    if not os.environ.get(profile["secret"]["api_key_env"], "").strip():
+        return "未配置该 profile 的 API 密钥。"
+    if not profile["model"].strip():
+        return "未配置该 profile 的模型。"
+    if profile["transport"] == "pi" and not pi_ready():
+        return "Pi 依赖未安装；请运行 npm ci --prefix pi-bridge --ignore-scripts。"
+    try:
+        if profile["transport"] == "compatible":
+            endpoint_url(profile["base_url"])
+    except ValueError:
+        return "该 profile 的兼容 API 地址无效。"
+    return ""
+
+
+def profile_metadata(profiles):
+    """Safe status payload: no URL paths and no secret material."""
+    out = []
+    for p in profiles.values():
+        try:
+            parts = urlsplit(p["base_url"])
+            host = parts.hostname or ""
+            port = parts.port or (443 if parts.scheme == "https" else 80)
+            destination = f"{host}:{port}"
+        except ValueError:
+            destination = ""
+        issue = profile_issue(p)
+        out.append({"id": p["id"], "label": p["label"], "provider": p["provider"],
+                    "model": p["model"], "transport": p["transport"],
+                    "destination": destination,
+                    "configured": not issue, "issue": issue})
+    return out
 
 
 def text_field(value, name, limit):
@@ -177,7 +333,14 @@ def inspection_result(text, allowed):
 
 
 def coach(messages, config, actions=None):
-    api_url, api_key, model = config
+    # Legacy callers pass (api_url, api_key, model); profile callers pass the
+    # resolved dictionary produced by profile_config().
+    if isinstance(config, dict):
+        if config.get("transport") == "pi":
+            return coach_pi(messages, config, actions)
+        api_url, api_key, model = config["api_url"], config["api_key"], config["model"]
+    else:
+        api_url, api_key, model = config
     body = {"model": model, "messages": messages}
     if actions is not None:
         schema = {"type": "object", "additionalProperties": False, "required": ["reply", "action"],
@@ -216,6 +379,53 @@ def coach(messages, config, actions=None):
         if actions is not None:
             return None
         raise ProviderError("模型服务没有返回可显示的文字，请检查 Chat Completions 兼容性。") from exc
+
+
+PI_ERRORS = {
+    "auth": "模型密钥无效。", "rate_limit": "模型服务限流或额度不足。",
+    "timeout": "模型服务超时。", "invalid_input": "模型请求格式无效。",
+    "invalid_reply": "模型返回无效结果。", "unsupported_provider": "Pi 不支持该服务商。",
+    "unknown_model": "Pi 找不到该模型。", "vision_required": "该模型不支持图片。",
+    "sdk_missing": "Pi 依赖未安装。", "upstream_error": "Pi 模型服务失败。",
+}
+
+
+def coach_pi(messages, config, actions=None):
+    """Single-turn pi-bridge invocation; credentials are sent only on stdin."""
+    bridge = ROOT / "pi-bridge" / "bridge.mjs"
+    if not bridge.is_file():
+        raise ProviderError("Pi 桥接程序不可用。")
+    payload = {"provider": config["provider"], "model": config["model"],
+               "apiKey": config["api_key"], "messages": messages}
+    if actions is not None:
+        payload["actions"] = actions
+    if not payload["apiKey"] or not payload["model"]:
+        raise ProviderError("请配置该模型 profile 的 API 密钥和模型。")
+    proc = None
+    child_env = {name: os.environ[name] for name in ("PATH", "SystemRoot", "TEMP", "TMP")
+                 if os.environ.get(name)}
+    try:
+        proc = subprocess.Popen(["node", str(bridge)], stdin=subprocess.PIPE,
+                                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                                cwd=str(ROOT), env=child_env, shell=False)
+        raw, _ = proc.communicate(json.dumps(payload).encode("utf-8"), timeout=80)
+    except (OSError, subprocess.TimeoutExpired) as exc:
+        if proc is not None:
+            try:
+                proc.kill()
+            except OSError:
+                pass
+        raise ProviderError("Pi 模型服务超时或不可用。") from exc
+    try:
+        result = json.loads(raw)
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise ProviderError("Pi 返回无效结果。") from exc
+    if not isinstance(result, dict):
+        raise ProviderError("Pi 返回无效结果。")
+    if isinstance(result.get("reply"), str) and result["reply"].strip():
+        return result["reply"].strip()
+    error = result.get("error")
+    raise ProviderError(PI_ERRORS.get(error, "Pi 模型服务失败。"))
 
 
 class MentorHandler(BaseHTTPRequestHandler):
@@ -259,8 +469,21 @@ class MentorHandler(BaseHTTPRequestHandler):
             return
         path = self.path.partition("?")[0]
         if path == "/api/status":
-            _, key, model = self.server.model_config
-            self.json_response(HTTPStatus.OK, {"configured": bool(key and model), "model": model})
+            profiles = getattr(self.server, "profiles", None)
+            if profiles:
+                items = profile_metadata(profiles)
+                default_id = (getattr(self.server, "default_profile", "") or
+                              ("default" if "default" in profiles else (items[0]["id"] if items else None)))
+                if default_id not in profiles:
+                    default_id = items[0]["id"] if items else None
+                default = next((p for p in items if p["id"] == default_id), None)
+                self.json_response(HTTPStatus.OK, {
+                    "configured": bool(default and default["configured"]),
+                    "default_profile": default_id, "profiles": items,
+                })
+            else:
+                _, key, model = self.server.model_config
+                self.json_response(HTTPStatus.OK, {"configured": bool(key and model), "model": model})
             return
         if path == "/practice/verified.json":
             if self.server.practices is None:
@@ -324,12 +547,27 @@ class MentorHandler(BaseHTTPRequestHandler):
         except (ValueError, RecursionError, socket.timeout):
             self.json_response(HTTPStatus.BAD_REQUEST, {"error": "未能读取 JSON 请求。"})
             return
-        _, key, model = self.server.model_config
+        try:
+            profiles = getattr(self.server, "profiles", None)
+            if profiles:
+                profile_id = payload.get("profile")
+                profile = select_profile(profiles, profile_id)
+                config = profile_config(profile)
+                key, model = config["api_key"], config["model"]
+            else:
+                config = self.server.model_config
+                _, key, model = config
+        except InputError as exc:
+            self.json_response(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+            return
+        except ProviderError as exc:
+            self.json_response(HTTPStatus.SERVICE_UNAVAILABLE, {"error": str(exc)})
+            return
         if not key or not model:
-            self.json_response(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "请配置 MENTOR_API_KEY 和 MENTOR_MODEL 后重启服务。"})
+            self.json_response(HTTPStatus.SERVICE_UNAVAILABLE, {"error": "请配置所选模型 profile 的 API 密钥和模型后重启服务。"})
             return
         try:
-            reply = coach(messages, self.server.model_config, actions)
+            reply = coach(messages, config, actions)
         except ProviderError as exc:
             self.json_response(HTTPStatus.BAD_GATEWAY, {"error": str(exc)})
             return
@@ -398,7 +636,12 @@ def main():
     parser.add_argument("--port", type=int, default=8765, help="本地端口（默认 8765）")
     args = parser.parse_args()
     try:
-        api_url = endpoint_url()
+        raw_profiles = os.environ.get("MENTOR_PROFILES", "").strip()
+        api_url = endpoint_url() if not raw_profiles else ""
+        profiles = parse_profiles(raw_profiles or None)
+        default_profile = os.environ.get("MENTOR_DEFAULT_PROFILE", "").strip()
+        if default_profile and default_profile not in profiles:
+            raise ValueError("MENTOR_DEFAULT_PROFILE 不在 MENTOR_PROFILES 中。")
         instructions = (ROOT / "SKILL.md").read_text(encoding="utf-8-sig")
         guide = ROOT / "references" / "tool-guide.md"
         if guide.is_file():
@@ -414,6 +657,8 @@ def main():
     server.instructions = instructions
     server.practices = practices
     server.practice_assets = assets
+    server.profiles = profiles
+    server.default_profile = default_profile
     server.model_config = (api_url, os.environ.get("MENTOR_API_KEY", "").strip(),
                            os.environ.get("MENTOR_MODEL", "").strip())
     with server:
