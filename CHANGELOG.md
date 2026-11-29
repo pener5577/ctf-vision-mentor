@@ -1,5 +1,10 @@
 # 版本记录
 
+## v0.4.1
+
+- 新增桌面和手机窄屏工作台预览图，README 与 Release 说明均可直接查看。
+- 预览图来自断网合成配置验收，不包含真实 API 密钥、用户截图或模型响应。
+
 ## v0.4.0
 
 - **多模型连接**：保留原有 `MENTOR_BASE_URL` / `MENTOR_API_KEY` / `MENTOR_MODEL`，新增服务端 `MENTOR_PROFILES`，可在兼容网关与多个已配置的模型之间选择。网页只显示安全的 profile 元数据，不接收客户端 URL 或密钥。

@@ -54,6 +54,14 @@ py -3 mentor.py
 
 本工作台借鉴了 [ZeroA](https://github.com/huihuilikaile/ZeroA) 的分区式工作台和模型设置思路；没有复制其 GPL-3.0 源码。实际模型抽象使用 MIT 许可的 [Pi AI](https://github.com/earendil-works/pi/tree/main/packages/ai) 包。
 
+### 工作台预览
+
+下面的画面来自本地合成配置的断网验收，不包含真实模型密钥或用户截图；窄屏布局在 390px 和 320px 宽度下均无横向溢出。
+
+![桌面工作台预览](docs/screenshots/workbench-desktop.png)
+
+![手机窄屏工作台预览](docs/screenshots/workbench-mobile.png)
+
 ## 边操作边看图
 
 - **手动操作**。在工具中打开练习样本，在导师页点「选择工具窗口」并允许浏览器共享该窗口。点「下一步」才会发送当前一帧。按导师提示在工具里操作，再点「下一步」发送新画面。也可上传、粘贴或拖入 PNG、JPEG、WebP 截图，单张最多 6 MiB。
