@@ -53,6 +53,7 @@ def stage_data(bundle, iscc):
     appdata = bundle / "_internal"
     files = ["SKILL.md", "web/index.html", "web/style.css", "web/mentor-mark.png", "web/app.js", "web/inspector.js",
              "web/plan-demo.js", "web/plan.js", "web/practice.js", "web/wp.js",
+             "web/capture-region.js", "web/layout-crop.js",
              "web/practice/verified.json", "pi-bridge/bridge.mjs", "pi-bridge/package.json",
              "pi-bridge/package-lock.json"]
     files += [file.relative_to(ROOT).as_posix() for file, _ in assets.values()]

@@ -39,6 +39,23 @@ let profiles = [];
 let activeProfile = null;
 let stream = null;
 let selectingWindow = false;
+let uploadedImage = null;
+const sendAgain = element('capture-send-again');
+let lastCropKey = null, repeatOffered = false;
+const layoutCrop = window.MentorLayoutCrop.mount(document, () => {
+  repeatOffered = false;
+  updateControls();
+});
+
+function syncCaptureSource() {
+  const live = !autoMode && liveFrameReady();
+  const source = autoMode ? null : live ? video : uploadedImage;
+  const width = live ? video.videoWidth : source?.naturalWidth || 0;
+  const height = live ? video.videoHeight : source?.naturalHeight || 0;
+  layoutCrop.sync({tool: tool.value, source, width, height, sourceId: version,
+    busy: sending || reading || selectingWindow, manual: !autoMode});
+  return {source, width, height};
+}
 
 function liveFrameReady() {
   const track = stream?.getVideoTracks()[0];
@@ -70,9 +87,14 @@ function updateWpStatus() {
 }
 
 function updateControls() {
+  syncCaptureSource();
   exportWp.disabled = sending || !wpRounds.length;
   const ready = autoMode ? Boolean(inspector.image) : Boolean(screenshot || liveFrameReady());
-  submit.disabled = !ready || sending || reading || selectingWindow || configured !== true;
+  submit.disabled = !ready || sending || reading || selectingWindow || configured !== true ||
+    (!autoMode && !layoutCrop.allowSend());
+  if (!sending && (submit.disabled || question.value.trim() || autoMode)) repeatOffered = false;
+  sendAgain.hidden = element('capture-repeat-note').hidden = !repeatOffered || sending;
+  sendAgain.disabled = !repeatOffered || submit.disabled;
   profileSelect.disabled = sending || !profiles.some(p => p.configured && p.id !== activeProfile?.id);
   reset.disabled = sending || (!turns && !screenshot && !stream && !selectingWindow && !reading && !question.value && !tool.value);
   for (const control of [tool, question, picker, element('choose-image'), element('remove-image')]) {
@@ -204,6 +226,7 @@ async function selectImage(file) {
     if (autoMode) {
       inspector.load(image);
     } else {
+      uploadedImage = image;
       preview.src = data;
       preview.hidden = false;
     }
@@ -226,10 +249,13 @@ async function selectImage(file) {
 
 function removeImage() {
   ++version;
+  lastCropKey = null;
+  repeatOffered = false;
   reading = false;
   selectingWindow = false;
   if (stream) stream.getTracks().forEach((track) => track.stop());
   stream = null;
+  uploadedImage = null;
   video.srcObject = null;
   video.hidden = true;
   screenshot = '';
@@ -391,13 +417,32 @@ form.addEventListener('submit', async (event) => {
   displayError();
   const currentQuestion = question.value.trim();
   const currentTool = autoMode ? '内置图片查看器' : tool.value;
-  const context = [currentTool, currentQuestion || '请看当前画面，指点下一步。'].filter(Boolean).join(' · ');
+  const forceRepeat = repeatOffered && event.submitter === sendAgain;
+  repeatOffered = false;
   sending = true;
   updateControls();
   try {
-    const image = autoMode ? encodeCanvas(inspector.canvas) : stream ? captureWindow() : screenshot;
+    // A resize event can still be queued. Read the source dimensions again *before* taking the frame.
+    const {source, width, height} = syncCaptureSource();
+    const region = autoMode ? null : layoutCrop.captureSpec();
+    const image = region ? encodeCanvas(window.MentorCaptureRegion.renderCanvas(source, region.plan, document))
+      : autoMode ? encodeCanvas(inspector.canvas) : stream ? captureWindow() : screenshot;
     if (!image) throw new Error('请先选择工具窗口或截图。');
+    const cropKey = region && JSON.stringify([version, currentTool, width, height, region.label, region.plan]);
+    // Compare only the just-encoded ROI with the immediately preceding successful frame.
+    // No fuzzy matching (small changes can be the result); no additional stored copy of the image.
+    if (cropKey && cropKey === lastCropKey && !currentQuestion && !forceRepeat &&
+        image === wpRounds[wpRounds.length - 1]?.image) {
+      repeatOffered = true;
+      return;
+    }
     const payload = { image, question: currentQuestion, tool: currentTool, history };
+    if (region) {
+      const p = region.plan;
+      payload.frame_context = `${region.label}；原图 ${width}×${height}，选区 (${p.x},${p.y}) ${p.width}×${p.height}`;
+    }
+    const turnText = [currentTool, currentQuestion || '请看当前画面，指点下一步。'].filter(Boolean).join(' · ');
+    const context = region ? `${turnText} · 局部：${payload.frame_context}` : turnText;
     if (activeProfile?.id) payload.profile = activeProfile.id;
     if (autoMode) {
       payload.view = inspector.view;
@@ -414,9 +459,13 @@ form.addEventListener('submit', async (event) => {
     }
     const reply = autoMode ? result.reply + '\n\n' + inspector.apply(result.action) : result.reply;
     appendTurn(context, reply, image);
-    history = [...history, { role: 'user', content: context }, { role: 'assistant', content: reply.slice(0, 6000) }].slice(-12);
+    lastCropKey = cropKey;
+    // WP keeps exact geometry. Later turns need the region's name, not past coordinates or pixels.
+    const historyText = region ? `${turnText} · 局部：${region.label}` : turnText;
+    history = [...history, { role: 'user', content: historyText }, { role: 'assistant', content: reply.slice(0, 6000) }].slice(-12);
     question.value = '';
   } catch (error) {
+    lastCropKey = null;  // A failed attempt must be retryable.
     displayError(error instanceof TypeError || error instanceof SyntaxError ? '服务连接失败，请检查本地导师进程后重试。' : error.message);
   } finally {
     sending = false;
@@ -462,6 +511,7 @@ function prepareObservationQuestion(demo) {
 }
 
 function clearExercise(target) {
+  layoutCrop.reset();
   autoMode = target;
   turns = 0;
   element('round-count').textContent = '0 轮';

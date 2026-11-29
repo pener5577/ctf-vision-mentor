@@ -31,6 +31,7 @@ function fixture() {
   const listeners = new Map();
   const prompts = [];
   const window = {
+    MentorCaptureRegion: require('../web/capture-region.js'),
     confirm(msg) { prompts.push(msg); return false; },
     matchMedia: () => ({ matches: false }),
     addEventListener(type, fn) { listeners.set(type, fn); },
@@ -42,6 +43,7 @@ function fixture() {
     downloadWriteUp() {},
   });
   const run = script => vm.runInContext(script, context);
+  run(fs.readFileSync(path.join(__dirname, '../web/layout-crop.js'), 'utf8'));
   run(code);
   function warned() {
     const event = { prevented: false, preventDefault() { this.prevented = true; } };

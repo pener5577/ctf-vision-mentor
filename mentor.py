@@ -280,6 +280,12 @@ def messages_for(payload, instructions, practices=()):
         if content:
             messages.append({"role": item["role"], "content": content})
     prompt = question or "请从我当前的截图指出一个适合手动学习的下一步。"
+    if "frame_context" in payload:
+        frame_context = text_field(payload["frame_context"], "画面范围", 400)
+        if frame_context:
+            messages[0]["content"] += ("\n本轮是局部截图。布局名称是用户标注，不是可见证据。"
+                                       "若还缺读数，指出需要看的一个区域，优先请用户切到该区域。")
+            prompt = f"本轮画面标注：{frame_context}\n{prompt}"
     if tool:
         prompt = f"我标注的工具：{tool}\n{prompt}"
         examples = [record for record in practices if record["tool"] == tool]

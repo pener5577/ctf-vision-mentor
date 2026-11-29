@@ -12,8 +12,8 @@
 
 | 想怎么用 | 下载与启动 |
 | --- | --- |
-| **安装到电脑**（推荐） | 从[发布页](https://github.com/pener5577/ctf-vision-mentor/releases)选择 **v0.7.0 或更新桌面版**的 Windows x64 Setup.exe，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装。 |
-| **免安装或放到 U 盘** | 在同一版本下载 Windows x64 portable.zip，先**全部解压**，再双击 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
+| **安装到电脑**（推荐） | 下载 [v0.8.0 Windows x64 安装包](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.8.0/ctf-vision-mentor-v0.8.0-windows-x64-setup.exe)，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装。 |
+| **免安装或放到 U 盘** | 下载 [v0.8.0 Windows x64 便携 ZIP](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.8.0/ctf-vision-mentor-v0.8.0-windows-x64-portable.zip)，先**全部解压**，再双击 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
 
 双击 EXE 直接进入 **CTF 视觉导师 · 桌面工作台**，不打开默认浏览器。Windows 窗口内嵌 WebView2，只连接本次启动的回环服务；关闭窗口即停止服务。若系统缺少 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)，请安装微软的 Evergreen Runtime 后重试。旧版 v0.5.2 的 EXE 是浏览器启动器，不包含这个桌面窗口。
 
@@ -112,7 +112,15 @@ py -3 mentor.py
 - **自动看图**。载入本地图像后，每点一次「下一步」，模型可以让网页内置查看器做一次居中缩放、RGB 通道切换、最低位显示或重置。画面变化后再点下一步，导师才能解读新画面。此模式需要模型服务支持 `response_format: json_schema`。你也可以直接点查看器按钮调整显示。
 - **保留证据**。成功轮次的图片和回复只在本页内存中。先点 **导出 WP**，在下载目录中打开 ZIP，核对无误后再点 **我已确认 ZIP 已保存**。有新轮次时需要重新导出。切换模式或新建练习前，页面会提醒你核对未保存的记录；刷新或关闭时浏览器也可能提示，但这不是自动备份。解压后可编辑 `WP.md`，或打开 `WP.html` 打印成 PDF；`screenshots/` 保存每轮实际发送的图像。
 
-网页监听本机回环地址。共享窗口的视频仅作本地预览。发起一轮时，本地服务会向配置的模型发送当轮的一张截图、问题、工具名及最多 12 条历史文字消息。手动上传的图片会按原文件发送并收录在 WP 中：除了裁去画面中的令牌或个人信息，还应先检查并移除不想分享的图片元数据（如照片的 GPS 定位）。仅浏览内置练习不发送图片给模型。
+### 让 AI 只看结果区
+
+1. 在 **手动操作** 中选择工具窗口或上传截图，选实际的 **当前工具**，勾选 **只给 AI 看固定区域**。拖选含字段名和读数的面板，也可选快捷区域后微调像素坐标。点 **确认只发送此区域**：选框以外的像素在本地裁掉，不会随请求发送。
+2. 填写版本 / 布局名和区域名，确认后点 **记住命名区域**。下次从同一工具、同一源尺寸的模板中选择即可；浏览器或桌面工作台只保存几何信息与名称，不保存模板截图。换来源或尺寸需重新确认，不会自动退回发整窗。同尺寸下若自己移动了停靠面板、改变缩放，也要重新核对。
+3. 同一来源和选区连续点 **下一步**，如果本次区域图与上一成功轮完全相同、且没有新问题，就在本地跳过，不请求模型、不新增 WP 记录。可以输入新问题或点 **仍然发送这张选区图**。窗口在桌面上移动、选区外工具栏有变化，无需因此重发整窗。
+
+**用自带示例核对**：上传 [CyberChef 三栏练习图](web/practice/evidence/cyberchef-to-hex.png)，选 **CyberChef**，开启固定区域并把布局名留空，在 **可用区域模板** 中选 **示例 · 三栏布局 / Output 开头**。1260 × 800 的原图只发 626 × 92 就包括整行输出，约为原像素数的 5.71%；**这不是实际 token 或费用的下降比例**。需要核对输入时可切到 **Input 开头**。模板来自该示例布局，并非自动识别软件版本。
+
+网页监听本机回环地址。共享视频在本地预览；点击发送时，模型只收到当轮的一张图、问题、工具名及最多 12 条历史文字消息。局部截图附带区域标注、原尺寸和坐标；WP 收录与本轮发送相同的图片。**未开启裁剪**时，手动上传的图片仍按原文件发送，除画面外也请检查不想分享的图片元数据（如 GPS 定位）。自动看图不使用这些模板；浏览内置练习不发送图片。
 
 ## 在当前 Codex 对话里使用两个按钮
 
@@ -126,6 +134,8 @@ pyw -3.12 tools/visual_control.pyw --thread "[当前对话UUID]" --session-dir "
 ```
 
 点击后，在两秒内切回要展示的工具窗口。控件将本轮截图保存到记录目录。「已排队」表示原对话尚待处理该帧；若宿主提示需要恢复，可回到同一对话说「处理控件请求」。也可以直接在支持图片输入的助手中使用项目的教学指令，手动发送工具截图。[教学指令](SKILL.md)
+
+**独立源码浮窗的局部查看**：点 **框选 / 重选…** 并在两秒内切回工具，拖选读数区或输入像素坐标，点 **确认选区**。框选不会排队或保存整图。之后每次点 **你看一看**，记录目录里的 `window.png` 和对话里看到的都是当前区域的新画面；换窗口、进程或尺寸会阻止发送。同尺寸下面板移位请主动重选。浮窗选区仅在本次打开期间有效，不与网页模板共用；局部模式禁用 **你来操作**，取消勾选 **只看固定区域** 才恢复整窗。
 
 ## 选择练习
 
@@ -168,8 +178,10 @@ py -3 tools/package_wp.py "解题记录/WP.md" "解题记录.zip"
 
 ```powershell
 py -3 -m unittest discover -s tests -v
-node --test tests/practice.test.js tests/wp-session.test.cjs tests/wp-reproduction.test.cjs tests/plan-demo.test.cjs
+node --test tests/practice.test.js tests/wp-session.test.cjs tests/wp-reproduction.test.cjs tests/plan-demo.test.cjs tests/capture-region.test.cjs
 npm test --prefix pi-bridge
 ```
+
+可选浏览器验收：装有 Python Playwright 和 Chromium 时运行 `py -3 tests/browser_capture_region_smoke.py` 检查实际发送与 WP 的像素，运行 `py -3 tests/browser_crop_repeat_smoke.py` 核对去重、主动重发和失败重试。使用系统 Chrome 时可追加 `--browser "Chrome 可执行文件的绝对路径"`。两者使用本地模拟接口，不捕获真实桌面、不调用模型。
 
 [Windows 构建与验收](packaging/windows/README.md) · [版本记录](CHANGELOG.md) · [GitHub Releases](https://github.com/pener5577/ctf-vision-mentor/releases)

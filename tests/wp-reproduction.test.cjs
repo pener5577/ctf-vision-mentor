@@ -31,7 +31,8 @@ function fixture() {
   const nodes = new Map([...web('index.html').matchAll(/\bid="([^"]+)"/g)].map(m => [m[1], new Node()]));
   const get = id => nodes.get(id);
   const doc = Object.assign(new EventTarget(), { getElementById: get, createElement: () => new Node(), querySelectorAll: () => [] });
-  const win = Object.assign(new EventTarget(), { matchMedia: () => ({matches: false}), confirm: () => false });
+  const win = Object.assign(new EventTarget(), { matchMedia: () => ({matches: false}), confirm: () => false,
+    MentorCaptureRegion: require('../web/capture-region.js') });
   const calls = [], blobs = [];
   let responder = (data) => ({ok: true, json: async () => response(data.mode)});
   const ctx = vm.createContext({ window: win, document: doc, Event, TypeError, SyntaxError, TextDecoder, TextEncoder, Blob,
@@ -43,7 +44,7 @@ function fixture() {
       calls.push({url, data, redirect: args.redirect});
       return responder(data);
     } });
-  for (const name of ['app.js','plan.js']) vm.runInContext(web(name), ctx);
+  for (const name of ['layout-crop.js','app.js','plan.js']) vm.runInContext(web(name), ctx);
   const write = (id, value) => { get(id).value = value; get(id).dispatchEvent(new Event('input')); };
   return {get, win, write, calls, blobs, setResponse(fn) {responder = fn;},
     click: id => get(id).click(), run: code => vm.runInContext(code, ctx)};

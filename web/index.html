@@ -11,6 +11,8 @@
   <script src="/inspector.js" defer></script>
   <script src="/wp.js" defer></script>
   <script src="/practice.js" defer></script>
+  <script src="/capture-region.js" defer></script>
+  <script src="/layout-crop.js" defer></script>
   <script src="/app.js" defer></script>
   <script src="/plan-demo.js" defer></script>
   <script src="/plan.js" defer></script>
@@ -113,6 +115,34 @@
           <span id="file-name" class="filename"></span>
           <button type="button" class="text-button" id="remove-image">移除</button>
         </div>
+        <div id="capture-controls" class="capture-controls" hidden>
+          <label class="capture-toggle"><input type="checkbox" id="capture-region-toggle" aria-controls="capture-editor"> 只给 AI 看固定区域</label>
+          <div id="capture-editor" hidden>
+            <p class="hint">在本机预览中拖选结果区，排除工具栏；也可用模板或输入像素坐标。窗口在桌面上移动不影响选区，窗口内的面板移位则需重新核对。</p>
+            <div class="capture-fields capture-names">
+              <label>版本 / 布局名<input id="capture-layout" list="capture-known-layouts" maxlength="48" placeholder="输入或选择已记住的布局" autocomplete="off"></label>
+              <datalist id="capture-known-layouts"></datalist>
+              <label>区域名<input id="capture-name" maxlength="48" placeholder="例如：结果面板" autocomplete="off"></label>
+              <label>可用区域模板<select id="capture-saved"><option value="">选择匹配的区域…</option></select></label>
+              <label>快捷选区<select id="capture-preset"><option value="">手动选择…</option><option value="right">右半工作区</option><option value="left">左半工作区</option><option value="bottom">下半工作区</option><option value="center">中央工作区</option></select></label>
+            </div>
+            <canvas id="capture-region-preview" hidden role="img" aria-label="本地选区预览，亮框以内将发给 AI；也可用下方像素坐标选择区域"></canvas>
+            <button type="button" class="text-button" id="capture-refresh">刷新本地预览</button>
+            <span id="capture-region-size" class="hint"></span>
+            <div class="capture-fields capture-coords" role="group" aria-label="固定区域像素坐标">
+              <label>左 X<input id="capture-x" type="number" inputmode="numeric" min="0" step="1"></label>
+              <label>上 Y<input id="capture-y" type="number" inputmode="numeric" min="0" step="1"></label>
+              <label>宽<input id="capture-width" type="number" inputmode="numeric" min="1" step="1"></label>
+              <label>高<input id="capture-height" type="number" inputmode="numeric" min="1" step="1"></label>
+            </div>
+            <div class="capture-actions">
+              <button type="button" class="secondary" id="capture-region-save">确认只发送此区域</button>
+              <button type="button" class="text-button" id="capture-region-remember">记住命名区域</button>
+            </div>
+            <p class="hint">选定「当前工具」并填写两个名称后，可记住选区。下次选同一工具、布局名和窗口尺寸即可复用。模板只在本浏览器保存名称和坐标，不保存截图。两个名称会作为标注随选区发送；工具栏、侧栏或缩放变动后请重新核对。</p>
+          </div>
+          <p id="capture-region-status" class="hint" role="status" aria-atomic="true"></p>
+        </div>
         <div id="inspector-controls" class="inspector-controls" hidden>
           <span id="inspector-state" aria-live="polite"></span>
           <div class="viewer-tools" role="group" aria-label="调整图片视图">
@@ -128,6 +158,8 @@
         </div>
         <p class="error" id="error" role="alert" hidden></p>
         <button class="primary" id="submit" type="submit" disabled><span id="submit-label">下一步</span><span class="arrow" aria-hidden="true">↗</span></button>
+        <p class="hint" id="capture-repeat-note" role="status" hidden>选区画面未变化，且没有新问题：已跳过本次请求，不新增记录。可输入新问题，或选择仍然发送。</p>
+        <button class="text-button" id="capture-send-again" type="submit" hidden>仍然发送这张选区图</button>
         <p class="send-note" id="send-note">未选择可用模型时，不会发送画面。</p>
       </div>
     </form>

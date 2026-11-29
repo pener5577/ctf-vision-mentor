@@ -84,6 +84,25 @@ def target_is_foreground(target):
     return pid.value == target["pid"]
 
 
+def checked_look_frame(mode, png, target, region):
+    """Return geometry only; the caller must already have removed all other pixels."""
+    if mode != "look":
+        raise ValueError("局部截图只适用于「你看一看」。")
+    if region.check_target(target) is False:
+        raise ValueError("选区对应的窗口已变化。")
+    geometry = region.describe()
+    sw, sh = geometry["source"]
+    x, y, w, h = geometry["rect"]
+    if (not all(type(n) is int for n in (sw, sh, x, y, w, h))
+            or min(sw, sh, w, h) < 1 or min(x, y) < 0 or x + w > sw or y + h > sh):
+        raise ValueError("选区超出窗口，请重新框选。")
+    # The first PNG chunk must be IHDR; verify actual frame size before writing or queueing.
+    if (len(png) < 33 or png[8:16] != b"\x00\x00\x00\rIHDR"
+            or int.from_bytes(png[16:20], "big") != w or int.from_bytes(png[20:24], "big") != h):
+        raise ValueError("本帧像素尺寸与确认的选区不一致，未发送。")
+    return {"source": [sw, sh], "rect": [x, y, w, h]}
+
+
 class ControllerRelay:
     def __init__(self, session_dir, thread, codex=None):
         self.thread = str(uuid.UUID(str(thread)))
@@ -106,9 +125,10 @@ class ControllerRelay:
                 write_state(path, state)
             return "由你操作"
 
-    def submit(self, mode, png, target):
+    def submit(self, mode, png, target, *, look_region=None):
         if mode not in {"look", "act"} or not png.startswith(b"\x89PNG\r\n\x1a\n"):
             raise ValueError("无有效窗口截图")
+        geometry = checked_look_frame(mode, png, target, look_region) if look_region is not None else None
         if not self.codex:
             raise ValueError("未找到支持 queue 的 Codex CLI")
         with locked(self.base):
@@ -121,9 +141,11 @@ class ControllerRelay:
             frame = folder / "window.png"
             frame.write_bytes(png)
             request = folder / "request.json"
-            write_state(request, {"id": ident, "thread": self.thread, "mode": mode,
-                                  "target": target, "expires": time.time() + LIFETIME,
-                                  "status": "sending"})
+            state = {"id": ident, "thread": self.thread, "mode": mode,
+                     "target": target, "expires": time.time() + LIFETIME, "status": "sending"}
+            if geometry:
+                state["look_region"] = geometry
+            write_state(request, state)
             write_state(self.base / "current.json", {"id": ident})
 
         operation = ("你看一看。仅打开本帧，根据可见内容在本对话说明一个下一步，鼠标键盘由我使用。"
@@ -131,9 +153,15 @@ class ControllerRelay:
                      "你来操作。用本帧选择一个明确的本地工具查看动作，在本对话先讲用途。"
                      "执行前用 guard 核对前台窗口和本轮授权，仅在一致时演示一次并目视核对结果。"
                      "看不清或目标改变就交还，不执行命令、不提交表单、不更改样本。")
+        frame_label = "本轮真实窗口截图"
+        if geometry:
+            sw, sh = geometry["source"]
+            x, y, w, h = geometry["rect"]
+            frame_label = f"本轮局部截图（原窗 {sw}×{sh}，选区左上 {x},{y}，大小 {w}×{h}）"
+            operation += "本帧只有已选区域，不推断框外内容；缺少线索时请我改选区域，不要自行再截整窗。"
         helper = Path(__file__).resolve()
         prompt = (f"我点击了视觉导师控件。{operation}\n"
-                  f"本轮请求文件：{request}\n本轮真实窗口截图：{frame}\n"
+                  f"本轮请求文件：{request}\n{frame_label}：{frame}\n"
                   f"先运行 py -3 \"{helper}\" claim \"{request}\"，仅在显示 OK 时用 view_image 看图。"
                   "只用可见窗口画面读题。结束时用同一工具的 finish 子命令交还。"
                   "重复、取消或过期的请求不操作。")
@@ -185,6 +213,8 @@ def process(command, request):
         else:
             return False, STATES[status]
         write_state(path, state)
+        if command == "claim" and state["mode"] == "look" and state.get("look_region"):
+            return True, "look · 仅局部截图；缺少内容请用户改选，不要另截整窗。"
         return True, state["mode"]
 
 
