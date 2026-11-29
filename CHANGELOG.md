@@ -1,5 +1,13 @@
 # 版本记录
 
+## v0.5.0
+
+- 新增 **题目解题 / WP 复现** 双入口。使用同一种工具步骤卡，把原文行号、工具操作、参考预期与个人实测分开；转换不调用模型。
+- 新增 PNG 宽高、SHA-256、Base64 文本三种本地单步演示：用户先选材料，再明确触发；演示结果只有确认后才记入笔记。
+- 纯叙述或受支持的 Python 片段也能转换；七类只读工具模板涵盖 PNG、Base64、SHA-256、文本差异、ZIP 清单、离线抓包统计和音频频谱。不运行 WP 中的代码。
+- 两个入口分别保存本页笔记，可导出 Markdown 核对记录或 JSON 完整备份，也可从支持的步骤转到截图指导。转换与本地演示不消耗模型 token；主动发送截图仍按所选服务计费。
+- 附两份可实际复核的入门材料：[示例题面](examples/guided-plans/challenge.txt)、[未指定工具的示例 WP](examples/guided-plans/reference.md)，以及[实测截图](docs/screenshots/wp-reproduction.png)。
+
 ## v0.4.1
 
 - 新增桌面和手机窄屏工作台预览图，README 与 Release 说明均可直接查看。

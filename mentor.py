@@ -18,11 +18,15 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import unquote, urlsplit
 from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_opener
 
+import wp_steps
+
 
 ROOT = Path(__file__).resolve().parent
 WEB = ROOT / "web"
 MAX_IMAGE = 6 * 1024 * 1024
 MAX_BODY = MAX_IMAGE * 4 // 3 + 384 * 1024
+# Allow JSON escaping; the planner separately enforces its decoded UTF-8 limit.
+MAX_PLAN_BODY = 6 * wp_steps.MAX_BYTES + 1024
 MAX_RESPONSE = 1024 * 1024
 HOST = "127.0.0.1"
 CHANNELS = ("rgb", "red", "green", "blue", "bit0")
@@ -522,7 +526,7 @@ class MentorHandler(BaseHTTPRequestHandler):
     def do_POST(self):
         if not self.local_request():
             return
-        if self.path not in ("/api/coach", "/api/inspect"):
+        if self.path not in ("/api/plan", "/api/coach", "/api/inspect"):
             self.json_response(HTTPStatus.NOT_FOUND, {"error": "接口不存在。"})
             return
         if self.headers.get_content_type() != "application/json":
@@ -532,6 +536,9 @@ class MentorHandler(BaseHTTPRequestHandler):
             size = int(self.headers.get("Content-Length", "0"))
         except ValueError:
             size = 0
+        if self.path == "/api/plan":
+            self.plan_response(size)
+            return
         if not 0 < size <= MAX_BODY:
             self.json_response(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "请求大小无效，请使用 6 MiB 以内的截图。"})
             return
@@ -573,6 +580,33 @@ class MentorHandler(BaseHTTPRequestHandler):
             return
         result = {"reply": reply} if actions is None else inspection_result(reply, actions)
         self.json_response(HTTPStatus.OK, result)
+
+    def plan_response(self, size):
+        """Local text only. No model config, tools, paths or attachment URLs accepted."""
+        if not 0 < size <= MAX_PLAN_BODY:
+            self.json_response(HTTPStatus.REQUEST_ENTITY_TOO_LARGE,
+                               {"error": "原文过长或请求为空，请分段导入。"})
+            return
+        try:
+            self.connection.settimeout(15)
+            body = json.loads(self.rfile.read(size))
+            if (not isinstance(body, dict) or set(body) != {"mode", "text"}
+                    or not isinstance(body["text"], str)):
+                raise ValueError("只接受入口类型和原文文字，不接受文件路径或其他参数。")
+            mode = body["mode"]
+            if mode == "challenge":
+                plan = wp_steps.parse_challenge(body["text"])
+            elif mode == "wp_reproduction":
+                plan = wp_steps.parse_wp(body["text"])
+            else:
+                raise ValueError("请选择题目解题或 WP 复现入口。")
+        except (UnicodeError, json.JSONDecodeError, RecursionError, socket.timeout):
+            self.json_response(HTTPStatus.BAD_REQUEST, {"error": "无法读取原文，请使用有效的 UTF-8 文本。"})
+            return
+        except ValueError as exc:
+            self.json_response(HTTPStatus.BAD_REQUEST, {"error": str(exc)})
+            return
+        self.json_response(HTTPStatus.OK, plan)
 
 
 def load_practices(directory):

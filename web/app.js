@@ -433,6 +433,34 @@ function newExercise(target = autoMode) {
   clearExercise(target);
 }
 
+// Plan entry points share the visual workspace, never a previous entry's screenshot or history.
+function preparePlanEntrySwitch() {
+  if (sending) return false;
+  if (!(turns || screenshot || reading || selectingWindow || stream || question.value || tool.value)) return true;
+  const pending = wpRounds.length - savedRounds;
+  const warning = pending ? `还有 ${pending} 轮截图记录尚未确认保存，请先导出 WP。\n` : '';
+  if (!window.confirm(warning + '切换入口将清空当前画面、问题和导师对话。两种入口的本地步骤笔记仍各自保留。继续吗？')) return false;
+  clearExercise(autoMode);
+  return true;
+}
+
+function prepareObservationQuestion(demo) {
+  // A local plan cannot supply arbitrary model instructions or change its destination.
+  const prompts = new Map([
+    ['png_dimensions', '请看当前截图，指出 PNG 文件头中可以核对宽度和高度的位置，并告诉我下一处要观察的字段。'],
+    ['base64_text', '请看当前截图，指出 Base64 输入区和解码结果区，并说明如何核对两处可见文本。'],
+    ['sha256', '请看当前截图，指出 SHA-256 摘要的显示位置，以及和参考摘要进行比对时应核对的内容。'],
+  ]);
+  const prompt = prompts.get(demo);
+  if (sending || !prompt) return false;
+  if (question.value.trim() && question.value !== prompt && !window.confirm('问题框已有草稿。用本步骤的固定观察问题替换它吗？')) return false;
+  question.value = prompt;
+  question.dispatchEvent(new Event('input'));
+  form.scrollIntoView?.({block: 'start'});
+  question.focus();
+  return true;
+}
+
 function clearExercise(target) {
   autoMode = target;
   turns = 0;

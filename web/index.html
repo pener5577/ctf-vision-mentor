@@ -10,6 +10,8 @@
   <script src="/wp.js" defer></script>
   <script src="/practice.js" defer></script>
   <script src="/app.js" defer></script>
+  <script src="/plan-demo.js" defer></script>
+  <script src="/plan.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#workspace">跳至工作台</a>
@@ -26,6 +28,7 @@
       <nav aria-label="工作台分区">
         <span class="rail-label">工作空间</span>
         <a href="#workspace"><svg class="icon"><use href="#ic-grid"/></svg>工作台</a>
+        <a href="#learning-plan"><svg class="icon"><use href="#ic-notes"/></svg>工具步骤</a>
         <a href="#practice-library" id="nav-library"><svg class="icon"><use href="#ic-book"/></svg>练习索引</a>
         <a href="#feedback"><svg class="icon"><use href="#ic-notes"/></svg>导师反馈</a>
         <a href="#connection"><svg class="icon"><use href="#ic-network"/></svg>模型连接</a>
@@ -41,6 +44,36 @@
           <p id="profile-detail">可在不接入模型时浏览本地练习。</p>
         </section>
       </header>
+      <section class="panel planner" id="learning-plan" aria-labelledby="plan-heading">
+        <div class="panel-heading"><div class="heading-group"><span class="section-id" aria-hidden="true">00</span><h2 id="plan-heading">从材料到工具步骤</h2></div><span class="counter">本机解析</span></div>
+        <div class="planner-body">
+          <div class="mode-switch" role="group" aria-label="练习入口">
+            <button type="button" id="entry-challenge" aria-pressed="true">题目解题</button><button type="button" id="entry-wp" aria-pressed="false">WP 复现</button>
+          </div>
+          <p id="plan-intro" class="hint">从题目要观察的现象开始，生成本地工具操作卡。</p>
+          <div class="field"><label for="plan-text" id="plan-label">题目文字</label>
+            <textarea id="plan-text" rows="4" aria-describedby="plan-privacy" placeholder="例如：如何用工具核对一张 PNG 的宽度和高度？"></textarea>
+            <div class="plan-file"><label for="plan-file">或选择文本文件</label><input type="file" id="plan-file" accept=".md,.markdown,.txt,text/plain,text/markdown"></div>
+          </div>
+          <p class="hint" id="plan-privacy">支持 UTF-8 Markdown / TXT，最多 200,000 字节。选文件只填入文本；点击生成才提交到本机服务，不发送给模型、不运行文中代码、不加载外链。</p>
+          <div class="planner-actions"><button type="button" class="secondary" id="plan-build">生成工具步骤</button><button type="button" class="text-button" id="plan-example">填入示例</button><a href="/practice/files/mentor.png" download>下载示例 PNG</a></div>
+          <p class="error" id="plan-error" role="alert" hidden></p>
+          <p class="hint" id="plan-status" role="status" aria-atomic="true"></p>
+          <div id="plan-result" hidden>
+            <article id="plan-card" class="plan-card" tabindex="-1" aria-labelledby="plan-goal">
+              <div class="plan-meta"><span class="counter" id="plan-counter"></span><span id="plan-state"></span></div>
+              <h3 id="plan-goal"></h3><dl id="plan-fields"></dl>
+              <details><summary>核对来源与原文</summary><p class="hint" id="plan-source"></p><pre id="plan-quote"></pre><details><summary>展开本次转换使用的全文</summary><pre id="plan-original"></pre></details></details>
+              <div id="plan-demo"></div>
+              <div id="plan-coach-link" class="planner-actions" hidden><button type="button" class="secondary" id="plan-to-coach">带到截图指导</button><span class="hint">仅填入固定观察问题，不附原文、读数或图片。主动发送截图才会调用模型并消耗 token。</span></div>
+              <div class="field"><label for="plan-note">我的现场读数或证据</label><textarea id="plan-note" maxlength="2000" rows="2" placeholder="在工具里实际看到了什么？写下读数、差异或截图编号；不要把参考答案当作实测。"></textarea></div>
+              <div class="planner-actions"><button type="button" class="secondary" id="plan-back" disabled>上一步</button><button type="button" class="secondary" id="plan-next">记录并进入下一步</button></div>
+            </article>
+            <p class="hint">需要看图时，可在下方画面工作区主动提交截图；计划、原文和核对笔记不会随截图自动发送。</p>
+          </div>
+          <div class="planner-actions"><button type="button" class="text-button" id="plan-report" disabled>导出核对记录（Markdown）</button><button type="button" class="text-button" id="plan-export" disabled>备份本入口笔记（JSON）</button><button type="button" class="text-button" id="plan-saved" hidden>已核对 JSON 备份</button></div>
+        </div>
+      </section>
       <div class="panels">
     <form class="panel input-panel" id="coach-form">
       <div class="panel-heading"><div class="heading-group"><span class="section-id" aria-hidden="true">01</span><h2>画面工作区</h2></div><span id="image-info" class="metadata"></span></div>

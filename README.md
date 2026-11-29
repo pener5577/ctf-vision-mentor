@@ -4,6 +4,8 @@
 
 在已安装本技能的 Codex 对话里，说 **「手搓解题」** 或 **「指导解题」** 并附上题目、文件路径或截图。导师会先查本机工具入口和已有实测步骤，再说明这道题第一步用哪个工具、看哪里。[技能说明](SKILL.md) · [工具清单](TOOLS.md)
 
+**有题目，还是已有 WP？** 网页工作台的 **题目解题** 和 **WP 复现** 都可以从一段文字开始。即使 WP 只写了“从文件头读出宽高”，没有写用什么软件，工作台也可以把它转换成工具操作卡。转换在本机完成，不消耗模型 token。
+
 ## 快速开始
 
 在 [最新发布页](https://github.com/pener5577/ctf-vision-mentor/releases/latest) 下载 `ctf-vision-mentor-v*.zip` 并解压，或用 Git 克隆本仓库。进入能看到 `mentor.py` 的目录，在终端使用 Python 3.9 或更高版本启动网页。浏览练习只需 Python 标准库，不用安装 Node.js 或配置模型。
@@ -18,7 +20,7 @@ py -3 mentor.py
 
 要获得针对自己截图的回复，需要支持图像输入和 Chat Completions 的模型服务。在 PowerShell 中按 Ctrl+C 停止网页，配置后重新启动。默认模型服务根地址是 `https://api.openai.com/v1`。其他兼容服务可通过 `MENTOR_BASE_URL` 指定，例如 `http://127.0.0.1:8000/v1`。服务端会追加 `/chat/completions`。
 
-> **Token 与费用提示**：这是视觉模型方案。每次点击「下一步」都会发送当前图片、系统说明、问题和最多 12 条近期文字消息；图片通常比纯文字消耗更多 token，自动看图还可能需要多轮。请按需上传、按需开启模型，并自行关注所选 API 的 token 额度、计费和上下文上限。浏览练习、搜索索引和调整本地图片视图不会调用模型。
+> **Token 与费用提示**：在截图工作区点击「下一步」才会向所选模型发送当前图片、系统说明、问题和最多 12 条近期文字消息。视觉请求和多轮指导可能消耗较多 token，请按需使用并留意额度与计费。生成工具步骤、记入现场读数、浏览练习和操作内置演示都不调用模型。
 
 ```powershell
 $env:MENTOR_MODEL = Read-Host '视觉模型名称'
@@ -63,6 +65,19 @@ py -3 mentor.py
 ![桌面工作台预览](docs/screenshots/workbench-desktop.png)
 
 ![手机窄屏工作台预览](docs/screenshots/workbench-mobile.png)
+
+### 从没有工具步骤的 WP 开始
+
+1. 启动本机导师，在 **从材料到工具步骤 → WP 复现** 中打开[示例 WP](examples/guided-plans/reference.md)，点 **转换为工具步骤**。若手里只有题面，选 **题目解题**，可从[同一张图片的示例题面](examples/guided-plans/challenge.txt)开始。支持粘贴或导入 UTF-8 Markdown/TXT，最多 200,000 字节、100 步；原文中的链接不会被打开。
+2. 第一张卡指出要用十六进制查看器确认 PNG 签名和 IHDR，再从偏移 `0x10` 和 `0x14` 读取两个大端整数。**原文预期**中的 `32 × 16` 是作者记载，不代表你已复现。展开卡片可对照原文及行号。
+3. 可自己操作工具，也可把[随项目提供的图片](web/practice/files/mentor.png)选入本步演示，点击 **演示这一步** 查看本地读数。核对后点 **记入本步**，再进下一步。若看到不同的值，就记录差异，不必改成参考答案。
+4. 想分享复现过程，选 **导出核对记录（Markdown）**：每一步都列出原文出处、工具动作、参考预期和你的实测。想保留整份原文和当前草稿，选 **备份本入口笔记（JSON）**。截图工作区的 **导出 WP** 则保存实际发送过的图片和反馈。需要 AI 帮你读界面时，可从支持的卡片带入问题；仍须自己选择画面并确认发送。
+
+![WP 复现：原文、工具动作与本次 PNG 实测读数](docs/screenshots/wp-reproduction.png)
+
+目前有七类工具步骤：PNG 字段、Base64 文本、文件 SHA-256、文本差异、ZIP 成员列表、离线抓包统计和音频频谱。WP 如果只给出一行 `print(base64.b64decode("TUVOVE9SLU9L").decode("utf-8"))`，也能转换为在 CyberChef 选择 **From Base64**、输入文本、核对输出的步骤，无需运行这段 Python。
+
+其中 PNG 宽高、SHA-256 和 Base64 文本另有浏览器内演示。其余未识别的材料保留为可定位的原文和待确认事项，不会猜测结果或运行导入的命令、脚本。网页内演示不是接管外部工具窗口；Windows 宿主中的单步演示见下文。
 
 ## 边操作边看图
 
@@ -126,7 +141,7 @@ py -3 tools/package_wp.py "解题记录/WP.md" "解题记录.zip"
 
 ```powershell
 py -3 -m unittest discover -s tests -v
-node --test tests/practice.test.js tests/wp-session.test.cjs
+node --test tests/practice.test.js tests/wp-session.test.cjs tests/wp-reproduction.test.cjs tests/plan-demo.test.cjs
 npm test --prefix pi-bridge
 ```
 

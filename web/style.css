@@ -173,3 +173,34 @@ textarea::placeholder { color: #a2b2b5; }
   .coach-empty { padding: 24px 16px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
+
+.planner { margin-bottom: clamp(14px, 2vw, 24px); }
+.planner-body { padding: clamp(14px, 1.55vw, 24px); }
+.planner h3 { font-size: 18px; margin: 12px 0; }
+.planner-actions, .plan-file, .plan-meta { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
+.planner-actions, #plan-status:not(:empty), #plan-result, .plan-card details { margin-top: 10px; }
+.plan-file input { max-width: 100%; color: var(--muted); font-size: 12px; }
+.plan-card { padding: 14px; border: 1px solid var(--edge); background: var(--well); border-radius: 8px; }
+.plan-meta { justify-content: space-between; color: var(--amber); font-size: 12px; }
+.plan-card dl { display: grid; grid-template-columns: minmax(4rem,auto) minmax(0,1fr); gap: 5px 12px; font-size: 14px; }
+.plan-card dt { color: var(--muted); }
+.plan-card dd { margin: 0; }
+.plan-card dd li { margin-inline-start: 1.2em; }
+.plan-card ul, .plan-card ol { padding: 0; margin: 0; }
+.plan-card summary { color: var(--aqua); cursor: pointer; }
+.plan-card pre { white-space: pre-wrap; max-height: 18rem; overflow: auto; font-size: 12px; }
+.planner * { overflow-wrap: anywhere; }
+#plan-original, #plan-quote { user-select: text; }
+#plan-quote { padding: 8px 12px; margin: 5px 0; border-inline-start: 2px solid #588f88; color: #cadad9; background: var(--surface); }
+.plan-demo { display: grid; gap: 8px 12px; grid-template-columns: minmax(0,1fr) auto; margin-top: 14px; padding: 13px 15px; border-radius: 8px; background: #172d31; border: 1px solid #355554; }
+.plan-demo h4 { margin: 0; color: var(--aqua); font-size: 15px; }
+.plan-demo h4, .plan-demo h4 + p { grid-column: 1 / -1; }
+.plan-demo h4 + p { color: var(--muted); font-size: 13px; }
+.plan-demo label { min-width: 0; display: grid; gap: 5px; }
+.plan-demo input, .plan-demo textarea { min-width: 0; max-width: 100%; }
+.plan-demo button { align-self: end; }
+.plan-demo p[role="status"]:not(:empty) { align-self: center; padding: 8px 10px; border-inline-start: 2px solid var(--aqua); background: var(--well); font-size: 14px; }
+@media (max-width: 620px) {
+  .plan-demo { grid-template-columns: minmax(0,1fr); }
+  .plan-demo button { justify-self: start; }
+}
