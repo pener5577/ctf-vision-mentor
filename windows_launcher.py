@@ -5,6 +5,7 @@ import errno
 from http.client import HTTPConnection
 import json
 import os
+from pathlib import Path
 import socket
 import sys
 import threading
@@ -79,6 +80,32 @@ def check_workbench(port):
         raise ValueError("本地步骤转换自检未通过。")
 
 
+def example_folder():
+    """Resolve only the shipped example directory; never use cwd or a user-provided path."""
+    frozen = getattr(sys, "frozen", False)
+    anchor = Path(sys.executable if frozen else __file__).resolve(strict=True).parent
+    folder = anchor / "examples" if frozen else anchor / "examples" / "guided-plans"
+    names = ("challenge.txt", "reference.md", "mentor.png") if frozen else ("challenge.txt", "reference.md")
+    # Reject an incomplete installation or a substituted symlink/junction. There is no fallback.
+    if folder.resolve(strict=True) != folder or not folder.is_dir():
+        raise OSError("示例文件夹不可用。")
+    for name in names:
+        item = folder / name
+        if item.resolve(strict=True) != item or not item.is_file():
+            raise OSError("示例文件不完整。")
+    return folder
+
+
+def open_examples():
+    try:
+        os.startfile(str(example_folder()), "open")  # Open a known folder, never a sample or command.
+    except (OSError, RuntimeError):
+        return "未能打开随附示例。请检查示例文件是否齐全，或重新解压程序。"
+    return ("示例已打开：任选 challenge.txt 或 reference.md，PNG 演示使用同目录的 mentor.png。"
+            if getattr(sys, "frozen", False) else
+            "题面和 WP 示例已打开。源码版的 PNG 样本位于项目的 web/practice/files/mentor.png。")
+
+
 def launcher_view(root, server, port):
     from tkinter import StringVar, ttk
 
@@ -96,6 +123,7 @@ def launcher_view(root, server, port):
     address.variable = StringVar(root, url)
     address.configure(textvariable=address.variable)
     address.pack(fill="x", pady=(6, 8))
+    ttk.Label(panel, text="初次使用？打开示例文件夹，再到网页选择题面或 WP。").pack(anchor="w", pady=(0, 4))
     status = StringVar(root, "退出会停止服务。请先在网页中导出需要保留的记录。")
     ttk.Label(panel, textvariable=status, wraplength=420).pack(anchor="w")
     actions = ttk.Frame(panel)
@@ -108,6 +136,7 @@ def launcher_view(root, server, port):
             status.set("未能打开默认浏览器；请复制上面的地址，在浏览器中打开。")
 
     ttk.Button(actions, text="打开工作台", command=open_browser).pack(side="left")
+    ttk.Button(actions, text="打开示例文件夹", command=lambda: status.set(open_examples())).pack(side="left", padx=(6, 12))
     ttk.Button(actions, text="停止服务并退出", command=root.quit).pack(side="right")
     root.protocol("WM_DELETE_WINDOW", root.quit)
     return open_browser
@@ -135,6 +164,7 @@ def main(argv=None):
             open_browser = launcher_view(root, server, args.port)
             if args.self_test:
                 root.update_idletasks()  # Exercises Tk/ttk resources in the distribution.
+                example_folder()  # Verify distribution layout without displaying a file manager.
                 check_workbench(server.server_port)
             else:
                 root.deiconify()

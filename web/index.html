@@ -72,6 +72,9 @@
             <p class="hint">需要看图时，可在下方画面工作区主动提交截图；计划、原文和核对笔记不会随截图自动发送。</p>
           </div>
           <div class="planner-actions"><button type="button" class="text-button" id="plan-report" disabled>导出核对记录（Markdown）</button><button type="button" class="text-button" id="plan-export" disabled>备份本入口笔记（JSON）</button><button type="button" class="text-button" id="plan-saved" hidden>已核对 JSON 备份</button></div>
+          <div class="plan-file plan-restore-row"><label for="plan-restore-file">从备份继续</label><input type="file" id="plan-restore-file" accept=".json,application/json" aria-describedby="plan-restore-help"><button type="button" class="secondary" id="plan-restore" disabled>恢复此入口的笔记</button></div>
+          <p class="hint" id="plan-restore-help">选择本入口导出的 JSON（最多 8 MiB），再点击恢复。已有步骤仅用原文在本机重新核对；不上传备份、读数或截图，不调用模型。Markdown 报告不是备份。</p>
+          <p id="plan-restore-feedback" aria-hidden="true" hidden></p>
         </div>
       </section>
       <div class="panels">

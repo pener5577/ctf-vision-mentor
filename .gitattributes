@@ -1,0 +1,2 @@
+# Keep this historical browser download byte-for-byte, including line endings.
+tests/fixtures/v0.5.1-wp-notes.json -text

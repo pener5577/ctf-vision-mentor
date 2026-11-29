@@ -14,6 +14,55 @@ import windows_launcher as launcher
 
 
 class DesktopTests(unittest.TestCase):
+    def test_examples_source_folder_and_png_hint_do_not_depend_on_cwd(self):
+        with patch.object(sys, "frozen", False, create=True), patch.object(os, "startfile", create=True) as op:
+            result = launcher.open_examples()
+            op.assert_called_once_with(str(Path(launcher.__file__).resolve().parent / "examples/guided-plans"), "open")
+            self.assertIn("web/practice/files/mentor.png", result)
+
+    def test_frozen_examples_use_only_intact_sibling_directory(self):
+        with TemporaryDirectory() as tmp, patch.object(sys, "frozen", True, create=True):
+            base = Path(tmp).resolve()
+            exe = base / "CTFVisionMentor.exe"
+            exe.touch()
+            folder = base / "examples"
+            folder.mkdir()
+            with patch.object(sys, "executable", str(exe)), patch.object(os, "startfile", create=True) as op:
+                for name in ("challenge.txt", "reference.md"):
+                    (folder / name).touch()
+                self.assertIn("未能打开", launcher.open_examples())
+                op.assert_not_called()
+                (folder / "mentor.png").touch()
+                self.assertIn("同目录", launcher.open_examples())
+                op.assert_called_once_with(str(folder), "open")
+                op.side_effect = OSError("private machine detail")
+                self.assertNotIn("private", launcher.open_examples())
+
+    @unittest.skipUnless(os.name == "nt", "exercise native Tk on a Windows desktop")
+    def test_folder_button_requires_an_explicit_click(self):
+        import tkinter as tk
+        from tkinter import ttk
+        from types import SimpleNamespace
+        try:
+            root = tk.Tk()
+        except (ImportError, tk.TclError) as exc:
+            self.skipTest(f"No local Tk desktop: {exc}")
+        try:
+            root.withdraw()
+            def descendants(widget):
+                for child in widget.winfo_children():
+                    yield child
+                    yield from descendants(child)
+            with patch.object(os, "startfile", create=True) as op:
+                launcher.launcher_view(root, SimpleNamespace(server_port=8765), 8765)
+                op.assert_not_called()
+                button, = [w for w in descendants(root) if isinstance(w, ttk.Button) and
+                           w.cget("text") == "打开示例文件夹"]
+                button.invoke()
+                op.assert_called_once_with(str(launcher.example_folder()), "open")
+        finally:
+            root.destroy()
+
     def test_optional_pi_hint_matches_distribution_and_does_not_affect_compatible(self):
         profile = {"secret": {"api_key_env": "TEST_KEY"}, "transport": "pi", "model": "test",
                    "base_url": "https://example.invalid"}

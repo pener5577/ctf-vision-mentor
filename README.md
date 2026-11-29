@@ -12,16 +12,16 @@
 
 | 想怎么用 | 下载与启动 |
 | --- | --- |
-| **安装到电脑**（推荐） | 下载 [Windows 安装包（Setup.exe）](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.5.1/ctf-vision-mentor-v0.5.1-windows-x64-setup.exe)，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装，不需要管理员权限；可在 Windows 的「已安装的应用」中卸载。 |
-| **免安装或放到 U 盘** | 下载 [Windows 便携 ZIP](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.5.1/ctf-vision-mentor-v0.5.1-windows-x64-portable.zip)，先**全部解压**，再双击里面的 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
+| **安装到电脑**（推荐） | 下载 [Windows 安装包（Setup.exe）](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.5.2/ctf-vision-mentor-v0.5.2-windows-x64-setup.exe)，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装，不需要管理员权限；可在 Windows 的「已安装的应用」中卸载。 |
+| **免安装或放到 U 盘** | 下载 [Windows 便携 ZIP](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.5.2/ctf-vision-mentor-v0.5.2-windows-x64-portable.zip)，先**全部解压**，再双击里面的 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
 
 启动器会打开默认浏览器，只监听本机。浏览器没打开时，点启动器里的「打开工作台」，或复制它显示的地址。关闭浏览器不会停止服务；先在网页导出需要保留的笔记，再点启动器里的 **停止服务并退出**。若默认端口 8765 被占用，启动器会显示新的端口。
 
-第一次使用可以打开程序目录中的 `examples`：在「WP 复现」导入 `reference.md`，再在第一张工具卡选 `mentor.png` 演示读取尺寸。**离线学习不用密钥、不耗模型 token**；主动发送截图给模型可能消耗较多 token，请按需使用。
+第一次使用，点启动器里的 **打开示例文件夹**。在网页的「WP 复现」导入其中的 `reference.md`，再在第一张工具卡选同目录的 `mentor.png` 演示读取尺寸。**离线学习不用密钥、不耗模型 token**；主动发送截图给模型可能消耗较多 token，请按需使用。
 
 ![Windows 启动器：本机地址、打开工作台、停止服务并退出](docs/screenshots/windows-launcher.png)
 
-这个版本的启动器和安装程序**未做代码签名**。请从[官方发布页](https://github.com/pener5577/ctf-vision-mentor/releases/tag/v0.5.1)下载，使用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath '下载的文件名'` 与同页 `SHA256SUMS.txt` 比对；不需要关闭系统防护。
+这个版本的启动器和安装程序**未做代码签名**。请从[官方发布页](https://github.com/pener5577/ctf-vision-mentor/releases/tag/v0.5.2)下载，使用 PowerShell 的 `Get-FileHash -Algorithm SHA256 -LiteralPath '下载的文件名'` 与同页 `SHA256SUMS.txt` 比对；不需要关闭系统防护。
 
 ### macOS、Linux 或从源码运行
 
@@ -97,6 +97,14 @@ py -3 mentor.py
 目前有七类工具步骤：PNG 字段、Base64 文本、文件 SHA-256、文本差异、ZIP 成员列表、离线抓包统计和音频频谱。WP 如果只给出一行 `print(base64.b64decode("TUVOVE9SLU9L").decode("utf-8"))`，也能转换为在 CyberChef 选择 **From Base64**、输入文本、核对输出的步骤，无需运行这段 Python。
 
 其中 PNG 宽高、SHA-256 和 Base64 文本另有浏览器内演示。其余未识别的材料保留为可定位的原文和待确认事项，不会猜测结果或运行导入的命令、脚本。网页内演示不是接管外部工具窗口；Windows 宿主中的单步演示见下文。
+
+### 下次从同一步继续
+
+离开前点 **备份本入口笔记（JSON）**，在下载目录确认文件已保存。下次打开工作台，先选择与备份相同的入口（「题目解题」或「WP 复现」），在 **从备份继续** 选择这个 JSON，再点 **恢复此入口的笔记**。新版会回到导出时正在看的卡片，保留草稿、个人读数和确认状态。若入口已有内容，替换前会询问；不是笔记的 JSON 或无法核对的步骤不会覆盖当前内容。
+
+**以前的笔记也能用。** v0.5.1 的备份不记录当时看的卡片，恢复后会定位到第一个未确认步骤；如果全都确认了，则定位到最后一步。例如恢复这份[真实旧版示例备份](tests/fixtures/v0.5.1-wp-notes.json)，会保留第 1 步的 **32 × 16**，并让你从第 2 步继续。Markdown 是阅读报告，不是可恢复的备份；截图、密钥和导师对话也不从笔记恢复。整个恢复过程不调用模型。
+
+![从旧版备份回到第二步：Base64 结果仍待自己核对](docs/screenshots/resume-notes.png)
 
 ## 边操作边看图
 

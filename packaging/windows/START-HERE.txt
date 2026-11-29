@@ -4,8 +4,10 @@ CTF 视觉导师 · Windows x64
    安装版也可以从开始菜单打开。两者都无需预装 Python。
 2. 启动器会在默认浏览器打开本机工作台；退出启动器可停止本机服务。
    如有笔记或练习截图，请先在网页导出记录。
-3. 初次练习：在「WP 复现」选择 examples\reference.md，生成步骤；在 PNG
-   演示中选择 examples\mentor.png。或从「题目解题」打开 examples\challenge.txt。
+3. 初次练习：在启动器点「打开示例文件夹」。在网页的「WP 复现」选其中的 reference.md
+   生成步骤，PNG 演示使用同目录的 mentor.png；也可以在「题目解题」选择 challenge.txt。
+4. 想下次继续？离开前点「备份本入口笔记（JSON）」并确认文件已下载。下次选同一入口，
+   在「从备份继续」选 JSON 后点「恢复此入口的笔记」。Markdown 报告用于阅读，不用于恢复。
 
 离线转换和本地演示不需要密钥或 Node.js，也不消耗模型 token。
 使用视觉 API 时，只有主动发送截图才调用所选服务；多轮图片请求可能消耗较多 token。

@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "mode": "wp_reproduction",
+  "draft": "# 两个读数\n\n1. 我从 mentor.png 的 PNG 文件头读出了宽度和高度。\n   预期结果：原作者记作 32 × 16。\n\n2. 我把 Base64 文本还原成了可读的 UTF-8 字符串。\n   输入：TUVOVE9SLU9L\n   预期结果：原作者记作 MENTOR-OK。\n",
+  "sourceText": "# 两个读数\n\n1. 我从 mentor.png 的 PNG 文件头读出了宽度和高度。\n   预期结果：原作者记作 32 × 16。\n\n2. 我把 Base64 文本还原成了可读的 UTF-8 字符串。\n   输入：TUVOVE9SLU9L\n   预期结果：原作者记作 MENTOR-OK。\n",
+  "plan": {
+    "version": 1,
+    "mode": "wp_reproduction",
+    "title": "两个读数",
+    "steps": [
+      {
+        "id": "step-1",
+        "goal": "我从 mentor.png 的 PNG 文件头读出了宽度和高度。",
+        "tool": "十六进制查看器",
+        "actions": [
+          "在十六进制查看器里以只读方式打开本地 PNG 样本并定位开头。",
+          "先比对 8 字节 PNG 签名，再查看首块类型是否为 IHDR。",
+          "仅当首块确认为 IHDR，选中偏移 0x10–0x13 的四个字节，按大端读取宽度。",
+          "仅当首块确认为 IHDR，选中偏移 0x14–0x17 的四个字节，按大端读取高度。"
+        ],
+        "inputs": [
+          "mentor.png"
+        ],
+        "expected": [
+          "WP 第 4 行记载：原作者记作 32 × 16。"
+        ],
+        "evidence": [
+          "待采集：文件名、原始字节、选区偏移与字节序。"
+        ],
+        "source": {
+          "kind": "wp",
+          "quote": "1. 我从 mentor.png 的 PNG 文件头读出了宽度和高度。",
+          "line": 3
+        },
+        "confidence": "inferred",
+        "demo": "png_dimensions"
+      },
+      {
+        "id": "step-2",
+        "goal": "我把 Base64 文本还原成了可读的 UTF-8 字符串。",
+        "tool": "CyberChef",
+        "actions": [
+          "打开本地 CyberChef，在 Input 粘贴本步明确给出的编码文本。",
+          "从 Operations 添加 From Base64，对照 Input 和 Output；记下实际字符或报错。"
+        ],
+        "inputs": [
+          "TUVOVE9SLU9L"
+        ],
+        "expected": [
+          "WP 第 8 行记载：原作者记作 MENTOR-OK。"
+        ],
+        "evidence": [
+          "待采集：Input、操作名和 Output。"
+        ],
+        "source": {
+          "kind": "wp",
+          "quote": "2. 我把 Base64 文本还原成了可读的 UTF-8 字符串。",
+          "line": 6
+        },
+        "confidence": "inferred",
+        "demo": "base64_text"
+      }
+    ]
+  },
+  "observations": [
+    {
+      "step": "step-1",
+      "confirmed": true,
+      "text": "本页实测（mentor.png）：签名 89 50 4E 47 0D 0A 1A 0A；首块 IHDR（13 字节）；宽 32 px，高 16 px。"
+    },
+    {
+      "step": "step-2",
+      "confirmed": false,
+      "text": ""
+    }
+  ]
+}

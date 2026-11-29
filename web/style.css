@@ -180,6 +180,9 @@ textarea::placeholder { color: #a2b2b5; }
 .planner-actions, .plan-file, .plan-meta { display: flex; align-items: center; gap: 8px 14px; flex-wrap: wrap; }
 .planner-actions, #plan-status:not(:empty), #plan-result, .plan-card details { margin-top: 10px; }
 .plan-file input { max-width: 100%; color: var(--muted); font-size: 12px; }
+.plan-restore-row { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--edge-soft); }
+.plan-restore-row label { color: var(--aqua); font-weight: 600; }
+#plan-restore-help { margin-top: 6px; font-size: 12px; }
 .plan-card { padding: 14px; border: 1px solid var(--edge); background: var(--well); border-radius: 8px; }
 .plan-meta { justify-content: space-between; color: var(--amber); font-size: 12px; }
 .plan-card dl { display: grid; grid-template-columns: minmax(4rem,auto) minmax(0,1fr); gap: 5px 12px; font-size: 14px; }
