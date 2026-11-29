@@ -212,7 +212,7 @@ def save_client_png(pid, hwnd, dest, desktop_host=None):
 def launch(exe, cwd, screenshot=None, *, desktop=False):
     # The actual app gets neither dev-tool PATH/PYTHONPATH nor any real model keys.
     system = Path(os.environ["SystemRoot"])
-    env = {k: os.environ[k] for k in ("SystemRoot", "WINDIR", "TEMP", "TMP", "USERPROFILE",
+    env = {k: os.environ[k] for k in ("SystemRoot", "SystemDrive", "WINDIR", "TEMP", "TMP", "USERPROFILE",
            "LOCALAPPDATA", "APPDATA", "USERDOMAIN", "USERNAME", "COMSPEC") if k in os.environ}
     env["PATH"] = str(system / "System32")
     host = (exe.parent / "_internal" / "desktop" / "MentorWindow.exe").resolve(strict=True) if desktop else None
