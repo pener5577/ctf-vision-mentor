@@ -266,3 +266,4 @@ input[type=file]::file-selector-button { min-height: var(--control-height); marg
   :focus-visible { outline: 3px double Highlight; }
   button:disabled { color: GrayText; }
 }
+#capture-pair-preview { display: block; max-width: 100%; height: auto; outline: 1px solid var(--edge); margin-block: 6px; }

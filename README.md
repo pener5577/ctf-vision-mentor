@@ -12,8 +12,8 @@
 
 | 想怎么用 | 下载与启动 |
 | --- | --- |
-| **安装到电脑**（推荐） | 下载 [v0.8.0 Windows x64 安装包](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.8.0/ctf-vision-mentor-v0.8.0-windows-x64-setup.exe)，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装。 |
-| **免安装或放到 U 盘** | 下载 [v0.8.0 Windows x64 便携 ZIP](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.8.0/ctf-vision-mentor-v0.8.0-windows-x64-portable.zip)，先**全部解压**，再双击 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
+| **安装到电脑**（推荐） | 下载 [v0.9.0 Windows x64 安装包](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.9.0/ctf-vision-mentor-v0.9.0-windows-x64-setup.exe)，双击安装，从开始菜单打开 **CTF Vision Mentor**。只为当前用户安装。 |
+| **免安装或放到 U 盘** | 下载 [v0.9.0 Windows x64 便携 ZIP](https://github.com/pener5577/ctf-vision-mentor/releases/download/v0.9.0/ctf-vision-mentor-v0.9.0-windows-x64-portable.zip)，先**全部解压**，再双击 `CTFVisionMentor.exe`。不要单独移动 EXE 或删除旁边的 `_internal` 文件夹。 |
 
 双击 EXE 直接进入 **CTF 视觉导师 · 桌面工作台**，不打开默认浏览器。Windows 窗口内嵌 WebView2，只连接本次启动的回环服务；关闭窗口即停止服务。若系统缺少 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)，请安装微软的 Evergreen Runtime 后重试。旧版 v0.5.2 的 EXE 是浏览器启动器，不包含这个桌面窗口。
 
@@ -120,7 +120,9 @@ py -3 mentor.py
 
 **用自带示例核对**：上传 [CyberChef 三栏练习图](web/practice/evidence/cyberchef-to-hex.png)，选 **CyberChef**，开启固定区域并把布局名留空，在 **可用区域模板** 中选 **示例 · 三栏布局 / Output 开头**。1260 × 800 的原图只发 626 × 92 就包括整行输出，约为原像素数的 5.71%；**这不是实际 token 或费用的下降比例**。需要核对输入时可切到 **Input 开头**。模板来自该示例布局，并非自动识别软件版本。
 
-网页监听本机回环地址。共享视频在本地预览；点击发送时，模型只收到当轮的一张图、问题、工具名及最多 12 条历史文字消息。局部截图附带区域标注、原尺寸和坐标；WP 收录与本轮发送相同的图片。**未开启裁剪**时，手动上传的图片仍按原文件发送，除画面外也请检查不想分享的图片元数据（如 GPS 定位）。自动看图不使用这些模板；浏览内置练习不发送图片。
+**需要同时读两处？** 在手动模式中，先选 **Input 开头**，点 **固定第一块，加入第二个区域**，再选 **Output 开头**。也可以手动框选，或分别套用自己保存的单个区域模板。核对本地拼图的内容和顺序，点 **确认只发送这两块 → 下一步**。这张示例的原图为 1260×800，两块各 626×92；发出的是一张 1256×92 的图，中间是 4 像素的灰色分隔，不包含原本夹在两处之间的画面。任何一块变化都会更新发送的拼图；两块都不变且没有新问题时仍会跳过。选区重叠或拼图不比一个选框省像素时，页面会提示调整而非发送整窗。点 **返回只看第一块** 可回到单区；目前不单独保存组合模板。
+
+网页监听本机回环地址。共享视频在本地预览；点击发送时，模型只收到当轮的一张图、问题、工具名及最多 12 条历史文字消息。局部截图附带区域标注、原尺寸和坐标；WP 收录与本轮发送相同的图片。**未开启裁剪**时，手动上传的图片仍按原文件发送，除画面外也请检查不想分享的图片元数据（如 GPS 定位）。自动看图和独立源码浮窗不使用双区拼图；浏览内置练习不发送图片。
 
 ## 在当前 Codex 对话里使用两个按钮
 
@@ -182,6 +184,6 @@ node --test tests/practice.test.js tests/wp-session.test.cjs tests/wp-reproducti
 npm test --prefix pi-bridge
 ```
 
-可选浏览器验收：装有 Python Playwright 和 Chromium 时运行 `py -3 tests/browser_capture_region_smoke.py` 检查实际发送与 WP 的像素，运行 `py -3 tests/browser_crop_repeat_smoke.py` 核对去重、主动重发和失败重试。使用系统 Chrome 时可追加 `--browser "Chrome 可执行文件的绝对路径"`。两者使用本地模拟接口，不捕获真实桌面、不调用模型。
+可选浏览器验收：装有 Python Playwright 和 Chromium 时运行 `py -3 tests/browser_capture_region_smoke.py` 检查实际发送与 WP 的像素，运行 `py -3 tests/browser_crop_repeat_smoke.py` 核对去重、主动重发和失败重试，运行 `py -3 tests/browser_capture_pair_smoke.py` 核对双区顺序、像素和 ZIP。使用系统 Chrome 时可追加 `--browser "Chrome 可执行文件的绝对路径"`。这些测试使用本地模拟接口，不捕获真实桌面、不调用模型。
 
 [Windows 构建与验收](packaging/windows/README.md) · [版本记录](CHANGELOG.md) · [GitHub Releases](https://github.com/pener5577/ctf-vision-mentor/releases)

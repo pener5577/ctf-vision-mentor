@@ -136,6 +136,12 @@
               <label>高<input id="capture-height" type="number" inputmode="numeric" min="1" step="1"></label>
             </div>
             <div class="capture-actions">
+              <button type="button" class="text-button" id="capture-pair-add">固定第一块，加入第二个区域</button>
+              <button type="button" class="text-button" id="capture-pair-remove" hidden>返回只看第一块</button>
+            </div>
+            <p id="capture-pair-order" class="hint" aria-live="polite" hidden></p>
+            <canvas id="capture-pair-preview" hidden role="img" aria-label="将发送的双区域拼图，本地缩略预览"></canvas>
+            <div class="capture-actions">
               <button type="button" class="secondary" id="capture-region-save">确认只发送此区域</button>
               <button type="button" class="text-button" id="capture-region-remember">记住命名区域</button>
             </div>

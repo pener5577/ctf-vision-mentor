@@ -19,11 +19,13 @@
     const knownLayouts = get('known-layouts');
     const canvas = get('region-preview'), size = get('region-size'), status = get('region-status');
     const confirm = get('region-save'), remember = get('region-remember'), refresh = get('refresh');
+    const add = get('pair-add'), remove = get('pair-remove'), order = get('pair-order'), montage = get('pair-preview');
     const coords = keys.map(get);
     const planner = window.MentorCaptureRegion.plan;
     let ctx = {manual: true, busy: false, source: null, tool: '', width: 0, height: 0, sourceId: null};
     let confirmed = '', note = '', records = [], matches = [], matchKey, snapshot = null, drag = null;
     let draftWidth = 0, draftHeight = 0;
+    let first = null, pair = null, pairError = '';
 
     // Store only explicit names, source dimensions and rectangles. No image data or source identifiers.
     try {
@@ -56,7 +58,7 @@
       } catch { return null; }
     }
     function mark(p) {
-      return JSON.stringify([ctx.tool, ctx.sourceId, ctx.width, ctx.height, clean(layout.value), clean(name.value), ...keys.map(k => p[k])]);
+      return JSON.stringify([ctx.tool, ctx.sourceId, ctx.width, ctx.height, clean(layout.value), clean(name.value), first, ...keys.map(k => p[k])]);
     }
     function assignRect(p) { keys.forEach((k, i) => { coords[i].value = p ? p[k] : ''; }); }
     function forgetConfirmation() { confirmed = ''; note = ''; }
@@ -91,7 +93,25 @@
         snapshot = thumb;
       } catch { /* No whole-image fallback when the source is unavailable. */ }
     }
+    function paintPair() {
+      pair = null; pairError = ''; montage.hidden = true;
+      montage.width = montage.height = 1;
+      const p = first && active() && snapshot && currentPlan();
+      if (!p) return;
+      try {
+        const spec = window.MentorCaptureRegion.pairPlan(ctx.width, ctx.height, [first.rect, p]);
+        // Draw the local preview at display size, not a second full-size transmission canvas.
+        const scale = Math.min(1, 640 / spec.outWidth, 220 / spec.outHeight);
+        montage.width = Math.max(1, Math.round(spec.outWidth * scale));
+        montage.height = Math.max(1, Math.round(spec.outHeight * scale));
+        const c = montage.getContext('2d');
+        c.scale(montage.width / spec.outWidth, montage.height / spec.outHeight);
+        window.MentorCaptureRegion.drawPair(c, ctx.source, spec);
+        pair = spec; montage.hidden = false;
+      } catch (error) { pairError = error.message || '无法预览拼图，请重新核对选区。'; }
+    }
     function paint() {
+      paintPair();
       canvas.hidden = !snapshot;
       if (!snapshot) { canvas.width = canvas.height = 1; return; }
       if (canvas.width !== snapshot.width) canvas.width = snapshot.width;
@@ -99,6 +119,11 @@
       const c = canvas.getContext('2d'), w = canvas.width, h = canvas.height;
       c.clearRect(0, 0, w, h);
       c.drawImage(snapshot, 0, 0);
+      if (first) {
+        const r = first.rect;
+        c.strokeStyle = '#ffda8a'; c.lineWidth = 2;
+        c.strokeRect(r.x * w / ctx.width, r.y * h / ctx.height, r.width * w / ctx.width, r.height * h / ctx.height);
+      }
       const p = currentPlan();
       if (!p) return;
       const x = p.x * w / ctx.width, y = p.y * h / ctx.height;
@@ -115,19 +140,31 @@
       for (const input of [layout, name, presets, ...coords, refresh]) input.disabled = !editable;
       updateSaved();
       saved.disabled = !editable || !matches.length;
-      const valid = Boolean(p && snapshot && nativeSizeMatches());
+      const valid = Boolean(p && snapshot && nativeSizeMatches() && (!first || pair));
       const fixed = Boolean(valid && mark(p) === confirmed);
       confirm.disabled = !editable || !valid;
-      remember.disabled = !editable || !fixed || !ctx.tool || !clean(layout.value) || !clean(name.value);
+      confirm.textContent = first ? '确认只发送这两块' : '确认只发送此区域';
+      add.hidden = Boolean(first); add.disabled = !editable || !valid;
+      remove.hidden = order.hidden = !first;
+      remove.disabled = !editable;
+      if (first) {
+        const names = [first.name || '第一块', clean(name.value) || '第二块'];
+        order.textContent = !pair ? '已固定第一块：' + names[0] + '。请在同一布局中选择第二块。'
+          : (pair.direction === 'horizontal' ? '从左到右：' : '从上到下：') + names.join(' → ') + '。下方是将发送的拼图。';
+      }
+      remember.hidden = Boolean(first);
+      remember.disabled = !editable || !!first || !fixed || !ctx.tool || !clean(layout.value) || !clean(name.value);
       size.textContent = hasSource() ? '窗口 ' + ctx.width + '×' + ctx.height : '';
       let message = '当前发送整张画面。';
       if (opened && !hasSource()) message = '等待窗口或截图；恢复后须重新确认，不会发送整图。';
       else if (opened && !snapshot) message = '尚无可核对的本地预览，请刷新预览。';
+      else if (first && pairError) message = pairError;
       else if (opened && !p) message = '请拖选区域、选择预设或输入窗口内的整数坐标，再确认发送范围。';
       else if (opened) {
-        const pct = (100 * p.width * p.height / (ctx.width * ctx.height)).toFixed(1);
-        message = (fixed ? '已确认' : '待确认，不能发送') + '：仅发送 ' + p.outWidth + '×' + p.outHeight +
-          '；选区占原图 ' + pct + '% 像素（不是 token 比例）。';
+        const out = pair || p;
+        const pct = (100 * out.outWidth * out.outHeight / (ctx.width * ctx.height)).toFixed(1);
+        message = (fixed ? '已确认' : '待确认，不能发送') + '：仅发送 ' + out.outWidth + '×' + out.outHeight +
+          '；发送像素占原图 ' + pct + '%（不是 token 比例）。';
       }
       if (note) message += ' ' + note;
       if (status.textContent !== message) status.textContent = message;
@@ -141,6 +178,7 @@
       const changed = ['source', 'sourceId', 'width', 'height', 'tool', 'manual'].some(k => next[k] !== ctx[k]);
       ctx = {...next};
       if (changed) {
+        if (first) { first = null; assignRect(null); name.value = ''; }
         drag = null; forgetConfirmation(); presets.value = ''; saved.value = '';
         // Draft coordinates may remain between same-sized sources; confirmation never does.
         if (hasSource()) {
@@ -155,23 +193,43 @@
       if (!active()) return null;
       const p = currentPlan();
       if (!p || !snapshot || !nativeSizeMatches() || confirmed !== mark(p)) throw new Error('固定区域未核对或画面已变化，请重新确认发送范围。');
+      if (first) {
+        if (!pair) throw new Error('请核对两块选区的拼图预览。');
+        const labels = [first.name || '第一块', clean(name.value) || '第二块'];
+        const layoutName = clean(layout.value);
+        return {pair, labels, layout: layoutName, label: [layoutName, labels.join(' + ')].filter(Boolean).join(' / ')};
+      }
       return {plan: p, label: [clean(layout.value), clean(name.value)].filter(Boolean).join(' / ') || '手选区域'};
     }
     function allowSend() {
       try { captureSpec(); return true; } catch { return false; }
     }
     function reset() {
+      first = null;
       toggle.checked = false; drag = null; forgetConfirmation();
       draftWidth = draftHeight = 0;
       layout.value = name.value = presets.value = saved.value = ''; assignRect(null);
       snapshot = null; paint(); display();
     }
 
-    toggle.addEventListener('change', () => { drag = null; forgetConfirmation(); grabPreview(); notify(true); });
+    function clearPair() { first = null; assignRect(null); name.value = saved.value = presets.value = ''; }
+    toggle.addEventListener('change', () => { if (first) clearPair(); drag = null; forgetConfirmation(); grabPreview(); notify(true); });
+    add.addEventListener('click', () => {
+      const rect = currentPlan();
+      if (!canEdit() || !rect || !snapshot || first) return;
+      first = {rect, name: clean(name.value), layout: clean(layout.value)};
+      assignRect(null); name.value = saved.value = presets.value = ''; forgetConfirmation(); notify(true);
+    });
+    remove.addEventListener('click', () => {
+      if (!canEdit() || !first) return;
+      assignRect(first.rect); name.value = first.name; layout.value = first.layout;
+      first = null; saved.value = presets.value = ''; forgetConfirmation(); notify(true);
+    });
     [layout, name, ...coords].forEach(input => input.addEventListener('input', () => {
+      if (input === layout && first && clean(layout.value) !== first.layout) clearPair();
       forgetConfirmation(); saved.value = '';
       if (coords.includes(input)) presets.value = '';
-      notify(coords.includes(input));
+      notify(coords.includes(input) || input === layout);
     }));
     refresh.addEventListener('click', () => { if (canEdit()) { forgetConfirmation(); grabPreview(); notify(true); } });
     presets.addEventListener('change', () => {
@@ -189,13 +247,15 @@
       if (!canEdit() || saved.value === '') return;
       const r = matches[Number(saved.value)];
       if (!r) return;
+      if (first && first.layout && r.layout !== first.layout) { clearPair(); forgetConfirmation(); notify(true); return; }
+      if (first && !first.layout) first.layout = r.layout;
       layout.value = r.layout; name.value = r.name; assignRect(r.rect); presets.value = ''; forgetConfirmation();
       grabPreview(); notify(true);
     });
     confirm.addEventListener('click', () => {
       if (!canEdit() || !nativeSizeMatches() || !snapshot) return;
       const p = currentPlan();
-      if (p) { confirmed = mark(p); note = ''; notify(); }
+      if (p && (!first || pair)) { confirmed = mark(p); note = ''; notify(); }
     });
     remember.addEventListener('click', () => {
       if (remember.disabled || !allowSend()) return;

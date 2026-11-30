@@ -425,10 +425,11 @@ form.addEventListener('submit', async (event) => {
     // A resize event can still be queued. Read the source dimensions again *before* taking the frame.
     const {source, width, height} = syncCaptureSource();
     const region = autoMode ? null : layoutCrop.captureSpec();
-    const image = region ? encodeCanvas(window.MentorCaptureRegion.renderCanvas(source, region.plan, document))
+    const image = region?.pair ? encodeCanvas(window.MentorCaptureRegion.renderPairCanvas(source, region.pair, document))
+      : region ? encodeCanvas(window.MentorCaptureRegion.renderCanvas(source, region.plan, document))
       : autoMode ? encodeCanvas(inspector.canvas) : stream ? captureWindow() : screenshot;
     if (!image) throw new Error('请先选择工具窗口或截图。');
-    const cropKey = region && JSON.stringify([version, currentTool, width, height, region.label, region.plan]);
+    const cropKey = region && JSON.stringify([version, currentTool, width, height, region.layout || '', region.labels || region.label, region.pair || region.plan]);
     // Compare only the just-encoded ROI with the immediately preceding successful frame.
     // No fuzzy matching (small changes can be the result); no additional stored copy of the image.
     if (cropKey && cropKey === lastCropKey && !currentQuestion && !forceRepeat &&
@@ -437,7 +438,14 @@ form.addEventListener('submit', async (event) => {
       return;
     }
     const payload = { image, question: currentQuestion, tool: currentTool, history };
-    if (region) {
+    if (region?.pair) {
+      const horizontal = region.pair.direction === 'horizontal';
+      const parts = region.pair.parts.map((p, i) => {
+        const side = horizontal ? ['左', '右'][i] : ['上', '下'][i];
+        return `${side}：${region.labels[i]}（源坐标 ${p.x},${p.y}；${p.width}×${p.height}）`;
+      });
+      payload.frame_context = [region.layout, `原图 ${width}×${height}，两块独立选区拼图，并非原图中的相邻区域。${parts.join('；')}`].filter(Boolean).join('；');
+    } else if (region) {
       const p = region.plan;
       payload.frame_context = `${region.label}；原图 ${width}×${height}，选区 (${p.x},${p.y}) ${p.width}×${p.height}`;
     }
